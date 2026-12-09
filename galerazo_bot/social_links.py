@@ -13,7 +13,11 @@ POST_TEXT_FILE = 'post.txt'
 PHOTO_BYTES = 8_000_000
 VIDEO_BYTES = 48_000_000
 POST_BYTES = 80_000_000
-WORKER_ERRORS = {2: 'unavailable', 3: 'restricted', 4: 'limit', 5: 'network'}
+HEAVY_VIDEO_BYTES = 200_000_000
+HEAVY_PHOTO_SOURCE_BYTES = 24_000_000
+HEAVY_POST_BYTES = 240_000_000
+SIZE_LIMIT_EXIT = 6
+WORKER_ERRORS = {2: 'unavailable', 3: 'restricted', 4: 'limit', 5: 'network', SIZE_LIMIT_EXIT: 'limit'}
 
 _HOSTS = {
     'instagram': {'instagram.com', 'www.instagram.com'},

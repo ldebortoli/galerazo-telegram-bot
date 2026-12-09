@@ -12,7 +12,7 @@ import requests
 from PIL import Image, UnidentifiedImageError
 
 from galerazo_bot import social_media_worker as worker, social_telegram as delivery
-from galerazo_bot.social_links import POST_TEXT_FILE, TEXT_LIMIT, parse_social_link
+from galerazo_bot.social_links import POST_TEXT_FILE, SIZE_LIMIT_EXIT, TEXT_LIMIT, parse_social_link
 
 
 PHOTO = parse_social_link('https://instagram.com/p/abc123')
@@ -115,8 +115,8 @@ def test_video_extractor_only_accepts_single_playable_media(monkeypatch, metadat
 @pytest.mark.parametrize(('url', 'chunks', 'headers', 'failure'), [
     (MEDIA, (b'ab', b'c'), {'Content-Length': '3'}, None),
     ('http://media.cdninstagram.com/pic.jpg', (), {}, 2),
-    (MEDIA, (b'a',), {'Content-Length': '6'}, 4),
-    (MEDIA, (b'abc', b'def'), {}, 4),
+    (MEDIA, (b'a',), {'Content-Length': '6'}, SIZE_LIMIT_EXIT),
+    (MEDIA, (b'abc', b'def'), {}, SIZE_LIMIT_EXIT),
     (MEDIA, (), {}, 2),
 ])
 def test_media_copy_enforces_declared_and_actual_size(tmp_path, url, chunks, headers, failure):
@@ -228,19 +228,23 @@ def test_twitter_keeps_confirmed_media_if_embedding_text_is_unavailable(monkeypa
     assert worker._extract_twitter(TWEET, session) == post
 
 
-@pytest.mark.parametrize(('code', 'reason'), [(0, None), (3, 'restricted'), (111, 'temporary')])
-async def test_parent_keeps_credentials_out_of_child_environment(monkeypatch, tmp_path, code, reason):
+@pytest.mark.parametrize(('code', 'reason', 'heavy'), [(0, None, False), (3, 'restricted', False),
+                                                       (111, 'temporary', False), (SIZE_LIMIT_EXIT, 'limit', True)])
+async def test_parent_keeps_credentials_out_of_child_environment(monkeypatch, tmp_path, code, reason, heavy):
     monkeypatch.setenv('TELEGRAM_BOT_TOKEN', 'dummy-secret')
     process = Mock(returncode=code, wait=AsyncMock(return_value=code))
     create = AsyncMock(return_value=process)
     monkeypatch.setattr(asyncio, 'create_subprocess_exec', create)
     if reason:
-        with pytest.raises(delivery.WorkerError, match=reason):
-            await delivery._download(VIDEO, tmp_path)
+        with pytest.raises(delivery.WorkerError, match=reason) as error:
+            await delivery._download(VIDEO, tmp_path, heavy=heavy)
+        assert error.value.retry_on_disk is (code == SIZE_LIMIT_EXIT)
     else:
         await delivery._download(VIDEO, tmp_path)
     assert 'TELEGRAM_BOT_TOKEN' not in create.await_args.kwargs['env']
-    assert create.await_args.args[1:] == ('-m', 'galerazo_bot.social_media_worker', VIDEO.url, str(tmp_path))
+    assert create.await_args.args[1:] == ('-m', 'galerazo_bot.social_media_worker', VIDEO.url, str(tmp_path)) + (
+        ('--heavy',) if heavy else ()
+    )
 
 
 async def test_timed_out_worker_is_killed_and_reaped(monkeypatch, tmp_path):

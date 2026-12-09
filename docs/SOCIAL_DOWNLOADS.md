@@ -21,6 +21,20 @@ Telegram representa los álbumes en el chat y controla la navegación al abrirlo
 
 Los errores aparecen como respuesta en el idioma del chat. Si Telegram interrumpe un envío, el bot avisa que no tiene confirmación y deja que el usuario compruebe qué llegó. El bot elimina los archivos temporales al finalizar. El descargador trabaja con HTTPS, destinos públicos permitidos y sin las credenciales de Telegram.
 
+## Archivos pesados
+
+El operador puede habilitar esta capacidad con `SOCIAL_HEAVY_UPLOADS=1` y las credenciales de la aplicación `TELEGRAM_API_ID` y `TELEGRAM_API_HASH`. El chat sigue requiriendo activar las descargas desde `/config`. Los envíos normales y la recepción de mensajes usan `python-telegram-bot`. Una descarga que supera el tamaño normal se intenta una vez más con archivos temporales en disco. Cuando la publicación final supera los límites normales, el bot la envía por MTProto con su propia identidad y la conexión se cierra al terminar.
+
+| Límite de archivos pesados | Valor |
+| --- | --- |
+| Por video MP4 | 200 MB |
+| Por foto de origen | 24 MB, reducida a JPEG apto para Telegram de hasta 8 MB |
+| Por publicación | 20 archivos y 240 MB |
+| Tiempo de descarga y de envío | Hasta 240 s para descargar y 300 s para enviar |
+| Trabajos pesados simultáneos | 1 para el bot |
+
+Los trabajos pesados usan `.social-media-spool` en el directorio de la base de datos. En el VPS, ese directorio está en el volumen de disco de Galerazo. El bot comprueba el espacio disponible y elimina los archivos cuando termina el intento. Al iniciar, elimina los directorios de trabajos propios que quedaron después de un cierre inesperado. El límite de RAM de 1 GiB del conjunto sigue vigente.
+
 En Windows, YouTube requiere Node.js 22 o posterior accesible en `PATH`; Docker incluye Node.js y el lock instala EJS. El intercambio híbrido TLS `X25519MLKEM768` depende del OpenSSL del runtime y de que el servidor remoto lo negocie. Los chats y servidores de Telegram conservan sus propios protocolos de cifrado.
 
 - [Telegram Bot API y álbumes](https://core.telegram.org/bots/api#sendmediagroup)

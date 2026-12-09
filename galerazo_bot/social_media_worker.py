@@ -18,7 +18,10 @@ from PIL import Image, ImageOps
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
-from .social_links import MAX_ITEMS, PHOTO_BYTES, POST_BYTES, POST_TEXT_FILE, TEXT_LIMIT, VIDEO_BYTES, SocialLink, parse_social_link
+from .social_links import (
+    HEAVY_PHOTO_SOURCE_BYTES, HEAVY_POST_BYTES, HEAVY_VIDEO_BYTES, MAX_ITEMS, PHOTO_BYTES,
+    POST_BYTES, POST_TEXT_FILE, SIZE_LIMIT_EXIT, TEXT_LIMIT, VIDEO_BYTES, SocialLink, parse_social_link,
+)
 
 
 _DESTINATIONS = {
@@ -177,12 +180,12 @@ def _copy_media(session, url: str, headers: dict, file: Path, limit: int) -> int
         response.raise_for_status()
         length = response.headers.get('Content-Length', '')
         if length.isdecimal() and int(length) > limit:
-            raise DownloadFailure(4)
+            raise DownloadFailure(SIZE_LIMIT_EXIT)
         with file.open('wb') as output:
             for chunk in response.iter_content(chunk_size=64 * 1024):
                 size += len(chunk)
                 if size > limit:
-                    raise DownloadFailure(4)
+                    raise DownloadFailure(SIZE_LIMIT_EXIT)
                 output.write(chunk)
     if size == 0:
         raise DownloadFailure(2)
@@ -199,7 +202,7 @@ def _prepare_photo(source: Path, target: Path) -> int:
     return target.stat().st_size
 
 
-def download(link: SocialLink, directory: Path, session: requests.Session) -> None:
+def download(link: SocialLink, directory: Path, session: requests.Session, heavy: bool = False) -> None:
     if link.kind == 'redirect':
         link = _resolve_short(session, link)
     if link.platform == 'twitter':
@@ -209,20 +212,26 @@ def download(link: SocialLink, directory: Path, session: requests.Session) -> No
     caption = post.text.strip()
     if not post.media and not caption:
         raise DownloadFailure(2)
-    budget = POST_BYTES
+    budget = HEAVY_POST_BYTES if heavy else POST_BYTES
+    video_limit = HEAVY_VIDEO_BYTES if heavy else VIDEO_BYTES
+    photo_source_limit = HEAVY_PHOTO_SOURCE_BYTES if heavy else PHOTO_BYTES
     for count, (url, video, headers) in enumerate(post.media, 1):
         pending = directory / 'pending'
-        size = _copy_media(session, url, headers, pending, min(budget, VIDEO_BYTES if video else PHOTO_BYTES))
+        limit = video_limit if video else photo_source_limit
+        size = _copy_media(session, url, headers, pending, min(budget, limit))
         if video:
             with pending.open('rb') as downloaded:
                 if downloaded.read(8)[4:8] != b'ftyp':
                     raise DownloadFailure(2)
             pending.rename(directory / f'{count:02d}.mp4')
         else:
-            size = max(size, _prepare_photo(pending, directory / f'{count:02d}.jpg'))
+            normalized_size = _prepare_photo(pending, directory / f'{count:02d}.jpg')
             pending.unlink()
-            if size > min(budget, PHOTO_BYTES):
+            if normalized_size > PHOTO_BYTES:
                 raise DownloadFailure(4)
+            size = max(size, normalized_size)
+            if size > budget:
+                raise DownloadFailure(SIZE_LIMIT_EXIT)
         budget -= size
     if caption:
         (directory / POST_TEXT_FILE).write_text(caption[:TEXT_LIMIT + 1], encoding='utf-8')
@@ -239,7 +248,7 @@ def _extraction_error(error: Exception) -> int:
     return 2
 
 
-def main(url: str, directory: Path) -> int:
+def main(url: str, directory: Path, heavy: bool = False) -> int:
     link = parse_social_link(url)
     if link is None:
         return 2
@@ -248,7 +257,7 @@ def main(url: str, directory: Path) -> int:
     try:
         with requests.Session() as session:
             session.trust_env = False
-            download(link, directory, session)
+            download(link, directory, session, heavy)
     except DownloadFailure as error:
         return error.code
     except (exception.GalleryDLException, DownloadError, requests.RequestException) as error:
@@ -263,4 +272,4 @@ def main(url: str, directory: Path) -> int:
 if __name__ == '__main__':
     config.set(('cache',), 'file', ':memory:')
     output.initialize_logging(logging.CRITICAL)
-    sys.exit(main(sys.argv[1], Path(sys.argv[2])))
+    sys.exit(main(sys.argv[1], Path(sys.argv[2]), sys.argv[3:] == ['--heavy']))

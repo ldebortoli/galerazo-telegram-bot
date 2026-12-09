@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import shutil
 import sys
 from contextlib import ExitStack
 from pathlib import Path
@@ -14,7 +15,11 @@ from telegram.ext import Application
 
 from .database import Database
 from .i18n import t
-from .social_links import ALBUM_SIZE, CAPTION_LIMIT, POST_TEXT_FILE, TEXT_LIMIT, WORKER_ERRORS, SocialLink, parse_social_link
+from .social_heavy_upload import HeavySocialUpload
+from .social_links import (
+    ALBUM_SIZE, CAPTION_LIMIT, HEAVY_POST_BYTES, POST_BYTES, POST_TEXT_FILE, SIZE_LIMIT_EXIT,
+    TEXT_LIMIT, VIDEO_BYTES, WORKER_ERRORS, SocialLink, parse_social_link,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -24,7 +29,9 @@ _DOWNLOAD_TIMEOUT = 75
 
 
 class WorkerError(Exception):
-    pass
+    def __init__(self, reason: str, retry_on_disk: bool = False) -> None:
+        super().__init__(reason)
+        self.retry_on_disk = retry_on_disk
 
 
 def _first_link(message: Message) -> SocialLink | None:
@@ -36,23 +43,26 @@ def _first_link(message: Message) -> SocialLink | None:
     return None
 
 
-async def _download(link: SocialLink, directory: Path) -> None:
+async def _download(link: SocialLink, directory: Path, *, heavy: bool = False) -> None:
     # Limit the child to runtime/OS variables. Production credentials stay in the parent.
     env = {key: value for key, value in os.environ.items()
            if key.upper() in {'PATH', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'PATHEXT', 'TEMP', 'TMP', 'LANG'}}
+    arguments = [sys.executable, '-m', 'galerazo_bot.social_media_worker', link.url, str(directory)]
+    if heavy:
+        arguments.append('--heavy')
     process = await asyncio.create_subprocess_exec(
-        sys.executable, '-m', 'galerazo_bot.social_media_worker', link.url, str(directory),
+        *arguments,
         cwd=Path(__file__).resolve().parent.parent, env=env,
         stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
     )
     try:
-        code = await asyncio.wait_for(process.wait(), _DOWNLOAD_TIMEOUT)
+        code = await asyncio.wait_for(process.wait(), 240 if heavy else _DOWNLOAD_TIMEOUT)
     finally:
         if process.returncode is None:
             process.kill()
             await process.wait()
     if code:
-        raise WorkerError(WORKER_ERRORS.get(code, 'temporary'))
+        raise WorkerError(WORKER_ERRORS.get(code, 'temporary'), retry_on_disk=code == SIZE_LIMIT_EXIT)
 
 
 def _fit_text(text: str, limit: int, language: str) -> str:
@@ -92,12 +102,21 @@ async def _send_media(message: Message, files: list[Path], caption: str = '') ->
                 await bot.send_photo(photo=media[0].media, caption=media[0].caption, parse_mode=None, **params)
 
 
-async def _send_post(message: Message, directory: Path, language: str) -> None:
+def _needs_large_transport(files: list[Path]) -> bool:
+    sizes = [file.stat().st_size for file in files]
+    return sum(sizes) > POST_BYTES or any(size > VIDEO_BYTES for size in sizes)
+
+
+async def _send_post(message: Message, directory: Path, language: str, heavy: HeavySocialUpload | None = None) -> None:
     body = directory / POST_TEXT_FILE
     text = body.read_text(encoding='utf-8') if body.exists() else ''
     files = sorted(file for file in directory.iterdir() if file.suffix in {'.mp4', '.jpg'})
     if files:
-        await _send_media(message, files, _fit_text(text, CAPTION_LIMIT, language))
+        caption = _fit_text(text, CAPTION_LIMIT, language)
+        if heavy and _needs_large_transport(files):
+            await heavy.send(message, files, caption)
+        else:
+            await _send_media(message, files, caption)
     elif text:
         await message.reply_text(_fit_text(text, TEXT_LIMIT, language), parse_mode=None, do_quote=True,
                                  link_preview_options=LinkPreviewOptions(is_disabled=True))
@@ -106,8 +125,10 @@ async def _send_post(message: Message, directory: Path, language: str) -> None:
 
 
 class SocialDownloads:
-    def __init__(self) -> None:
+    def __init__(self, heavy: HeavySocialUpload | None = None) -> None:
         self._active_chats: set[int] = set()
+        self._heavy = heavy
+        self._heavy_slot = asyncio.Lock()
 
     async def consider(self, application: Application, db: Database, message: Message) -> None:
         if message.chat.type not in SUPPORTED_CHATS or (link := _first_link(message)) is None:
@@ -124,12 +145,19 @@ class SocialDownloads:
 
     async def _deliver(self, db: Database, message: Message, link: SocialLink) -> None:
         try:
-            with TemporaryDirectory(prefix='galerazo-media-') as temporary:
-                directory = Path(temporary)
-                await _download(link, directory)
-                settings = db.get_chat_settings(str(message.chat_id))
-                if settings.social_downloads_enabled:
-                    await _send_post(message, directory, settings.language)
+            try:
+                await self._attempt(db, message, link)
+            except WorkerError as error:
+                if not error.retry_on_disk or self._heavy is None:
+                    raise
+                if not db.get_chat_settings(str(message.chat_id)).social_downloads_enabled:
+                    return
+                if self._heavy_slot.locked():
+                    raise WorkerError('busy') from error
+                async with self._heavy_slot:
+                    if shutil.disk_usage(self._heavy.spool).free < HEAVY_POST_BYTES * 2:
+                        raise WorkerError('temporary') from error
+                    await self._attempt(db, message, link, self._heavy)
         except WorkerError as error:
             await self._report_if_enabled(db, message, str(error))
         except TimeoutError:
@@ -140,6 +168,18 @@ class SocialDownloads:
             await self._report_if_enabled(db, message, 'temporary')
         finally:
             self._active_chats.remove(message.chat_id)
+
+    async def _attempt(self, db: Database, message: Message, link: SocialLink,
+                       heavy: HeavySocialUpload | None = None) -> None:
+        with TemporaryDirectory(prefix='job-', dir=heavy.spool if heavy else None) as temporary:
+            directory = Path(temporary)
+            if heavy:
+                await _download(link, directory, heavy=True)
+            else:
+                await _download(link, directory)
+            settings = db.get_chat_settings(str(message.chat_id))
+            if settings.social_downloads_enabled:
+                await _send_post(message, directory, settings.language, heavy)
 
     async def _report_if_enabled(self, db: Database, message: Message, reason: str) -> None:
         settings = db.get_chat_settings(str(message.chat_id))

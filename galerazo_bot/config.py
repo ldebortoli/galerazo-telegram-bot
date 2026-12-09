@@ -46,6 +46,7 @@ class Settings:
     mini_app_proxy_secret: str | None = field(default=None, repr=False)
     telegram_api_id: int | None = None
     telegram_api_hash: str | None = field(default=None, repr=False)
+    social_heavy_uploads: bool = False
 
 
 def load_settings() -> Settings:
@@ -114,6 +115,7 @@ def load_settings() -> Settings:
         mini_app_proxy_secret=os.getenv("MINI_APP_PROXY_SECRET") or None,
         telegram_api_id=_optional_api_id(os.getenv("TELEGRAM_API_ID", "")),
         telegram_api_hash=os.getenv("TELEGRAM_API_HASH") or None,
+        social_heavy_uploads=os.getenv("SOCIAL_HEAVY_UPLOADS", "0") == "1",
     )
 
 
