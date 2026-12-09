@@ -7,7 +7,7 @@ import os
 import secrets
 import sys
 import traceback
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
@@ -42,6 +42,7 @@ from telegram.ext import (
 )
 
 from .chat_config import (
+    build_social_menu,
     CONFIG_PREFIX,
     build_announcements_menu,
     build_command_group_menu,
@@ -138,6 +139,7 @@ from .telegram_payments import (
 )
 from .telegram_retry import build_retrying_ext_bot
 from .update_processor import PerChatUpdateProcessor
+from .social_telegram import SocialDownloads
 from .versioning import CURRENT_VERSION
 
 
@@ -178,6 +180,7 @@ class BotState:
     settings: Settings
     bot_user_id: str
     bot_username: str = ""
+    social_downloads: SocialDownloads = field(default_factory=SocialDownloads)
 
 
 class HisopoSpawnError(RuntimeError):
@@ -634,6 +637,8 @@ async def _preprocess_message(update: Update, context: ContextTypes.DEFAULT_TYPE
         message=message,
     )
     state.db.save_incoming_message(sender_id=str(user.id), text=text, chat_id=str(chat.id))
+    if getattr(update, "message", None) is message and not user.is_bot:
+        await state.social_downloads.consider(context.application, state.db, message)
 
 
 async def _maybe_spawn_hisopo_for_message(
@@ -2649,6 +2654,17 @@ async def _handle_config_callback(db: Database, message: Message, parsed: tuple[
             reply_markup=build_announcements_menu(settings.announcements_enabled, language),
         )
         return None
+
+    if action == "social":
+        settings = db.get_chat_settings(chat_id)
+        changed = len(parsed) == 2 and parsed[1] in {"0", "1"}
+        enabled = parsed[1] == "1" if changed else settings.social_downloads_enabled
+        if len(parsed) != 1 and (not changed or enabled == settings.social_downloads_enabled):
+            return None
+        if changed:
+            db.set_social_downloads_enabled(chat_id, enabled)
+        await message.edit_text(t(language, "social.prompt"), reply_markup=build_social_menu(enabled, language))
+        return t(language, "config.updated") if changed else None
 
     if action == "setannouncements" and len(parsed) == 2:
         enabled = parsed[1] == "1"

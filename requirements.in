@@ -2,11 +2,14 @@ aiohttp
 certifi
 colorama
 coverage
+gallery-dl
 pytest
 pytest-asyncio
 httpx
 Pillow
 python-telegram-bot[job-queue,rate-limiter]
 python-dotenv
+requests
 tzdata
 Telethon
+yt-dlp[default]

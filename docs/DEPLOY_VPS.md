@@ -20,8 +20,7 @@ The bot polls Telegram outbound. Its Mini App API listens on `127.0.0.1:8080`.
 The existing Cloudflare tunnel serves `bot-api.galerazo.com`; its metrics also
 bind to loopback. Keep databases and administrative endpoints off public ports.
 
-The independent tunnel stack pins `cloudflare/cloudflared:2026.10.3`, following
-Cloudflare's October 2026 Docker update notice. Its 35-second stop timeout covers
+The independent tunnel stack pins `cloudflare/cloudflared:2026.12.0`. Its 35-second stop timeout covers
 cloudflared's default 30-second request grace period. For an authorized update,
 hold the existing Bot Control Center operation lock and server deployment lock,
 start a temporary replica in the same application slice with separate loopback

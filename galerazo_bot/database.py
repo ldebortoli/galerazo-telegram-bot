@@ -64,6 +64,7 @@ class ChatSettings:
     chat_id: str
     language: str
     announcements_enabled: bool
+    social_downloads_enabled: bool = False
 
 
 @dataclass(frozen=True)
@@ -342,6 +343,7 @@ class Database:
                 """
             )
             _ensure_column(conn, "chat_settings", "announcements_enabled", "INTEGER NOT NULL DEFAULT 1")
+            _ensure_column(conn, "chat_settings", "social_downloads_enabled", "INTEGER NOT NULL DEFAULT 0")
             conn.execute(
                 """CREATE TABLE IF NOT EXISTS payment_language_preferences (
                     user_id TEXT PRIMARY KEY,
@@ -1265,7 +1267,8 @@ class Database:
                 (chat_id,),
             )
             row = conn.execute(
-                "SELECT chat_id, language, announcements_enabled FROM chat_settings WHERE chat_id = ?",
+                "SELECT chat_id, language, announcements_enabled, social_downloads_enabled "
+                "FROM chat_settings WHERE chat_id = ?",
                 (chat_id,),
             ).fetchone()
 
@@ -1273,7 +1276,18 @@ class Database:
             chat_id=row["chat_id"],
             language=row["language"],
             announcements_enabled=bool(row["announcements_enabled"]),
+            social_downloads_enabled=bool(row["social_downloads_enabled"]),
         )
+
+    def set_social_downloads_enabled(self, chat_id: str, enabled: bool) -> None:
+        chat_id = self.resolve_chat_id(chat_id)
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO chat_settings (chat_id, social_downloads_enabled) VALUES (?, ?) "
+                "ON CONFLICT(chat_id) DO UPDATE SET "
+                "social_downloads_enabled = excluded.social_downloads_enabled, updated_at = CURRENT_TIMESTAMP",
+                (chat_id, int(enabled)),
+            )
 
     def get_payment_language(self, user_id: str, default: str) -> str:
         with self._connect() as conn:

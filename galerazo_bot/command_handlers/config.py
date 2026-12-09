@@ -25,13 +25,15 @@ async def handle(context: CommandContext, _db: Database) -> str | None:
 def migrate_chat_data(conn: sqlite3.Connection, old_chat_id: str, new_chat_id: str) -> None:
     conn.execute(
         """
-        INSERT INTO chat_settings (chat_id, language, announcements_enabled, created_at, updated_at)
-        SELECT ?, language, announcements_enabled, created_at, CURRENT_TIMESTAMP
+        INSERT INTO chat_settings (chat_id, language, announcements_enabled, social_downloads_enabled,
+                                   created_at, updated_at)
+        SELECT ?, language, announcements_enabled, social_downloads_enabled, created_at, CURRENT_TIMESTAMP
         FROM chat_settings
         WHERE chat_id = ?
         ON CONFLICT(chat_id) DO UPDATE SET
             language = excluded.language,
             announcements_enabled = excluded.announcements_enabled,
+            social_downloads_enabled = excluded.social_downloads_enabled,
             updated_at = CURRENT_TIMESTAMP
         """,
         (new_chat_id, old_chat_id),

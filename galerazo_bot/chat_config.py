@@ -40,6 +40,7 @@ COMMAND_GROUPS = (
 def build_main_menu(language: str, include_command_groups: bool = True) -> InlineKeyboardMarkup:
     rows = [[InlineKeyboardButton(t(language, "config.language"), callback_data=f"{CONFIG_PREFIX}:language")]]
     rows.append([InlineKeyboardButton(t(language, "config.announcements"), callback_data=f"{CONFIG_PREFIX}:announcements")])
+    rows.append([InlineKeyboardButton(t(language, "social.title"), callback_data=f"{CONFIG_PREFIX}:social")])
     if include_command_groups:
         rows.append([InlineKeyboardButton(t(language, "config.commands"), callback_data=f"{CONFIG_PREFIX}:commands")])
     rows.append([_close_button()])
@@ -108,21 +109,11 @@ def build_language_menu(current_language: str, page: int | None = None) -> Inlin
 
 
 def build_announcements_menu(enabled: bool, language: str) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(
-        [
-            [
-                InlineKeyboardButton(
-                    _selected_label(t(language, "config.yes"), enabled),
-                    callback_data=f"{CONFIG_PREFIX}:setannouncements:1",
-                ),
-                InlineKeyboardButton(
-                    _selected_label(t(language, "config.no"), not enabled),
-                    callback_data=f"{CONFIG_PREFIX}:setannouncements:0",
-                ),
-            ],
-            _navigation_row(language, f"{CONFIG_PREFIX}:main"),
-        ]
-    )
+    return _build_toggle_menu("setannouncements", enabled, language, "main")
+
+
+def build_social_menu(enabled: bool, language: str) -> InlineKeyboardMarkup:
+    return _build_toggle_menu("social", enabled, language, "main")
 
 
 def build_command_groups_menu(language: str) -> InlineKeyboardMarkup:
@@ -135,19 +126,23 @@ def build_command_groups_menu(language: str) -> InlineKeyboardMarkup:
 
 
 def build_command_group_menu(command_group: str, enabled: bool, language: str) -> InlineKeyboardMarkup:
+    return _build_toggle_menu(f"set:{command_group}", enabled, language, "commands")
+
+
+def _build_toggle_menu(action: str, enabled: bool, language: str, back: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         [
             [
                 InlineKeyboardButton(
                     _selected_label(t(language, "config.yes"), enabled),
-                    callback_data=f"{CONFIG_PREFIX}:set:{command_group}:1",
+                    callback_data=f"{CONFIG_PREFIX}:{action}:1",
                 ),
                 InlineKeyboardButton(
                     _selected_label(t(language, "config.no"), not enabled),
-                    callback_data=f"{CONFIG_PREFIX}:set:{command_group}:0",
+                    callback_data=f"{CONFIG_PREFIX}:{action}:0",
                 ),
             ],
-            _navigation_row(language, f"{CONFIG_PREFIX}:commands"),
+            _navigation_row(language, f"{CONFIG_PREFIX}:{back}"),
         ]
     )
 

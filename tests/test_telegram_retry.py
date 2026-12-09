@@ -16,6 +16,13 @@ from galerazo_bot.telegram_retry import (
 
 
 class TelegramRetryTests(unittest.IsolatedAsyncioTestCase):
+    async def test_ambiguous_album_timeout_does_not_resend(self) -> None:
+        limiter = RetryingAIORateLimiter(max_retries=2)
+        send = AsyncMock(side_effect=TimedOut())
+        with self.assertRaises(TimedOut):
+            await limiter.process_request(send, (), {}, 'sendMediaGroup', {'chat_id': -1}, 0)
+        send.assert_awaited_once()
+
     async def test_returns_immediately_after_first_success(self) -> None:
         operation = AsyncMock(return_value="sent")
 

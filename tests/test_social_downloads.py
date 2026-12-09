@@ -1,0 +1,257 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import pytest
+from telegram import Chat, InputMediaPhoto, InputMediaVideo, Message, MessageEntity
+from telegram.error import BadRequest
+
+from galerazo_bot import social_telegram as delivery, telegram_bot
+from galerazo_bot.database import Database
+from galerazo_bot.i18n import t
+from galerazo_bot.language_catalogs import LANGUAGE_OPTIONS, SOCIAL_LOCALES
+from galerazo_bot.social_links import CAPTION_LIMIT, POST_TEXT_FILE, TEXT_LIMIT, parse_social_link
+
+
+URL = 'https://www.instagram.com/p/abc123'
+
+
+@pytest.mark.parametrize(('url', 'platform', 'kind'), [
+    (URL, 'instagram', 'gallery'),
+    ('http://instagram.com/reel/abc123/?igsh=foo#tracking', 'instagram', 'video'),
+    ('instagram.com/share/reel/abc123', 'instagram', 'redirect'),
+    ('https://www.tiktok.com/@galerazo/video/12345', 'tiktok', 'video'),
+    ('https://www.tiktok.com/@galerazo/photo/12345', 'tiktok', 'gallery'),
+    ('https://www.tiktok.com/t/abc123', 'tiktok', 'redirect'),
+    ('https://vm.tiktok.com/ABC123', 'tiktok', 'redirect'),
+    ('https://fb.watch/xyz123', 'facebook', 'redirect'),
+    ('https://www.facebook.com/share/r/abc123', 'facebook', 'redirect'),
+    ('https://facebook.com/reel/12345', 'facebook', 'video'),
+    ('https://m.facebook.com/watch/?v=12345', 'facebook', 'video'),
+    ('https://facebook.com/photo.php?fbid=12345', 'facebook', 'gallery'),
+    ('https://facebook.com/media/set?set=a.12345', 'facebook', 'gallery'),
+    ('https://facebook.com/groups/gallery/posts/12345', 'facebook', 'gallery'),
+    ('https://youtu.be/EflMbGYHrsA', 'youtube', 'video'),
+    ('https://m.youtube.com/shorts/EflMbGYHrsA', 'youtube', 'video'),
+    ('https://youtube.com/watch?v=EflMbGYHrsA&list=ignore', 'youtube', 'video'),
+    ('https://twitter.com/NASA/status/12345/photo/1?s=20', 'twitter', 'gallery'),
+    ('https://x.com/jack/status/20', 'twitter', 'gallery'),
+])
+def test_post_links_are_classified_and_normalized(url, platform, kind):
+    result = parse_social_link(url)
+    assert (result.platform, result.kind) == (platform, kind)
+    assert result.url.startswith('https://')
+    assert not any(marker in result.url for marker in ('tracking', 'igsh', 'list=', 'm.facebook', 'm.youtube'))
+
+
+@pytest.mark.parametrize('url', [
+    'https://evil.example/instagram.com/p/abc', 'https://instagram.com.evil.example/p/abc',
+    'https://instagram.com@evil.example/p/abc', 'https://www.instagram.com:443/p/abc',
+    'https://www.instagram.com/p/ábc', 'file://instagram.com/p/abc', 'https://[malformed',
+    'https://instagram.com/../p/abc', 'https://instagram.com\\@example.com/p/abc',
+    'https://youtube.com/playlist?list=ABC', 'https://youtube.com/watch?v=bad',
+    'https://youtu.be/short', 'https://tiktok.com/@user', 'https://facebook.com/groups/12',
+    'https://facebook.com/watch?v=bad', 'https://facebook.com/photo', 'https://facebook.com/media/set',
+    'https://instagram.com/' + 'a' * 2048,
+    'https://x.com/NASA', 'https://x.com/i/trending/1234', 'https://x.com/jack/status/abc',
+])
+def test_links_to_other_destinations_and_non_posts_are_ignored(url):
+    assert parse_social_link(url) is None
+
+
+def make_message(chat_type='supergroup', *, text=None, caption=None, entities=(), caption_entities=(), topic=False):
+    return Message(1, datetime.now(timezone.utc), Chat(-41, chat_type), text=text, caption=caption,
+                   entities=entities, caption_entities=caption_entities, is_topic_message=topic,
+                   message_thread_id=7)
+
+
+def test_message_entities_handle_utf16_and_caption_links():
+    other = 'https://example.com/'
+    plain = make_message(text=f'🔗{other} {URL}', entities=(MessageEntity('url', 2, len(other)),
+                         MessageEntity('url', 3 + len(other), len(URL))))
+    caption = make_message(caption='Instagram', caption_entities=(MessageEntity('text_link', 0, 9, url=URL),))
+    assert delivery._first_link(plain) == delivery._first_link(caption) == parse_social_link(URL)
+    assert delivery._first_link(make_message(text='Hi')) is None
+
+
+@pytest.fixture
+def db(tmp_path):
+    database = Database(tmp_path / 'bot.sqlite3')
+    database.register_chat('-41', 'supergroup', 'QA')
+    database.register_chat('-42', 'supergroup', 'After migration')
+    return database
+
+
+@pytest.mark.parametrize('chat_type', ['private', 'group', 'supergroup'])
+async def test_setting_defaults_off_enables_and_disables_only_that_chat(db, chat_type):
+    message = SimpleNamespace(chat=Chat(-41, chat_type), edit_text=AsyncMock())
+    assert not db.get_chat_settings('-41').social_downloads_enabled
+    assert await telegram_bot._handle_config_callback(db, message, ('social',)) is None
+    markup = message.edit_text.await_args.kwargs['reply_markup']
+    assert markup.inline_keyboard[0][1].text == f"[ {t('es', 'config.no')} ]"
+    assert await telegram_bot._handle_config_callback(db, message, ('social', 'bad')) is None
+    assert await telegram_bot._handle_config_callback(db, message, ('social', '1')) == t('es', 'config.updated')
+    assert db.get_chat_settings('-41').social_downloads_enabled
+    assert not db.get_chat_settings('-42').social_downloads_enabled
+    assert await telegram_bot._handle_config_callback(db, message, ('social', '1')) is None
+    await telegram_bot._handle_config_callback(db, message, ('social', '0'))
+    assert not db.get_chat_settings('-41').social_downloads_enabled
+
+
+def test_group_migration_preserves_opt_in(db):
+    db.set_social_downloads_enabled('-41', True)
+    db.migrate_chat_id('-41', '-42')
+    assert db.resolve_chat_id('-41') == '-42'
+    assert db.get_chat_settings('-42').social_downloads_enabled
+
+
+def test_all_locales_have_translated_menu_and_error_messages():
+    assert list(SOCIAL_LOCALES) == [option['code'] for option in LANGUAGE_OPTIONS]
+    for code, messages in SOCIAL_LOCALES.items():
+        assert messages.keys() == {'title', 'prompt', 'busy', 'limit', 'restricted', 'timeout',
+                                    'unavailable', 'network', 'send', 'temporary', 'truncated'}
+        assert all(text == t(code, f'social.{key}') and 0 < len(text) < 4096 for key, text in messages.items())
+        assert all(brand in messages['prompt'] for brand in ('Instagram', 'TikTok', 'YouTube', 'Facebook', 'X (Twitter)'))
+        if code not in {'en', 'es', 'es_ES'}:
+            assert all(value not in {SOCIAL_LOCALES['es'][key], SOCIAL_LOCALES['en'][key]}
+                       for key, value in messages.items())
+
+
+@pytest.mark.parametrize('suffixes', [('.jpg',), ('.mp4',), ('.jpg', '.mp4') * 6])
+async def test_upload_uses_original_reply_and_topic_and_batches_in_order(tmp_path, suffixes):
+    message = make_message(topic=len(suffixes) > 1)
+    bot = SimpleNamespace(send_photo=AsyncMock(), send_video=AsyncMock(), send_media_group=AsyncMock())
+    message.set_bot(bot)
+    files = []
+    for number, suffix in enumerate(suffixes):
+        file = tmp_path / f'{number}{suffix}'
+        file.write_bytes(b'media')
+        files.append(file)
+    await delivery._send_media(message, files, 'Texto original')
+    if len(suffixes) == 1:
+        send = bot.send_video if suffixes[0] == '.mp4' else bot.send_photo
+        assert send.await_count == 1
+        params = send.await_args.kwargs
+        assert params['message_thread_id'] is None
+        assert params['caption'] == 'Texto original'
+    else:
+        assert [len(call.kwargs['media']) for call in bot.send_media_group.await_args_list] == [10, 2]
+        params = bot.send_media_group.await_args.kwargs
+        assert params['message_thread_id'] == 7
+        assert [type(entry) for entry in params['media']] == [InputMediaPhoto, InputMediaVideo]
+        assert all(entry.media.attach_uri.startswith('attach://') for entry in params['media'])
+        assert [entry.caption for entry in bot.send_media_group.await_args_list[0].kwargs['media'][:2]] == ['Texto original', '']
+        assert all(not entry.caption for entry in params['media'])
+    assert params['reply_parameters'].message_id == 1
+    assert params['reply_parameters'].allow_sending_without_reply is False
+
+
+@pytest.mark.parametrize(('failure', 'expected'), [
+    (delivery.WorkerError('restricted'), 'restricted'), (TimeoutError(), 'timeout'),
+    (BadRequest('private server detail'), 'send'), (OSError(), 'temporary'), (None, 'unavailable'),
+])
+async def test_enabled_chat_receives_safe_error_and_releases_slot(db, monkeypatch, failure, expected):
+    db.set_social_downloads_enabled('-41', True)
+    message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
+    service = delivery.SocialDownloads()
+    monkeypatch.setattr(delivery, '_download', AsyncMock(side_effect=failure))
+    report = AsyncMock()
+    monkeypatch.setattr(service, '_report', report)
+    app = SimpleNamespace(create_task=Mock())
+    await service.consider(app, db, message)
+    await app.create_task.call_args.args[0]
+    report.assert_awaited_once_with(message, 'es', expected)
+    assert service._active_chats == set()
+
+
+async def test_download_runs_only_when_enabled_and_drops_result_after_disable(db, monkeypatch):
+    service = delivery.SocialDownloads()
+    app = SimpleNamespace(create_task=Mock())
+    message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
+    await service.consider(app, db, message)
+    app.create_task.assert_not_called()
+    db.set_social_downloads_enabled('-41', True)
+    send = AsyncMock()
+    monkeypatch.setattr(delivery, '_send_media', send)
+
+    async def download(_link, directory):
+        (directory / '01.jpg').write_bytes(b'photo')
+
+    monkeypatch.setattr(delivery, '_download', download)
+    report = AsyncMock()
+    monkeypatch.setattr(service, '_report', report)
+    await service.consider(app, db, make_message(chat_type='channel', text=URL))
+    await service.consider(app, db, make_message(text='hello'))
+    await service.consider(app, db, message)
+    task = app.create_task.call_args.args[0]
+    await service.consider(app, db, message)
+    report.assert_awaited_once_with(message, 'es', 'busy')
+    await task
+    send.assert_awaited_once()
+    await service.consider(app, db, message)
+    db.set_social_downloads_enabled('-41', False)
+    await app.create_task.call_args.args[0]
+    assert send.await_count == 1
+
+
+async def test_error_reply_never_exposes_api_details():
+    message = SimpleNamespace(reply_text=AsyncMock(side_effect=BadRequest('secret query')))
+    await delivery.SocialDownloads._report(message, 'es', 'send')
+    message.reply_text.assert_awaited_once_with(t('es', 'social.send'), do_quote=True)
+
+
+async def test_disabling_config_during_extraction_suppresses_failure_notice(db, monkeypatch):
+    service = delivery.SocialDownloads()
+    app = SimpleNamespace(create_task=Mock())
+    message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
+    db.set_social_downloads_enabled('-41', True)
+    report = AsyncMock()
+    monkeypatch.setattr(service, '_report', report)
+    monkeypatch.setattr(delivery, '_download', AsyncMock(side_effect=delivery.WorkerError('restricted')))
+    await service.consider(app, db, message)
+    db.set_social_downloads_enabled('-41', False)
+    await app.create_task.call_args.args[0]
+    report.assert_not_awaited()
+
+
+@pytest.mark.parametrize('is_bot', [False, True])
+async def test_bot_routes_only_new_user_messages_to_downloads(db, monkeypatch, is_bot):
+    from telegram import Update, User
+
+    router = AsyncMock()
+    service = SimpleNamespace(consider=router)
+    state = SimpleNamespace(db=db, bot_user_id='123', social_downloads=service)
+    context = SimpleNamespace(application=SimpleNamespace(), bot=Mock())
+    monkeypatch.setattr(telegram_bot, '_state', lambda _context: state)
+    monkeypatch.setattr(telegram_bot, '_is_galeraza_candidate', lambda *_: False)
+    monkeypatch.setattr(telegram_bot, '_maybe_send_triggered_messages', AsyncMock())
+    src = Message(1, datetime.now(timezone.utc), Chat(-41, 'supergroup'), from_user=User(1234, 'QA', is_bot), text=URL)
+    await telegram_bot._preprocess_message(Update(1, message=src), context)
+    await telegram_bot._preprocess_message(Update(2, edited_message=src), context)
+    if is_bot:
+        router.assert_not_awaited()
+    else:
+        router.assert_awaited_once_with(context.application, db, src)
+
+
+@pytest.mark.parametrize('limit', [CAPTION_LIMIT, TEXT_LIMIT])
+def test_text_truncation_keeps_unicode_and_puts_notice_at_end(limit):
+    original = 'Á🙂' * limit
+    expected = '🙂' * (limit // 2)
+    assert delivery._fit_text(expected, limit, 'es') == expected
+    fitted = delivery._fit_text(original, limit, 'es')
+    prefix, _, notice = fitted.rpartition('\n\n… ')
+    assert notice == t('es', 'social.truncated') and original.startswith(prefix)
+    assert 0 < len(fitted.encode('utf-16-le')) // 2 <= limit
+
+
+async def test_text_only_post_goes_in_a_plain_reply_and_keeps_line_breaks(tmp_path):
+    (tmp_path / POST_TEXT_FILE).write_text('<3\n#SayHello', encoding='utf-8')
+    message = SimpleNamespace(reply_text=AsyncMock())
+    await delivery._send_post(message, tmp_path, 'en')
+    assert message.reply_text.await_args.args == ('<3\n#SayHello',)
+    assert message.reply_text.await_args.kwargs['do_quote'] is True
+    assert message.reply_text.await_args.kwargs['parse_mode'] is None
+    assert message.reply_text.await_args.kwargs['link_preview_options'].is_disabled is True
