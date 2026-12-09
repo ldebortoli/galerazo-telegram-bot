@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.83] - 2026-12-09
+
+- El modo opcional de archivos pesados usa disco y MTProto para enviar videos de hasta 200 MB y publicaciones de hasta 240 MB. Usa la misma cuenta del bot y elimina los archivos temporales al terminar.
+
 ## [0.82] - 2026-12-09
 
 - `/config` permite activar las descargas de redes sociales por chat. El bot responde a publicaciones públicas compatibles de Instagram, TikTok, YouTube, Facebook y X (Twitter) con el texto original, fotos, videos o álbumes. Si recorta el texto o una red falla, lo indica en el idioma del chat.

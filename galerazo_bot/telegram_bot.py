@@ -140,6 +140,7 @@ from .telegram_payments import (
 from .telegram_retry import build_retrying_ext_bot
 from .update_processor import PerChatUpdateProcessor
 from .social_telegram import SocialDownloads
+from .social_heavy_upload import HeavySocialUpload
 from .versioning import CURRENT_VERSION
 
 
@@ -329,6 +330,7 @@ async def _post_init(application: Application) -> None:
         settings=settings,
         bot_user_id=str(bot_user.id),
         bot_username=getattr(bot_user, "username", None) or "",
+        social_downloads=SocialDownloads(HeavySocialUpload(settings) if settings.social_heavy_uploads else None),
     )
 
     await _sync_botfather_commands(application.bot)
