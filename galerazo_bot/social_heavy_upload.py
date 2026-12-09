@@ -6,11 +6,10 @@ from pathlib import Path
 
 from telegram import Message
 from telegram.error import TelegramError
-from telethon import TelegramClient
+from telethon import TelegramClient, functions, types, utils
 from telethon.errors import RPCError
 
 from .config import Settings
-from .social_links import ALBUM_SIZE
 
 
 class HeavySocialUpload:
@@ -29,9 +28,10 @@ class HeavySocialUpload:
             if directory.is_dir() and not directory.is_symlink():
                 shutil.rmtree(directory)
 
-    async def send(self, message: Message, files: list[Path], caption: str) -> None:
+    async def prepare_video_ids(self, message: Message, files: list[Path]) -> dict[Path, str]:
         client = TelegramClient(None, self._api_id, self._api_hash, receive_updates=False,
                                 timeout=15, request_retries=2, flood_sleep_threshold=0)
+        file_ids: dict[Path, str] = {}
         try:
             async with asyncio.timeout(300):
                 await client.connect()
@@ -41,12 +41,21 @@ class HeavySocialUpload:
                 peer = await client.get_input_entity(message.chat_id)
                 if not await client.get_messages(peer, ids=message.message_id):
                     raise TelegramError('Original message is unavailable')
-                for start in range(0, len(files), ALBUM_SIZE):
-                    batch = [str(path) for path in files[start:start + ALBUM_SIZE]]
-                    payload = batch[0] if len(batch) == 1 else batch
-                    await client.send_file(peer, payload, caption=caption, parse_mode=None,
-                                           reply_to=message.message_id, supports_streaming=True)
-                    caption = ''
+                for path in files:
+                    source = str(path)
+                    uploaded = await client.upload_file(source)
+                    attributes, mime_type = utils.get_attributes(source, supports_streaming=True)
+                    media = await client(functions.messages.UploadMediaRequest(
+                        peer=peer,
+                        media=types.InputMediaUploadedDocument(
+                            file=uploaded, mime_type=mime_type, attributes=attributes,
+                        ),
+                    ))
+                    file_id = utils.pack_bot_file_id(media)
+                    if not file_id:
+                        raise TelegramError('Telegram did not return an uploaded video identifier')
+                    file_ids[path] = file_id
+                return file_ids
         except (RPCError, OSError, ValueError) as error:
             raise TelegramError('MTProto media delivery did not complete') from error
         finally:

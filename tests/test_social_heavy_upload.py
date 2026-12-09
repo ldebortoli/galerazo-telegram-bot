@@ -37,45 +37,50 @@ def test_startup_cleans_only_old_job_directories_in_private_disk_spool(tmp_path,
         heavy.HeavySocialUpload(settings(tmp_path))
 
 
-@pytest.mark.parametrize(('status', 'count'), [('success', 11), ('bad-bot', 2), ('false-bot', 2),
-                                              ('deleted', 2), ('transport', 2)])
-async def test_mtproto_is_write_only_and_uploads_ordered_replies(tmp_path, monkeypatch, status, count):
+@pytest.mark.parametrize('status', ['success', 'bad-bot', 'false-bot', 'deleted', 'transport', 'no-id'])
+async def test_mtproto_prepares_videos_without_posting(tmp_path, monkeypatch, status):
     message = make_message()
     message.set_bot(SimpleNamespace(id=123))
-    connected = SimpleNamespace(
-        connect=AsyncMock(), disconnect=AsyncMock(), get_input_entity=AsyncMock(return_value='peer'),
-        sign_in=AsyncMock(return_value=SimpleNamespace(id=111 if status == 'bad-bot' else 123,
-                                                      bot=status != 'false-bot')),
-        get_messages=AsyncMock(return_value=None if status == 'deleted' else message),
-        send_file=AsyncMock(side_effect=OSError('private request URL') if status == 'transport' else None),
-    )
+    connected = AsyncMock(return_value='media')
+    connected.get_input_entity.return_value = heavy.types.InputPeerChat(41)
+    connected.sign_in.return_value = SimpleNamespace(id=111 if status == 'bad-bot' else 123,
+                                                      bot=status != 'false-bot')
+    connected.get_messages.return_value = None if status == 'deleted' else message
+    connected.upload_file.return_value = heavy.types.InputFileBig(42, 1, 'video.mp4')
+    if status == 'transport':
+        connected.upload_file.side_effect = OSError('private request URL')
     factory = Mock(return_value=connected)
     monkeypatch.setattr(heavy, 'TelegramClient', factory)
-    files = [tmp_path / f'{i:02}.mp4' for i in range(count)]
+    encoder = Mock(side_effect=['video-one', 'video-two'] if status != 'no-id' else [None])
+    monkeypatch.setattr(heavy.utils, 'pack_bot_file_id', encoder)
+    files = [tmp_path / '01.mp4', tmp_path / '02.mp4']
     service = heavy.HeavySocialUpload(settings(tmp_path))
     if status == 'success':
-        await service.send(message, files, 'Original')
-        calls = connected.send_file.await_args_list
-        assert len(calls) == 2 and len(calls[0].args[1]) == 10 and calls[1].args[1] == str(files[-1])
-        assert [call.kwargs['caption'] for call in calls] == ['Original', '']
-        assert all(call.kwargs['reply_to'] == message.message_id for call in calls)
+        assert await service.prepare_video_ids(message, files) == dict(zip(files, ('video-one', 'video-two')))
+        assert [call.args[0] for call in connected.upload_file.await_args_list] == list(map(str, files))
+        requests = [call.args[0] for call in connected.await_args_list]
+        assert len(requests) == 2
+        assert all(isinstance(request, heavy.functions.messages.UploadMediaRequest) for request in requests)
+        assert all(request.media.mime_type == 'video/mp4' for request in requests)
     else:
         with pytest.raises(TelegramError) as error:
-            await service.send(message, files, '')
+            await service.prepare_video_ids(message, files)
         assert 'private request URL' not in str(error.value)
-        assert connected.send_file.await_count == (1 if status == 'transport' else 0)
+        assert connected.upload_file.await_count == int(status in {'transport', 'no-id'})
+    connected.send_file.assert_not_awaited()
     connected.disconnect.assert_awaited_once()
     assert factory.call_args.kwargs['receive_updates'] is False
     assert factory.call_args.kwargs['request_retries'] == 2
 
 
-@pytest.mark.parametrize('state', ['disabled', 'unavailable', 'busy', 'disk-full', 'small', 'large', 'album'])
+@pytest.mark.parametrize('state', ['disabled', 'unavailable', 'busy', 'disk-full', 'small', 'large', 'album', 'mixed'])
 async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tmp_path, monkeypatch, state):
     db.set_social_downloads_enabled('-41', True)
     spool = tmp_path / 'heavy'
     spool.mkdir()
-    sender = AsyncMock()
-    service = delivery.SocialDownloads(None if state == 'unavailable' else SimpleNamespace(spool=spool, send=sender))
+    prepare = AsyncMock(side_effect=lambda message, paths: {path: 'cached-video' for path in paths})
+    service = delivery.SocialDownloads(None if state == 'unavailable'
+                                       else SimpleNamespace(spool=spool, prepare_video_ids=prepare))
     if state == 'busy':
         await service._heavy_slot.acquire()
     usage = Mock(return_value=SimpleNamespace(free=0 if state == 'disk-full' else HEAVY_POST_BYTES * 3))
@@ -92,10 +97,15 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
             if state == 'disabled':
                 db.set_social_downloads_enabled('-41', False)
             raise delivery.WorkerError('limit', retry_on_disk=True)
-        paths = (directory / '01.mp4', directory / '02.mp4') if state == 'album' else (directory / '01.mp4',)
-        for path in paths:
+        assets = {
+            'album': [('01.mp4', VIDEO_BYTES), ('02.mp4', 40_000_000)],
+            'large': [('01.mp4', VIDEO_BYTES + 1)],
+            'mixed': [('01.jpg', 2_000_000), ('02.mp4', VIDEO_BYTES + 1), ('03.mp4', VIDEO_BYTES)],
+        }
+        for name, size in assets.get(state, [('01.mp4', 1024)]):
+            path = directory / name
             with path.open('wb') as stream:
-                stream.truncate({'large': VIDEO_BYTES + 1, 'album': 45_000_000}.get(state, 1024))
+                stream.truncate(size)
 
     monkeypatch.setattr(delivery, '_download', download)
     message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
@@ -103,16 +113,23 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
     await service.consider(application, db, message)
     await application.create_task.call_args.args[0]
     assert not any(spool.iterdir())
-    if state in {'small', 'large', 'album'}:
+    if state in {'small', 'large', 'album', 'mixed'}:
         assert origins[-1] == spool
-        assert sender.await_count == int(state in {'large', 'album'})
-        assert regular.await_count == int(state == 'small')
+        regular.assert_awaited_once()
+        if state in {'large', 'mixed'}:
+            prepare.assert_awaited_once()
+            [video] = prepare.await_args.args[1]
+            assert video.name == ('02.mp4' if state == 'mixed' else '01.mp4')
+            assert regular.await_args.kwargs['file_ids'] == {video: 'cached-video'}
+        else:
+            prepare.assert_not_awaited()
+            assert not regular.await_args.kwargs
     else:
         assert len(origins) == 1
         if state != 'disabled':
             expected = {'unavailable': 'limit', 'busy': 'busy', 'disk-full': 'temporary'}[state]
             notice.assert_awaited_once_with(message, 'es', expected)
-        sender.assert_not_awaited()
+        prepare.assert_not_awaited()
 
 
 def test_heavy_worker_bounds_both_video_and_total_bytes(tmp_path, monkeypatch):
