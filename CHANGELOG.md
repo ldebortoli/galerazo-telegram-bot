@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.82] - 2026-12-09
+
+- `/config` permite activar las descargas de redes sociales por chat. El bot responde a publicaciones públicas compatibles de Instagram, TikTok, YouTube, Facebook y X (Twitter) con el texto original, fotos, videos o álbumes. Si recorta el texto o una red falla, lo indica en el idioma del chat.
+- Correcciones y mejoras: actualiza Python y las dependencias, y reutiliza los botones Sí y No entre las opciones de configuración.
+
 ## [0.81] - 2026-10-28
 
 - La Mini App permite regalar un cosmético de la colección propia mediante alias o user ID, con confirmación y sin comprar otra unidad. La tienda conserva la compra para regalo.

@@ -71,6 +71,9 @@ class RetryingAIORateLimiter(AIORateLimiter):
                 rate_limit_args=rate_limit_args,
             )
 
+        if rate_limit_args == 0:
+            # A timeout while sending an album leaves its delivery status unknown.
+            return await request()
         return await retry_timed_out(request, endpoint)
 
 

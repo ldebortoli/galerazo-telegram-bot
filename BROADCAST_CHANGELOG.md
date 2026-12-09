@@ -6,6 +6,12 @@ cubre y debe pasar de `borrador` a `aprobado` antes de publicar una imagen. Una 
 vacía con estado `omitido` registra una excepción explícitamente solicitada por el usuario:
 el runtime avanza el cursor sin enviar un broadcast ni acumularla para otro release.
 
+## [0.82] desde=[0.81] estado=borrador
+
+Novedades de Galerazo Bot v0.82
+
+Ahora puedes activar las descargas de redes sociales desde /config. Cuando compartas una publicación compatible de Instagram, TikTok, YouTube, Facebook o X (Twitter), el bot responderá con su texto y con las fotos, el video o un álbum, según lo que incluya la publicación. La opción empieza desactivada en cada chat.
+
 ## [0.81] desde=[0.80.2] estado=aprobado
 
 Novedades de Galerazo Bot v0.81

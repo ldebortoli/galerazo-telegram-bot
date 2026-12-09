@@ -16,14 +16,17 @@ DIRECT_DEPENDENCIES = {
     "certifi",
     "colorama",
     "coverage",
+    "gallery-dl",
     "pytest",
     "pytest-asyncio",
     "httpx",
     "pillow",
     "python-dotenv",
     "python-telegram-bot[job-queue,rate-limiter]",
+    "requests",
     "tzdata",
     "telethon",
+    "yt-dlp[default]",
 }
 
 
@@ -71,7 +74,7 @@ def check_versions() -> list[str]:
         errors.append("requirements.in does not match the expected direct dependencies")
 
     locked = {
-        line.split("==", 1)[0].strip().lower()
+        re.sub(r"[-_.]+", "-", line.split("==", 1)[0].strip().lower())
         for line in REQUIREMENTS_LOCK.read_text(encoding="utf-8").splitlines()
         if "==" in line
     }
