@@ -255,3 +255,43 @@ async def test_text_only_post_goes_in_a_plain_reply_and_keeps_line_breaks(tmp_pa
     assert message.reply_text.await_args.kwargs['do_quote'] is True
     assert message.reply_text.await_args.kwargs['parse_mode'] is None
     assert message.reply_text.await_args.kwargs['link_preview_options'].is_disabled is True
+
+
+async def test_bot_api_skips_an_empty_media_batch():
+    message = make_message()
+    bot = Mock()
+    message.set_bot(bot)
+
+    await delivery._send_media(message, [])
+
+    assert not bot.mock_calls
+
+
+@pytest.mark.parametrize('prepared', [False, True])
+async def test_bot_api_groups_media_using_only_actual_upload_bytes(tmp_path, prepared):
+    message = make_message()
+    bot = Mock()
+    bot.send_media_group = AsyncMock()
+    bot.send_video = AsyncMock()
+    message.set_bot(bot)
+    photo, first, second = [tmp_path / name for name in ('01.jpg', '02.mp4', '03.mp4')]
+    for path, size in ((photo, 1_000_000), (first, 54_000_000 if prepared else 45_000_000), (second, 45_000_000)):
+        with path.open('wb') as stream:
+            stream.truncate(size)
+
+    await delivery._send_media(message, [photo, first, second], 'Publicación',
+                               file_ids={first: 'cached-video'} if prepared else None)
+
+    media = bot.send_media_group.await_args.kwargs['media']
+    assert len(media) == (3 if prepared else 2)
+    assert [item.caption for item in media] == ['Publicación'] + [''] * (len(media) - 1)
+    assert isinstance(media[0], delivery.InputMediaPhoto)
+    assert isinstance(media[1], delivery.InputMediaVideo)
+    if prepared:
+        assert media[1].media == 'cached-video'
+        assert isinstance(media[2].media, delivery.InputFile)
+        bot.send_video.assert_not_awaited()
+    else:
+        assert isinstance(media[1].media, delivery.InputFile)
+        bot.send_video.assert_awaited_once()
+        assert bot.send_video.await_args.kwargs['caption'] == ''

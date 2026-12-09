@@ -8,7 +8,7 @@ Incluye el texto que provee la publicación. Cuando hay archivos, el primer elem
 
 | Límite | Valor |
 | --- | --- |
-| Por video MP4 | 48 MB |
+| Por video MP4 | 50 MB |
 | Por foto | 8 MB |
 | Por publicación | 20 archivos y 80 MB |
 | Por álbum de Telegram | 2 a 10 fotos o videos |
@@ -17,13 +17,13 @@ Incluye el texto que provee la publicación. Cuando hay archivos, el primer elem
 | Tiempo de descarga | 75 segundos |
 | Descargas simultáneas | Una por chat, dos para el bot |
 
-Telegram representa los álbumes en el chat y controla la navegación al abrirlos. Si una publicación supera diez archivos, el bot divide la entrega manteniendo el orden. Los videos se buscan en MP4 progresivo y la resolución depende del formato disponible. Los enlaces a perfiles y listas de reproducción no se procesan.
+Telegram representa los álbumes en el chat y controla la navegación al abrirlos. El bot mantiene el orden al dividir un álbum de más de diez archivos o una carga de más de 80 MB. Los videos se buscan en MP4 progresivo y la resolución depende del formato disponible. Los enlaces a perfiles y listas de reproducción no se procesan.
 
 Los errores aparecen como respuesta en el idioma del chat. Si Telegram interrumpe un envío, el bot avisa que no tiene confirmación y deja que el usuario compruebe qué llegó. El bot elimina los archivos temporales al finalizar. El descargador trabaja con HTTPS, destinos públicos permitidos y sin las credenciales de Telegram.
 
 ## Archivos pesados
 
-El operador puede habilitar esta capacidad con `SOCIAL_HEAVY_UPLOADS=1` y las credenciales de la aplicación `TELEGRAM_API_ID` y `TELEGRAM_API_HASH`. El chat sigue requiriendo activar las descargas desde `/config`. Los envíos normales y la recepción de mensajes usan `python-telegram-bot`. Una descarga que supera el tamaño normal se intenta una vez más con archivos temporales en disco. Cuando la publicación final supera los límites normales, el bot la envía por MTProto con su propia identidad y la conexión se cierra al terminar.
+`compose.vps.yaml` habilita los archivos pesados mediante `SOCIAL_HEAVY_UPLOADS=1`. Las credenciales de la aplicación `TELEGRAM_API_ID` y `TELEGRAM_API_HASH` se leen del entorno privado. El chat sigue requiriendo activar las descargas desde `/config`. Una descarga que supera el presupuesto normal se intenta una vez más con archivos temporales en disco. El bot abre MTProto únicamente para subir los videos individuales de más de 50 MB. Luego envía la publicación mediante la Bot API con los identificadores de esos videos y los archivos normales. Las fotos se preparan como JPEG de hasta 8 MB y se adjuntan por la Bot API. El tamaño total del álbum puede requerir disco o más de un lote de carga.
 
 | Límite de archivos pesados | Valor |
 | --- | --- |

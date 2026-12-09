@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.83.1] - 2026-12-09
+
+- El bot reserva MTProto para subir cada video que supera los 50 MB de la Bot API. Entrega el álbum mediante la Bot API, conserva el orden y divide los lotes de archivos normales para limitar cada carga.
+
 ## [0.83] - 2026-12-09
 
 - El modo opcional de archivos pesados usa disco y MTProto para enviar videos de hasta 200 MB y publicaciones de hasta 240 MB. Usa la misma cuenta del bot y elimina los archivos temporales al terminar.

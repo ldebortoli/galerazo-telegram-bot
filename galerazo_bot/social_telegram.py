@@ -5,6 +5,7 @@ import logging
 import os
 import shutil
 import sys
+from collections.abc import Iterator
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -74,8 +75,25 @@ def _fit_text(text: str, limit: int, language: str) -> str:
     return data[:available].decode('utf-16-le', errors='ignore').rstrip() + notice
 
 
-async def _send_media(message: Message, files: list[Path], caption: str = '') -> None:
+def _media_batches(files: list[Path], file_ids: dict[Path, str]) -> Iterator[list[Path]]:
+    batch: list[Path] = []
+    upload_bytes = 0
+    for path in files:
+        size = 0 if path in file_ids else path.stat().st_size
+        if len(batch) == ALBUM_SIZE or upload_bytes + size > POST_BYTES:
+            yield batch
+            batch = []
+            upload_bytes = 0
+        batch.append(path)
+        upload_bytes += size
+    if batch:
+        yield batch
+
+
+async def _send_media(message: Message, files: list[Path], caption: str = '',
+                      *, file_ids: dict[Path, str] | None = None) -> None:
     bot = message.get_bot()
+    file_ids = file_ids or {}
     params = {
         'chat_id': message.chat_id,
         'message_thread_id': message.message_thread_id if message.is_topic_message else None,
@@ -84,12 +102,14 @@ async def _send_media(message: Message, files: list[Path], caption: str = '') ->
         'read_timeout': 60,
         'rate_limit_args': 0,
     }
-    for offset in range(0, len(files), ALBUM_SIZE):
-        batch = files[offset:offset + ALBUM_SIZE]
+    for batch in _media_batches(files, file_ids):
         with ExitStack() as stack:
             media = []
             for file in batch:
-                content = InputFile(stack.enter_context(file.open('rb')), attach=len(batch) > 1, read_file_handle=False)
+                content = file_ids.get(file)
+                if content is None:
+                    content = InputFile(stack.enter_context(file.open('rb')), attach=len(batch) > 1,
+                                        read_file_handle=False)
                 media.append(InputMediaVideo(content, caption=caption, parse_mode=None, supports_streaming=True)
                              if file.suffix == '.mp4' else InputMediaPhoto(content, caption=caption, parse_mode=None))
                 caption = ''
@@ -102,19 +122,16 @@ async def _send_media(message: Message, files: list[Path], caption: str = '') ->
                 await bot.send_photo(photo=media[0].media, caption=media[0].caption, parse_mode=None, **params)
 
 
-def _needs_large_transport(files: list[Path]) -> bool:
-    sizes = [file.stat().st_size for file in files]
-    return sum(sizes) > POST_BYTES or any(size > VIDEO_BYTES for size in sizes)
-
-
 async def _send_post(message: Message, directory: Path, language: str, heavy: HeavySocialUpload | None = None) -> None:
     body = directory / POST_TEXT_FILE
     text = body.read_text(encoding='utf-8') if body.exists() else ''
     files = sorted(file for file in directory.iterdir() if file.suffix in {'.mp4', '.jpg'})
     if files:
         caption = _fit_text(text, CAPTION_LIMIT, language)
-        if heavy and _needs_large_transport(files):
-            await heavy.send(message, files, caption)
+        oversized = [path for path in files if path.suffix == '.mp4' and path.stat().st_size > VIDEO_BYTES]
+        if heavy and oversized:
+            file_ids = await heavy.prepare_video_ids(message, oversized)
+            await _send_media(message, files, caption, file_ids=file_ids)
         else:
             await _send_media(message, files, caption)
     elif text:

@@ -4,6 +4,8 @@ import re
 from dataclasses import dataclass
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
+from telegram.constants import FileSizeLimit
+
 
 MAX_ITEMS = 20
 ALBUM_SIZE = 10
@@ -11,7 +13,7 @@ CAPTION_LIMIT = 1024
 TEXT_LIMIT = 4096
 POST_TEXT_FILE = 'post.txt'
 PHOTO_BYTES = 8_000_000
-VIDEO_BYTES = 48_000_000
+VIDEO_BYTES = FileSizeLimit.FILESIZE_UPLOAD
 POST_BYTES = 80_000_000
 HEAVY_VIDEO_BYTES = 200_000_000
 HEAVY_PHOTO_SOURCE_BYTES = 24_000_000
