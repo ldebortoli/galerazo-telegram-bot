@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.84.3] - 2026-12-11
+
+- Compartir la caché entre enlaces normales, cortos y Shorts de YouTube con el mismo ID, conservando las entradas anteriores.
+
 ## [0.84.2] - 2026-12-11
 
 - Admitir videos de hasta 2.000 MB en el envío pesado por MTProto, con temporales en disco y hasta 20 minutos por etapa de transferencia.

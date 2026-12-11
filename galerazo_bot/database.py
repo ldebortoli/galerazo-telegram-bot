@@ -1335,11 +1335,19 @@ class Database:
                 (chat_id, None if networks is None else " ".join(sorted(networks))),
             )
 
-    def get_cached_social_post(self, bot_id: int, url: str) -> CachedSocialPost | None:
+    def get_cached_social_post(
+        self, bot_id: int, url: str, *, aliases: tuple[str, ...] = (),
+    ) -> CachedSocialPost | None:
+        urls = (url, *aliases)
+        placeholders = ", ".join("?" for _ in urls)
         with self._connect() as conn:
             row = conn.execute(
-                "SELECT text, media FROM social_post_cache WHERE bot_id = ? AND url = ? AND expires_at > ?",
-                (bot_id, url, time()),
+                f"""
+                SELECT text, media FROM social_post_cache
+                WHERE bot_id = ? AND url IN ({placeholders}) AND expires_at > ?
+                ORDER BY expires_at DESC, url = ? DESC LIMIT 1
+                """,
+                (bot_id, *urls, time(), url),
             ).fetchone()
         if row is None:
             return None

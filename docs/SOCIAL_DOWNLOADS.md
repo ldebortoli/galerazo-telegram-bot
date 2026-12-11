@@ -26,6 +26,8 @@ Los errores aparecen como respuesta en el idioma del chat. Si Telegram interrump
 
 Para enlaces repetidos, el bot guarda en SQLite el texto y los identificadores de archivos que devuelve Telegram, con vencimiento de siete días desde el último envío confirmado. Ignora las entradas vencidas y las borra después del siguiente envío completo. La configuración del chat también se aplica a las publicaciones que están en caché. Si Telegram rechaza un identificador antes de que llegue cualquier parte, el bot intenta obtener la publicación de nuevo.
 
+En YouTube, los enlaces de `youtu.be`, `watch?v=` y `/shorts/` comparten caché cuando tienen el mismo ID de video. Las entradas vigentes guardadas con enlaces anteriores siguen disponibles. Si hay varias para el mismo video, se usa la confirmada más recientemente.
+
 Los pedidos de todos los chats se procesan por orden de llegada. La espera en la cola no cuenta para el tiempo de descarga ni de envío y el bot puede atender otros comandos mientras trabaja. Si la cola está completa, el bot avisa. Al reiniciar se descartan los pedidos que seguían esperando.
 
 ## Archivos pesados

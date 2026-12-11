@@ -16,6 +16,8 @@ from tests.test_social_downloads import URL, db, make_message
 
 CACHE_URL = parse_social_link(URL).url
 YOUTUBE_URL = 'https://youtu.be/EflMbGYHrsA'
+YOUTUBE_WATCH = 'https://www.youtube.com/watch?v=EflMbGYHrsA'
+YOUTUBE_SHORTS = 'https://www.youtube.com/shorts/EflMbGYHrsA'
 
 
 @pytest.fixture
@@ -56,6 +58,57 @@ async def deliver(service, db, message):
 def cache_rows(db):
     with sqlite3.connect(db.path) as conn:
         return conn.execute('SELECT url, expires_at FROM social_post_cache ORDER BY url').fetchall()
+
+
+async def test_youtube_aliases_share_the_successful_upload(db, monkeypatch):
+    db.set_social_downloads_enabled('-41', True)
+    service = delivery.SocialDownloads()
+    confirmed = SimpleNamespace(video=SimpleNamespace(file_id='video-from-youtube'))
+    attempted = []
+
+    async def download(link, directory):
+        attempted.append(link.url)
+        (directory/'01.mp4').touch()
+        (directory/POST_TEXT_FILE).write_text('Video caption', encoding='utf-8')
+
+    monkeypatch.setattr(delivery, '_download', download)
+    for link in (YOUTUBE_URL + '?si=tracking', YOUTUBE_WATCH + '&t=5', YOUTUBE_SHORTS):
+        message, bot = cache_message(link)
+        bot.send_video = AsyncMock(return_value=confirmed)
+        assert await deliver(service, db, message)
+        assert bot.send_video.await_args.kwargs['caption'] == 'Video caption'
+        if link != YOUTUBE_URL + '?si=tracking':
+            assert bot.send_video.await_args.kwargs['video'] == 'video-from-youtube'
+
+    assert attempted == [YOUTUBE_URL]
+    assert [row[0] for row in cache_rows(db)] == [YOUTUBE_WATCH]
+    assert db.get_cached_social_post(123, YOUTUBE_WATCH) == CachedSocialPost('Video caption', ((True, 'video-from-youtube'),))
+    assert db.get_cached_social_post(123, 'https://www.youtube.com/watch?v=eflMbGYHrsA') is None
+
+
+@pytest.mark.parametrize('legacy_url', [YOUTUBE_URL, YOUTUBE_SHORTS])
+async def test_newest_youtube_legacy_entry_renews_under_the_shared_key(db, monkeypatch, clock, legacy_url):
+    db.set_social_downloads_enabled('-41', True)
+    db.save_cached_social_post(123, YOUTUBE_WATCH, CachedSocialPost('Old', ((True, 'old-id'),)))
+    clock.return_value += 1
+    latest = CachedSocialPost('New', ((True, 'new-id'),))
+    db.save_cached_social_post(123, legacy_url, latest)
+    db.save_cached_social_post(124, legacy_url, CachedSocialPost('Other bot', ((True, 'other-id'),)))
+    clock.return_value += 1
+    download = AsyncMock()
+    monkeypatch.setattr(delivery, '_download', download)
+    message, bot = cache_message(YOUTUBE_WATCH)
+    bot.send_video = AsyncMock(return_value=SimpleNamespace(video=SimpleNamespace(file_id='new-id')))
+
+    assert await deliver(delivery.SocialDownloads(), db, message)
+    download.assert_not_awaited()
+    assert bot.send_video.await_args.kwargs['video'] == 'new-id'
+    assert db.get_cached_social_post(123, YOUTUBE_WATCH) == latest
+    with sqlite3.connect(db.path) as conn:
+        renewed = conn.execute(
+            'SELECT expires_at FROM social_post_cache WHERE bot_id = 123 AND url = ?', (YOUTUBE_WATCH,),
+        ).fetchone()[0]
+    assert renewed == clock.return_value + SOCIAL_CACHE_TTL_SECONDS
 
 
 @pytest.mark.parametrize('allow_youtube', [True, False])

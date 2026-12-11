@@ -38,7 +38,7 @@ SOCIAL_NETWORKS = {
 ALL_SOCIAL_NETWORKS = frozenset(SOCIAL_NETWORKS)
 _CANONICAL_HOST = {platform: f'www.{platform}.com' for platform in _HOSTS} | {'twitter': 'x.com'}
 _SHORT_ID = r'[\w-]{1,100}'
-_VIDEO_ID = r'[\w-]{11}'
+_VIDEO_ID = r'[A-Za-z0-9_-]{11}'
 
 
 @dataclass(frozen=True)
@@ -46,6 +46,19 @@ class SocialLink:
     platform: str
     kind: str
     url: str
+
+    @property
+    def cache_urls(self) -> tuple[str, ...]:
+        if self.platform != 'youtube':
+            return (self.url,)
+
+        parts = urlsplit(self.url)
+        video_id = parts.query.removeprefix('v=') if parts.path == '/watch' else parts.path.rsplit('/', 1)[-1]
+        return (
+            f'https://www.youtube.com/watch?v={video_id}',
+            f'https://youtu.be/{video_id}',
+            f'https://www.youtube.com/shorts/{video_id}',
+        )
 
 
 def parse_social_link(value: str) -> SocialLink | None:
