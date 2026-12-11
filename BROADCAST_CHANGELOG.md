@@ -6,7 +6,7 @@ cubre y debe pasar de `borrador` a `aprobado` antes de publicar una imagen. Una 
 vacía con estado `omitido` registra una excepción explícitamente solicitada por el usuario:
 el runtime avanza el cursor sin enviar un broadcast ni acumularla para otro release.
 
-## [0.84.3] desde=[0.83.1] estado=borrador
+## [0.84.3] desde=[0.83.1] estado=aprobado
 
 Novedades de Galerazo Bot v0.84.3
 
