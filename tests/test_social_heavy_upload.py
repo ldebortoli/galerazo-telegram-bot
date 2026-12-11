@@ -85,7 +85,7 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
         await service._heavy_slot.acquire()
     usage = Mock(return_value=SimpleNamespace(free=0 if state == 'disk-full' else HEAVY_POST_BYTES * 3))
     monkeypatch.setattr(delivery.shutil, 'disk_usage', usage)
-    regular = AsyncMock()
+    regular = AsyncMock(return_value=[SimpleNamespace(video=SimpleNamespace(file_id='confirmed-video'))])
     notice = AsyncMock()
     monkeypatch.setattr(delivery, '_send_media', regular)
     monkeypatch.setattr(service, '_report', notice)
@@ -120,7 +120,7 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
             prepare.assert_awaited_once()
             [video] = prepare.await_args.args[1]
             assert video.name == ('02.mp4' if state == 'mixed' else '01.mp4')
-            assert regular.await_args.kwargs['file_ids'] == {video: 'cached-video'}
+            assert delivery.SocialMedia(True, 'cached-video') in regular.await_args.args[1]
         else:
             prepare.assert_not_awaited()
             assert not regular.await_args.kwargs

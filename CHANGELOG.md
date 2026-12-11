@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.84] - 2026-12-11
+
+- Elegir en `/config` qué redes sociales pueden generar respuestas automáticas en cada chat.
+- Reenviar publicaciones repetidas con el texto y los identificadores de Telegram guardados hasta siete días desde el último envío confirmado.
+
 ## [0.83.1] - 2026-12-09
 
 - El bot reserva MTProto para subir cada video que supera los 50 MB de la Bot API. Entrega el álbum mediante la Bot API, conserva el orden y divide los lotes de archivos normales para limitar cada carga.

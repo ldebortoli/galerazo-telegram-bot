@@ -2,7 +2,9 @@
 
 Activa **Descargas de redes sociales** en `/config` en un chat privado o como administrador de un grupo o supergrupo. La opción empieza en **No** en cada chat, incluidos los chats existentes. En grupos, Telegram tiene que entregarle al bot los mensajes normales. Esto ocurre si el bot es administrador o si tiene desactivado el modo de privacidad para grupos.
 
-Cuando el bot recibe un mensaje nuevo con enlaces, toma la primera publicación compatible y responde al mensaje en su mismo tema. Admite Reels y publicaciones de Instagram, videos y fotos de TikTok, Shorts y videos individuales de YouTube, Reels, videos y publicaciones de Facebook, y posts de `x.com` o `twitter.com`. Las cuentas privadas, el contenido con DRM y las publicaciones que requieren una sesión quedan fuera. Las redes pueden aplicar restricciones regionales o de acceso automatizado.
+Al activar las descargas, puedes elegir Instagram, YouTube, TikTok, Facebook y X (Twitter). **Todas** activa las cinco. Al desmarcar **Todas**, las selecciones individuales se conservan. Desmarcar una red también desmarca **Todas**. Apagar las descargas conserva la selección para cuando las vuelvas a activar.
+
+Cuando el bot recibe un mensaje nuevo con enlaces, toma la primera publicación compatible de una red habilitada y responde al mensaje en su mismo tema. Admite Reels y publicaciones de Instagram, videos y fotos de TikTok, Shorts y videos individuales de YouTube, Reels, videos y publicaciones de Facebook, y posts de `x.com` o `twitter.com`. Las cuentas privadas, el contenido con DRM y las publicaciones que requieren una sesión quedan fuera de las nuevas descargas. Las redes pueden aplicar restricciones regionales o de acceso automatizado.
 
 Incluye el texto que provee la publicación. Cuando hay archivos, el primer elemento lleva el pie. Un post que solo tiene texto, como un tuit sin archivos, recibe una respuesta de texto. Si el texto supera el límite, el bot conserva el inicio y agrega un aviso al final.
 
@@ -20,6 +22,8 @@ Incluye el texto que provee la publicación. Cuando hay archivos, el primer elem
 Telegram representa los álbumes en el chat y controla la navegación al abrirlos. El bot mantiene el orden al dividir un álbum de más de diez archivos o una carga de más de 80 MB. Los videos se buscan en MP4 progresivo y la resolución depende del formato disponible. Los enlaces a perfiles y listas de reproducción no se procesan.
 
 Los errores aparecen como respuesta en el idioma del chat. Si Telegram interrumpe un envío, el bot avisa que no tiene confirmación y deja que el usuario compruebe qué llegó. El bot elimina los archivos temporales al finalizar. El descargador trabaja con HTTPS, destinos públicos permitidos y sin las credenciales de Telegram.
+
+Para enlaces repetidos, el bot guarda en SQLite el texto y los identificadores de archivos que devuelve Telegram, con vencimiento de siete días desde el último envío confirmado. Ignora las entradas vencidas y las borra después del siguiente envío completo. La configuración del chat también se aplica a las publicaciones que están en caché. Si Telegram rechaza un identificador antes de que llegue cualquier parte, el bot intenta obtener la publicación de nuevo.
 
 ## Archivos pesados
 

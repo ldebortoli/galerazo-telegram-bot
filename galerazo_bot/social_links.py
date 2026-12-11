@@ -28,6 +28,14 @@ _HOSTS = {
     'youtube': {'youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'},
     'twitter': {'x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com'},
 }
+SOCIAL_NETWORKS = {
+    'instagram': 'Instagram',
+    'youtube': 'YouTube',
+    'tiktok': 'TikTok',
+    'facebook': 'Facebook',
+    'twitter': 'X (Twitter)',
+}
+ALL_SOCIAL_NETWORKS = frozenset(SOCIAL_NETWORKS)
 _CANONICAL_HOST = {platform: f'www.{platform}.com' for platform in _HOSTS} | {'twitter': 'x.com'}
 _SHORT_ID = r'[\w-]{1,100}'
 _VIDEO_ID = r'[\w-]{11}'
