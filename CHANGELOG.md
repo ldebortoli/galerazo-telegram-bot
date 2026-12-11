@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.84.1] - 2026-12-11
+
+- Procesar las descargas y envíos sociales de todos los chats en una cola compartida, de a uno y sin bloquear otros comandos.
+
 ## [0.84] - 2026-12-11
 
 - Elegir en `/config` qué redes sociales pueden generar respuestas automáticas en cada chat.

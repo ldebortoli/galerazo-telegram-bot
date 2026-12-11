@@ -47,7 +47,7 @@ def cache_message(*urls):
 
 async def deliver(service, db, message):
     tasks = Mock()
-    await service.consider(SimpleNamespace(create_task=tasks), db, message)
+    await service.consider(SimpleNamespace(running=True, create_task=tasks), db, message)
     if tasks.called:
         await tasks.call_args.args[0]
     return tasks.called
@@ -105,7 +105,7 @@ async def test_disabled_after_queuing_never_reads_the_cache(db, monkeypatch):
     message, _ = cache_message(URL)
     tasks = Mock()
     service = delivery.SocialDownloads()
-    await service.consider(SimpleNamespace(create_task=tasks), db, message)
+    await service.consider(SimpleNamespace(running=True, create_task=tasks), db, message)
     db.set_social_download_networks('-41', frozenset())
     read = Mock()
     monkeypatch.setattr(db, 'get_cached_social_post', read)

@@ -17,13 +17,16 @@ Incluye el texto que provee la publicación. Cuando hay archivos, el primer elem
 | Texto al pie de un archivo o álbum | 1024 caracteres, incluido el aviso si se recorta |
 | Respuesta que solo contiene texto | 4096 caracteres, incluido el aviso si se recorta |
 | Tiempo de descarga | 75 segundos |
-| Descargas simultáneas | Una por chat, dos para el bot |
+| Trabajos sociales simultáneos | Uno para todo el bot |
+| Cola de espera | Hasta veinte pedidos de cualquier chat |
 
 Telegram representa los álbumes en el chat y controla la navegación al abrirlos. El bot mantiene el orden al dividir un álbum de más de diez archivos o una carga de más de 80 MB. Los videos se buscan en MP4 progresivo y la resolución depende del formato disponible. Los enlaces a perfiles y listas de reproducción no se procesan.
 
 Los errores aparecen como respuesta en el idioma del chat. Si Telegram interrumpe un envío, el bot avisa que no tiene confirmación y deja que el usuario compruebe qué llegó. El bot elimina los archivos temporales al finalizar. El descargador trabaja con HTTPS, destinos públicos permitidos y sin las credenciales de Telegram.
 
 Para enlaces repetidos, el bot guarda en SQLite el texto y los identificadores de archivos que devuelve Telegram, con vencimiento de siete días desde el último envío confirmado. Ignora las entradas vencidas y las borra después del siguiente envío completo. La configuración del chat también se aplica a las publicaciones que están en caché. Si Telegram rechaza un identificador antes de que llegue cualquier parte, el bot intenta obtener la publicación de nuevo.
+
+Los pedidos de todos los chats se procesan por orden de llegada. La espera en la cola no cuenta para el tiempo de descarga ni de envío y el bot puede atender otros comandos mientras trabaja. Si la cola está completa, el bot avisa. Al reiniciar se descartan los pedidos que seguían esperando.
 
 ## Archivos pesados
 

@@ -28,7 +28,7 @@ from .social_links import (
 
 logger = logging.getLogger(__name__)
 SUPPORTED_CHATS = {'private', 'group', 'supergroup'}
-_MAX_JOBS = 2
+_MAX_WAITING_JOBS = 20
 _DOWNLOAD_TIMEOUT = 75
 
 
@@ -168,9 +168,9 @@ async def _send_post(message: Message, directory: Path, language: str,
 
 class SocialDownloads:
     def __init__(self, heavy: HeavySocialUpload | None = None) -> None:
-        self._active_chats: set[int] = set()
         self._heavy = heavy
-        self._heavy_slot = asyncio.Lock()
+        self._transfer_lock = asyncio.Lock()
+        self._scheduled = 0
 
     async def consider(self, application: Application, db: Database, message: Message) -> None:
         if message.chat.type not in SUPPORTED_CHATS:
@@ -187,11 +187,19 @@ class SocialDownloads:
         link = next((candidate for candidate in chain((first_link,), links) if candidate.platform in selected), None)
         if link is None:
             return
-        if chat_id in self._active_chats or len(self._active_chats) >= _MAX_JOBS:
+        if self._scheduled >= 1 + _MAX_WAITING_JOBS:
             await self._report(message, settings.language, 'busy')
             return
-        self._active_chats.add(chat_id)
-        application.create_task(self._deliver(db, message, link), name='social-media-download')
+        self._scheduled += 1
+        application.create_task(self._run_queued(application, db, message, link), name='social-media-download')
+
+    async def _run_queued(self, application: Application, db: Database, message: Message, link: SocialLink) -> None:
+        try:
+            async with self._transfer_lock:
+                if application.running:
+                    await self._deliver(db, message, link)
+        finally:
+            self._scheduled -= 1
 
     async def _deliver(self, db: Database, message: Message, link: SocialLink) -> None:
         try:
@@ -220,12 +228,9 @@ class SocialDownloads:
                     raise
                 if not db.get_chat_settings(str(message.chat_id)).allows_social_download(link.platform):
                     return
-                if self._heavy_slot.locked():
-                    raise WorkerError('busy') from error
-                async with self._heavy_slot:
-                    if shutil.disk_usage(self._heavy.spool).free < HEAVY_POST_BYTES * 2:
-                        raise WorkerError('temporary') from error
-                    post = await self._attempt(db, message, link, self._heavy)
+                if shutil.disk_usage(self._heavy.spool).free < HEAVY_POST_BYTES * 2:
+                    raise WorkerError('temporary') from error
+                post = await self._attempt(db, message, link, self._heavy)
             if post is not None:
                 self._save_cache(db, bot_id, link.url, post)
         except WorkerError as error:
@@ -236,8 +241,6 @@ class SocialDownloads:
             await self._report_if_enabled(db, message, link.platform, 'send')
         except OSError:
             await self._report_if_enabled(db, message, link.platform, 'temporary')
-        finally:
-            self._active_chats.remove(message.chat_id)
 
     async def _attempt(self, db: Database, message: Message, link: SocialLink,
                        heavy: HeavySocialUpload | None = None) -> CachedSocialPost | None:
