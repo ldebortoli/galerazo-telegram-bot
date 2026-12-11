@@ -34,13 +34,13 @@ Los pedidos de todos los chats se procesan por orden de llegada. La espera en la
 
 | Límite de archivos pesados | Valor |
 | --- | --- |
-| Por video MP4 | 200 MB |
+| Por video MP4 | 2.000 MB |
 | Por foto de origen | 24 MB, reducida a JPEG apto para Telegram de hasta 8 MB |
-| Por publicación | 20 archivos y 240 MB |
-| Tiempo de descarga y de envío | Hasta 240 s para descargar y 300 s para enviar |
+| Por publicación | 20 archivos y 2.040 MB |
+| Tiempo de descarga y de subida por MTProto | Hasta 20 minutos por etapa |
 | Trabajos pesados simultáneos | 1 para el bot |
 
-Los trabajos pesados usan `.social-media-spool` en el directorio de la base de datos. En el VPS, ese directorio está en el volumen de disco de Galerazo. El bot comprueba el espacio disponible y elimina los archivos cuando termina el intento. Al iniciar, elimina los directorios de trabajos propios que quedaron después de un cierre inesperado. El límite de RAM de 1 GiB del conjunto sigue vigente.
+Los trabajos pesados usan `.social-media-spool` en el directorio de la base de datos. En el VPS, ese directorio está en el volumen de disco de Galerazo. La transferencia lee el video por bloques. El bot exige al menos 4.080 MB libres como margen y elimina los archivos cuando termina el intento. Al iniciar, elimina los directorios de trabajos propios que quedaron después de un cierre inesperado. El límite de RAM de 1 GiB del conjunto sigue vigente.
 
 En Windows, YouTube requiere Node.js 22 o posterior accesible en `PATH`; Docker incluye Node.js y el lock instala EJS. El intercambio híbrido TLS `X25519MLKEM768` depende del OpenSSL del runtime y de que el servidor remoto lo negocie. Los chats y servidores de Telegram conservan sus propios protocolos de cifrado.
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -143,7 +144,38 @@ def test_heavy_worker_bounds_both_video_and_total_bytes(tmp_path, monkeypatch):
 
     monkeypatch.setattr(worker, '_copy_media', copy)
     worker.download(link, tmp_path, Mock(), heavy=True)
-    assert limits == [HEAVY_VIDEO_BYTES, HEAVY_POST_BYTES - HEAVY_VIDEO_BYTES]
+    assert limits == [2_000_000_000, 40_000_000]
+    assert HEAVY_POST_BYTES == 2_040_000_000
+
+
+@pytest.mark.parametrize('extra_bytes', [0, 1])
+def test_worker_streams_the_two_gigabyte_boundary_without_buffering_it(extra_bytes):
+    size = 2_000_000_000 + extra_bytes
+    count = 0
+
+    def chunks(chunk_size):
+        assert chunk_size == 64 * 1024
+        chunk = bytes(chunk_size)
+        full, remainder = divmod(size, chunk_size)
+        for _ in range(full):
+            yield chunk
+        yield chunk[:remainder]
+
+    def write(block):
+        nonlocal count
+        count += len(block)
+
+    response = SimpleNamespace(headers={}, raise_for_status=lambda: None, iter_content=chunks)
+    session = SimpleNamespace(get=lambda *_args, **_kwargs: nullcontext(response))
+    file = SimpleNamespace(open=lambda _mode: nullcontext(SimpleNamespace(write=write)))
+    if extra_bytes:
+        with pytest.raises(worker.DownloadFailure) as error:
+            worker._copy_media(session, 'https://a.googlevideo.com/test', {}, file, HEAVY_VIDEO_BYTES)
+        assert error.value.code == SIZE_LIMIT_EXIT
+        assert count < HEAVY_VIDEO_BYTES
+    else:
+        assert worker._copy_media(session, 'https://a.googlevideo.com/test', {}, file, HEAVY_VIDEO_BYTES) == size
+        assert count == size
 
 
 def test_gallery_normalization_respects_remaining_post_disk_budget(tmp_path, monkeypatch):

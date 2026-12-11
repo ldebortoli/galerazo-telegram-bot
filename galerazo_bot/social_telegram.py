@@ -30,6 +30,7 @@ logger = logging.getLogger(__name__)
 SUPPORTED_CHATS = {'private', 'group', 'supergroup'}
 _MAX_WAITING_JOBS = 20
 _DOWNLOAD_TIMEOUT = 75
+_HEAVY_DOWNLOAD_TIMEOUT = 20 * 60
 
 
 class WorkerError(Exception):
@@ -69,7 +70,7 @@ async def _download(link: SocialLink, directory: Path, *, heavy: bool = False) -
         stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
     )
     try:
-        code = await asyncio.wait_for(process.wait(), 240 if heavy else _DOWNLOAD_TIMEOUT)
+        code = await asyncio.wait_for(process.wait(), _HEAVY_DOWNLOAD_TIMEOUT if heavy else _DOWNLOAD_TIMEOUT)
     finally:
         if process.returncode is None:
             process.kill()
