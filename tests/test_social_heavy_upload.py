@@ -73,7 +73,7 @@ async def test_mtproto_prepares_videos_without_posting(tmp_path, monkeypatch, st
     assert factory.call_args.kwargs['request_retries'] == 2
 
 
-@pytest.mark.parametrize('state', ['disabled', 'unavailable', 'busy', 'disk-full', 'small', 'large', 'album', 'mixed'])
+@pytest.mark.parametrize('state', ['disabled', 'unavailable', 'disk-full', 'small', 'large', 'album', 'mixed'])
 async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tmp_path, monkeypatch, state):
     db.set_social_downloads_enabled('-41', True)
     spool = tmp_path / 'heavy'
@@ -81,8 +81,6 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
     prepare = AsyncMock(side_effect=lambda message, paths: {path: 'cached-video' for path in paths})
     service = delivery.SocialDownloads(None if state == 'unavailable'
                                        else SimpleNamespace(spool=spool, prepare_video_ids=prepare))
-    if state == 'busy':
-        await service._heavy_slot.acquire()
     usage = Mock(return_value=SimpleNamespace(free=0 if state == 'disk-full' else HEAVY_POST_BYTES * 3))
     monkeypatch.setattr(delivery.shutil, 'disk_usage', usage)
     regular = AsyncMock(return_value=[SimpleNamespace(video=SimpleNamespace(file_id='confirmed-video'))])
@@ -109,7 +107,7 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
 
     monkeypatch.setattr(delivery, '_download', download)
     message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
-    application = SimpleNamespace(create_task=Mock())
+    application = SimpleNamespace(running=True, create_task=Mock())
     await service.consider(application, db, message)
     await application.create_task.call_args.args[0]
     assert not any(spool.iterdir())
@@ -127,7 +125,7 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
     else:
         assert len(origins) == 1
         if state != 'disabled':
-            expected = {'unavailable': 'limit', 'busy': 'busy', 'disk-full': 'temporary'}[state]
+            expected = {'unavailable': 'limit', 'disk-full': 'temporary'}[state]
             notice.assert_awaited_once_with(message, 'es', expected)
         prepare.assert_not_awaited()
 

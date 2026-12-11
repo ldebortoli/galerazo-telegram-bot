@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import sqlite3
 from datetime import datetime, timezone
 from types import SimpleNamespace
@@ -63,8 +64,8 @@ def test_links_to_other_destinations_and_non_posts_are_ignored(url):
     assert parse_social_link(url) is None
 
 
-def make_message(chat_type='supergroup', *, text=None, caption=None, entities=(), caption_entities=(), topic=False):
-    message = Message(1, datetime.now(timezone.utc), Chat(-41, chat_type), text=text, caption=caption,
+def make_message(chat_type='supergroup', *, chat_id=-41, text=None, caption=None, entities=(), caption_entities=(), topic=False):
+    message = Message(1, datetime.now(timezone.utc), Chat(chat_id, chat_type), text=text, caption=caption,
                       entities=entities, caption_entities=caption_entities, is_topic_message=topic,
                       message_thread_id=7)
     message.set_bot(SimpleNamespace(id=123))
@@ -211,16 +212,16 @@ async def test_enabled_chat_receives_safe_error_and_releases_slot(db, monkeypatc
     monkeypatch.setattr(delivery, '_download', AsyncMock(side_effect=failure))
     report = AsyncMock()
     monkeypatch.setattr(service, '_report', report)
-    app = SimpleNamespace(create_task=Mock())
+    app = SimpleNamespace(running=True, create_task=Mock())
     await service.consider(app, db, message)
     await app.create_task.call_args.args[0]
     report.assert_awaited_once_with(message, 'es', expected)
-    assert service._active_chats == set()
+    assert service._scheduled == 0
 
 
 async def test_download_runs_only_when_enabled_and_drops_result_after_disable(db, monkeypatch):
     service = delivery.SocialDownloads()
-    app = SimpleNamespace(create_task=Mock())
+    app = SimpleNamespace(running=True, create_task=Mock())
     message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
     await service.consider(app, db, message)
     app.create_task.assert_not_called()
@@ -232,20 +233,86 @@ async def test_download_runs_only_when_enabled_and_drops_result_after_disable(db
         (directory / '01.jpg').write_bytes(b'photo')
 
     monkeypatch.setattr(delivery, '_download', download)
-    report = AsyncMock()
-    monkeypatch.setattr(service, '_report', report)
     await service.consider(app, db, make_message(chat_type='channel', text=URL))
     await service.consider(app, db, make_message(text='hello'))
     await service.consider(app, db, message)
     task = app.create_task.call_args.args[0]
-    await service.consider(app, db, message)
-    report.assert_awaited_once_with(message, 'es', 'busy')
     await task
     send.assert_awaited_once()
     await service.consider(app, db, message)
     db.set_social_downloads_enabled('-41', False)
     await app.create_task.call_args.args[0]
     assert send.await_count == 1
+
+
+async def test_social_jobs_wait_for_the_previous_upload_in_arrival_order_while_config_responds(db, monkeypatch):
+    service = delivery.SocialDownloads()
+    db.set_social_downloads_enabled('-41', True)
+    db.set_social_downloads_enabled('-42', True)
+    operations = []
+    tasks = []
+    first_upload = asyncio.Event()
+    release_first = asyncio.Event()
+
+    def create_task(coroutine, *, name):
+        tasks.append(asyncio.create_task(coroutine, name=name))
+
+    app = SimpleNamespace(running=True, create_task=create_task)
+
+    async def download(link, directory):
+        operations.append(('download', link.url))
+        (directory / '01.jpg').touch()
+
+    async def send(message, *_):
+        operations.append(('send', message.text))
+        if len(operations) == 2:
+            first_upload.set()
+            await release_first.wait()
+        return [SimpleNamespace(video=None, photo=[SimpleNamespace(file_id='confirmed')])]
+
+    monkeypatch.setattr(delivery, '_download', download)
+    monkeypatch.setattr(delivery, '_send_media', send)
+    urls = [URL, 'https://youtu.be/EflMbGYHrsA', 'https://x.com/jack/status/20']
+    for chat_id, url in zip((-41, -41, -42), urls, strict=True):
+        message = make_message(chat_id=chat_id, text=url, entities=(MessageEntity('url', 0, len(url)),))
+        await service.consider(app, db, message)
+
+    try:
+        await asyncio.wait_for(first_upload.wait(), timeout=3)
+        await asyncio.sleep(0)
+        assert operations == [('download', parse_social_link(URL).url), ('send', URL)]
+        config_message = SimpleNamespace(chat=Chat(-41, 'supergroup'), reply_text=AsyncMock())
+        assert await telegram_bot._send_config_menu(db, config_message)
+        config_message.reply_text.assert_awaited_once()
+    finally:
+        release_first.set()
+        await asyncio.gather(*tasks)
+
+    assert operations == [event for url in urls for event in [('download', parse_social_link(url).url), ('send', url)]]
+    assert service._scheduled == 0
+
+
+async def test_full_social_queue_replies_and_waiting_jobs_do_not_start_on_shutdown(db, monkeypatch):
+    service = delivery.SocialDownloads()
+    app = SimpleNamespace(running=True, create_task=Mock())
+    db.set_social_downloads_enabled('-41', True)
+    message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
+    report = AsyncMock()
+    extract = AsyncMock()
+    monkeypatch.setattr(delivery, '_MAX_WAITING_JOBS', 1)
+    monkeypatch.setattr(delivery, '_download', extract)
+    monkeypatch.setattr(service, '_report', report)
+    for _ in range(3):
+        await service.consider(app, db, message)
+
+    assert app.create_task.call_count == 2
+    report.assert_awaited_once_with(message, 'es', 'busy')
+    app.running = False
+    for call in app.create_task.call_args_list:
+        await call.args[0]
+
+    extract.assert_not_awaited()
+    assert service._scheduled == 0
 
 
 async def test_error_reply_never_exposes_api_details():
@@ -256,7 +323,7 @@ async def test_error_reply_never_exposes_api_details():
 
 async def test_disabling_config_during_extraction_suppresses_failure_notice(db, monkeypatch):
     service = delivery.SocialDownloads()
-    app = SimpleNamespace(create_task=Mock())
+    app = SimpleNamespace(running=True, create_task=Mock())
     message = make_message(text=URL, entities=(MessageEntity('url', 0, len(URL)),))
     db.set_social_downloads_enabled('-41', True)
     report = AsyncMock()
