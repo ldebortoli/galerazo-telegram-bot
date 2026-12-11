@@ -12,6 +12,9 @@ from telethon.errors import RPCError
 from .config import Settings
 
 
+_UPLOAD_TIMEOUT = 20 * 60
+
+
 class HeavySocialUpload:
     def __init__(self, settings: Settings) -> None:
         if settings.telegram_api_id is None or not settings.telegram_api_hash:
@@ -33,7 +36,7 @@ class HeavySocialUpload:
                                 timeout=15, request_retries=2, flood_sleep_threshold=0)
         file_ids: dict[Path, str] = {}
         try:
-            async with asyncio.timeout(300):
+            async with asyncio.timeout(_UPLOAD_TIMEOUT):
                 await client.connect()
                 sender = await client.sign_in(bot_token=self._token)
                 if not sender.bot or sender.id != message.get_bot().id:
