@@ -208,8 +208,9 @@ class SocialDownloads:
             if not settings.allows_social_download(link.platform):
                 return
             bot_id = message.get_bot().id
+            cache_url, *legacy_urls = link.cache_urls
             try:
-                cached = db.get_cached_social_post(bot_id, link.url)
+                cached = db.get_cached_social_post(bot_id, cache_url, aliases=tuple(legacy_urls))
             except sqlite3.Error as error:
                 logger.warning('Could not read social post cache (%s)', type(error).__name__)
                 cached = None
@@ -220,7 +221,7 @@ class SocialDownloads:
                 except InvalidCachedMedia:
                     pass
                 else:
-                    self._save_cache(db, bot_id, link.url, post)
+                    self._save_cache(db, bot_id, cache_url, post)
                     return
             try:
                 post = await self._attempt(db, message, link)
@@ -233,7 +234,7 @@ class SocialDownloads:
                     raise WorkerError('temporary') from error
                 post = await self._attempt(db, message, link, self._heavy)
             if post is not None:
-                self._save_cache(db, bot_id, link.url, post)
+                self._save_cache(db, bot_id, cache_url, post)
         except WorkerError as error:
             await self._report_if_enabled(db, message, link.platform, str(error))
         except TimeoutError:

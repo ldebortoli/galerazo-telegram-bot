@@ -6,6 +6,14 @@ cubre y debe pasar de `borrador` a `aprobado` antes de publicar una imagen. Una 
 vacía con estado `omitido` registra una excepción explícitamente solicitada por el usuario:
 el runtime avanza el cursor sin enviar un broadcast ni acumularla para otro release.
 
+## [0.84.3] desde=[0.83.1] estado=borrador
+
+Novedades de Galerazo Bot v0.84.3
+
+En /config podés elegir qué redes habilitar para las descargas automáticas de cada chat. Marcá Todas para habilitarlas juntas o ajustá cada red por separado.
+
+Los enlaces se procesan de a uno y el bot sigue respondiendo a otros comandos. Los videos pueden pesar hasta 2 GB. Si vuelve a aparecer un enlace que el bot ya envió, puede reutilizar el texto y la multimedia durante siete días desde el último envío confirmado. En YouTube también se reutilizan cuando el mismo video llega en un enlace corto, normal o de Shorts.
+
 ## [0.84.2] desde=[0.83.1] estado=borrador
 
 Novedades de Galerazo Bot v0.84.2
