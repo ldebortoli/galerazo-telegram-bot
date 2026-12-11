@@ -1,7 +1,7 @@
 {
   "es": {
     "title": "Descargas de redes sociales",
-    "prompt": "¿Compartir automáticamente fotos y videos de publicaciones públicas en este chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "¿Compartir automáticamente fotos y videos de publicaciones públicas en este chat?",
     "busy": "Hay otras descargas en curso. Intenta de nuevo en un momento.",
     "limit": "La publicación supera el límite de tamaño o de archivos.",
     "restricted": "La red social pide iniciar sesión o restringe el acceso a esta publicación.",
@@ -10,11 +10,12 @@
     "network": "No se pudo conectar con la red social. Intenta de nuevo.",
     "send": "Telegram no confirmó el envío completo. Revisa el chat antes de volver a intentarlo.",
     "temporary": "La descarga no está disponible por un problema del bot. Intenta más tarde.",
-    "truncated": "Texto recortado porque supera el límite de Telegram."
+    "truncated": "Texto recortado porque supera el límite de Telegram.",
+    "all": "Todas"
   },
   "es_ES": {
     "title": "Descargas de redes sociales",
-    "prompt": "¿Compartir automáticamente fotos y vídeos de publicaciones públicas en este chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "¿Compartir automáticamente fotos y vídeos de publicaciones públicas en este chat?",
     "busy": "Hay otras descargas en curso. Intenta de nuevo en un momento.",
     "limit": "La publicación supera el límite de tamaño o de archivos.",
     "restricted": "La red social pide iniciar sesión o restringe el acceso a esta publicación.",
@@ -23,11 +24,12 @@
     "network": "No se pudo conectar con la red social. Intenta de nuevo.",
     "send": "Telegram no confirmó el envío completo. Revisa el chat antes de volver a intentarlo.",
     "temporary": "La descarga no está disponible por un problema del bot. Intenta más tarde.",
-    "truncated": "Texto recortado porque supera el límite de Telegram."
+    "truncated": "Texto recortado porque supera el límite de Telegram.",
+    "all": "Todas"
   },
   "en": {
     "title": "Social media downloads",
-    "prompt": "Automatically share photos and videos from public posts in this chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatically share photos and videos from public posts in this chat?",
     "busy": "Other downloads are running. Try again in a moment.",
     "limit": "The post exceeds the file size or item limit.",
     "restricted": "The social network requires sign-in or restricts access to this post.",
@@ -36,11 +38,12 @@
     "network": "Could not connect to the social network. Try again.",
     "send": "Telegram did not confirm the full upload. Check the chat before trying again.",
     "temporary": "Downloads are unavailable because of a bot error. Try again later.",
-    "truncated": "Text shortened because it exceeds Telegram’s limit."
+    "truncated": "Text shortened because it exceeds Telegram’s limit.",
+    "all": "All"
   },
   "ru": {
     "title": "Загрузки из социальных сетей",
-    "prompt": "Автоматически делиться фотографиями и видео из публичных публикаций в этом чате?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Автоматически делиться фотографиями и видео из публичных публикаций в этом чате?",
     "busy": "Остальные загрузки идут. Повторите попытку через минуту.",
     "limit": "Сообщение превышает размер файла или ограничение на количество элементов.",
     "restricted": "Социальная сеть требует авторизации или ограничивает доступ к этому посту.",
@@ -49,11 +52,12 @@
     "network": "Не удалось подключиться к социальной сети. Попробуйте еще раз.",
     "send": "Telegram не подтвердил полную загрузку. Прежде чем повторить попытку, проверьте чат.",
     "temporary": "Загрузки недоступны из-за ошибки бота. Повторите попытку позже.",
-    "truncated": "Текст сокращен, поскольку его длина превышает ограничение."
+    "truncated": "Текст сокращен, поскольку его длина превышает ограничение.",
+    "all": "Все социальные сети"
   },
   "la": {
     "title": "Imaginum e retibus socialibus receptio",
-    "prompt": "Visne imagines et pelliculas ex nuntiis publicis hic sponte communicare?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Visne imagines et pelliculas ex nuntiis publicis hic sponte communicare?",
     "busy": "Alia documenta nunc recipiuntur. Post breve tempus iterum conare.",
     "limit": "Nuntius modum magnitudinis aut numeri documentorum excedit.",
     "restricted": "Rete sociale ut rationem ineas postulat aut aditum ad hunc nuntium restringit.",
@@ -62,11 +66,12 @@
     "network": "Coniunctio cum rete sociali fieri non potuit. Iterum conare.",
     "send": "Telegram documenta omnia missa esse non confirmavit. Hunc colloquium inspice antequam iterum coneris.",
     "temporary": "Ob errorem automati documenta recipi nequeunt. Postea iterum conare.",
-    "truncated": "Textus abbreviatus est quia modum Telegram excedit."
+    "truncated": "Textus abbreviatus est quia modum Telegram excedit.",
+    "all": "Omnia retia socialia"
   },
   "ja": {
     "title": "ソーシャルメディアのダウンロード",
-    "prompt": "このチャットの公開投稿から写真やビデオを自動的に共有しますか?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "このチャットの公開投稿から写真やビデオを自動的に共有しますか?",
     "busy": "他のダウンロードが実行中です。しばらくしてからもう一度試してください。",
     "limit": "投稿がファイル サイズまたはアイテムの制限を超えています。",
     "restricted": "ソーシャル ネットワークではサインインが必要か、この投稿へのアクセスが制限されています。",
@@ -75,11 +80,12 @@
     "network": "ソーシャルネットワークに接続できませんでした。もう一度やり直してください。",
     "send": "Telegram は完全なアップロードを確認していません。もう一度試す前にチャットを確認してください。",
     "temporary": "ボットエラーのためダウンロードできません。後でもう一度試してください。",
-    "truncated": "長さ制限を超えているため、テキストが短縮されました。"
+    "truncated": "長さ制限を超えているため、テキストが短縮されました。",
+    "all": "すべてのソーシャルネットワーク"
   },
   "it": {
     "title": "Download dai social media",
-    "prompt": "Condividere automaticamente foto e video dai post pubblici in questa chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Condividere automaticamente foto e video dai post pubblici in questa chat?",
     "busy": "Altri download sono in esecuzione. Riprova tra un attimo.",
     "limit": "Il post supera la dimensione del file o il limite degli elementi.",
     "restricted": "Il social network richiede l'accesso o limita l'accesso a questo post.",
@@ -88,11 +94,12 @@
     "network": "Impossibile connettersi al social network. Riprova.",
     "send": "Telegram non ha confermato il caricamento completo. Controlla la chat prima di riprovare.",
     "temporary": "I download non sono disponibili a causa di un errore del bot. Riprova più tardi.",
-    "truncated": "Testo accorciato perché supera il limite di lunghezza."
+    "truncated": "Testo accorciato perché supera il limite di lunghezza.",
+    "all": "Tutti i social network"
   },
   "fr": {
     "title": "Téléchargements sur les réseaux sociaux",
-    "prompt": "Partager automatiquement des photos et des vidéos de publications publiques dans ce chat ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Partager automatiquement des photos et des vidéos de publications publiques dans ce chat ?",
     "busy": "D'autres téléchargements sont en cours. Réessayez dans un instant.",
     "limit": "La publication dépasse la taille du fichier ou la limite d'éléments.",
     "restricted": "Le réseau social nécessite une connexion ou restreint l'accès à cette publication.",
@@ -101,11 +108,12 @@
     "network": "Impossible de se connecter au réseau social. Essayer à nouveau.",
     "send": "Telegram n'a pas confirmé le téléchargement complet. Vérifiez le chat avant de réessayer.",
     "temporary": "Les téléchargements ne sont pas disponibles en raison d'une erreur du robot. Réessayez plus tard.",
-    "truncated": "Texte raccourci car il dépasse la longueur limite."
+    "truncated": "Texte raccourci car il dépasse la longueur limite.",
+    "all": "Tous les réseaux sociaux"
   },
   "de": {
     "title": "Social-Media-Downloads",
-    "prompt": "Fotos und Videos aus öffentlichen Beiträgen in diesem Chat automatisch teilen?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Fotos und Videos aus öffentlichen Beiträgen in diesem Chat automatisch teilen?",
     "busy": "Andere Downloads laufen. Versuchen Sie es gleich noch einmal.",
     "limit": "Der Beitrag überschreitet die Dateigröße oder das Elementlimit.",
     "restricted": "Das soziale Netzwerk erfordert eine Anmeldung oder schränkt den Zugriff auf diesen Beitrag ein.",
@@ -114,11 +122,12 @@
     "network": "Es konnte keine Verbindung zum sozialen Netzwerk hergestellt werden. Versuchen Sie es erneut.",
     "send": "Telegram hat den vollständigen Upload nicht bestätigt. Überprüfen Sie den Chat, bevor Sie es erneut versuchen.",
     "temporary": "Downloads sind aufgrund eines Bot-Fehlers nicht verfügbar. Versuchen Sie es später noch einmal.",
-    "truncated": "Der Text wurde gekürzt, da er die Längenbeschränkung überschreitet."
+    "truncated": "Der Text wurde gekürzt, da er die Längenbeschränkung überschreitet.",
+    "all": "Alle sozialen Netzwerke"
   },
   "nl": {
     "title": "Downloaden van sociale media",
-    "prompt": "Automatisch foto's en video's van openbare berichten delen in deze chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatisch foto's en video's van openbare berichten delen in deze chat?",
     "busy": "Er zijn andere downloads actief. Probeer het zo nog eens.",
     "limit": "Het bericht overschrijdt de bestandsgrootte of de itemlimiet.",
     "restricted": "Het sociale netwerk vereist inloggen of beperkt de toegang tot dit bericht.",
@@ -127,11 +136,12 @@
     "network": "Kan geen verbinding maken met het sociale netwerk. Probeer het opnieuw.",
     "send": "Telegram heeft de volledige upload niet bevestigd. Controleer de chat voordat u het opnieuw probeert.",
     "temporary": "Downloads zijn niet beschikbaar vanwege een botfout. Probeer het later opnieuw.",
-    "truncated": "Tekst ingekort omdat deze de lengtelimiet overschrijdt."
+    "truncated": "Tekst ingekort omdat deze de lengtelimiet overschrijdt.",
+    "all": "Alle sociale netwerken"
   },
   "zh_Hans": {
     "title": "社交媒体下载",
-    "prompt": "自动分享此聊天中公开帖子中的照片和视频吗？\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "自动分享此聊天中公开帖子中的照片和视频吗？",
     "busy": "其他下载正在运行。稍后再试一次。",
     "limit": "该帖子超出了文件大小或项目限制。",
     "restricted": "社交网络需要登录或限制访问此帖子。",
@@ -140,11 +150,12 @@
     "network": "无法连接到社交网络。再试一次。",
     "send": "Telegram 没有确认完整上传。在重试之前请检查聊天记录。",
     "temporary": "由于机器人错误，无法下载。稍后再试。",
-    "truncated": "文本因超出长度限制而被缩短。"
+    "truncated": "文本因超出长度限制而被缩短。",
+    "all": "所有社交网络"
   },
   "zh_Hant": {
     "title": "社群媒體下載",
-    "prompt": "自動分享此聊天中公開貼文中的照片和影片嗎？\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "自動分享此聊天中公開貼文中的照片和影片嗎？",
     "busy": "其他下載正在運行。稍後再試一次。",
     "limit": "該帖子超出了檔案大小或項目限制。",
     "restricted": "社交網路需要登入或限制存取此貼文。",
@@ -153,11 +164,12 @@
     "network": "無法連接到社交網路。再試一次。",
     "send": "Telegram 並未確認完整上傳。重試前請檢查聊天記錄。",
     "temporary": "由於機器人錯誤，無法下載。稍後再試。",
-    "truncated": "文字因超出長度限製而縮短。"
+    "truncated": "文字因超出長度限製而縮短。",
+    "all": "所有社群網絡"
   },
   "pt_BR": {
     "title": "Downloads de mídia social",
-    "prompt": "Compartilhar automaticamente fotos e vídeos de postagens públicas neste chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Compartilhar automaticamente fotos e vídeos de postagens públicas neste chat?",
     "busy": "Outros downloads estão em execução. Tente novamente em alguns instantes.",
     "limit": "A postagem excede o tamanho do arquivo ou o limite de itens.",
     "restricted": "A rede social exige login ou restringe o acesso a esta postagem.",
@@ -166,11 +178,12 @@
     "network": "Não foi possível conectar-se à rede social. Tente novamente.",
     "send": "O Telegram não confirmou o upload completo. Verifique o chat antes de tentar novamente.",
     "temporary": "Os downloads não estão disponíveis devido a um erro do bot. Tente novamente mais tarde.",
-    "truncated": "Texto encurtado porque excede o limite de comprimento."
+    "truncated": "Texto encurtado porque excede o limite de comprimento.",
+    "all": "Todas as redes sociais"
   },
   "pt_PT": {
     "title": "Downloads de redes sociais",
-    "prompt": "Partilhar automaticamente fotos e vídeos de publicações públicas do Instagram, TikTok, YouTube e Facebook neste chat? · X (Twitter)",
+    "prompt": "Partilhar automaticamente fotos e vídeos de publicações públicas neste chat?",
     "busy": "Outros downloads estão a ser executados. Tente novamente dentro de alguns instantes.",
     "limit": "A publicação excede o tamanho do ficheiro ou o limite de itens.",
     "restricted": "A rede social exige login ou restringe o acesso a este post.",
@@ -179,11 +192,12 @@
     "network": "Não foi possível ligar-se à rede social. Tente novamente.",
     "send": "O Telegram não confirmou o upload completo. Verifique o chat antes de tentar novamente.",
     "temporary": "Os downloads não estão disponíveis devido a um erro do bot. Tente novamente mais tarde.",
-    "truncated": "Texto encurtado porque excede o limite de comprimento."
+    "truncated": "Texto encurtado porque excede o limite de comprimento.",
+    "all": "Todas as redes sociais"
   },
   "ca": {
     "title": "Descàrregues de xarxes socials",
-    "prompt": "Vols compartir automàticament fotos i vídeos de publicacions públiques en aquest xat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Vols compartir automàticament fotos i vídeos de publicacions públiques en aquest xat?",
     "busy": "S'estan executant altres baixades. Torna-ho a provar d'aquí a un moment.",
     "limit": "La publicació supera la mida del fitxer o el límit d'elements.",
     "restricted": "La xarxa social requereix iniciar sessió o restringeix l'accés a aquesta publicació.",
@@ -192,11 +206,12 @@
     "network": "No s'ha pogut connectar a la xarxa social. Torna-ho a provar.",
     "send": "Telegram no va confirmar la càrrega completa. Comprova el xat abans de tornar-ho a provar.",
     "temporary": "Les baixades no estan disponibles a causa d'un error del bot. Torna-ho a provar més tard.",
-    "truncated": "El text s'ha escurçat perquè supera el límit de longitud."
+    "truncated": "El text s'ha escurçat perquè supera el límit de longitud.",
+    "all": "Totes les xarxes socials"
   },
   "eu": {
     "title": "Sare sozialen deskargak",
-    "prompt": "Mezu publikoetako argazkiak eta bideoak automatikoki partekatu nahi dituzu txat honetan?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Mezu publikoetako argazkiak eta bideoak automatikoki partekatu nahi dituzu txat honetan?",
     "busy": "Beste deskarga batzuk martxan daude. Saiatu berriro une batean.",
     "limit": "Argitalpenak fitxategiaren tamaina edo elementuen muga gainditzen du.",
     "restricted": "Sare sozialak saioa hasi behar du edo mezu honetarako sarbidea mugatzen du.",
@@ -205,11 +220,12 @@
     "network": "Ezin izan da sare sozialera konektatu. Saiatu berriro.",
     "send": "Telegram-ek ez du karga osoa baieztatu. Egiaztatu txata berriro saiatu aurretik.",
     "temporary": "Deskargak ez daude erabilgarri, bot errore bat dela eta. Saiatu berriro geroago.",
-    "truncated": "Testua laburtu da luzera muga gainditzen duelako."
+    "truncated": "Testua laburtu da luzera muga gainditzen duelako.",
+    "all": "Sare sozial guztiak"
   },
   "gn": {
     "title": "Umi descarga medios sociales rehegua",
-    "prompt": "¿Ekomparti automáticamente ta’anga ha video umi post público-gui ko chat-pe?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "¿Ekomparti automáticamente ta’anga ha video umi post público-gui ko chat-pe?",
     "busy": "Ambue ñemboguejy oñemboguata hína. Eñeha’ã jey sapy’ami rire.",
     "limit": "Pe kuatiañe’ẽ ohasa pe archivo tuichakue térã mba’e’oka límite.",
     "restricted": "Red social ojerure oike haguã térã omboty jeike ko post-pe.",
@@ -218,11 +234,12 @@
     "network": "Ndikatúi oñembojoaju red social-pe. Eñeha’ã jey.",
     "send": "Telegram nomoañetei subida completa. Ehecháke pe ñemongeta reñeha’ã jey mboyve.",
     "temporary": "Umi ñemboguejy ndojeguerekói peteĩ bot jejavy rupi. Eñeha’ã jey upe rire.",
-    "truncated": "Texto oñembombyky ohaságui límite ipukukue rehegua."
+    "truncated": "Texto oñembombyky ohaságui límite ipukukue rehegua.",
+    "all": "Opaite"
   },
   "quz": {
     "title": "Social medios nisqamanta uraykachiykuna",
-    "prompt": "¿Kay rimanakuypi llaqtapa qillqasqankunamanta fotokunata videokunatapas kikillanmanta rakinakuy?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "¿Kay rimanakuypi llaqtapa qillqasqankunamanta fotokunata videokunatapas kikillanmanta rakinakuy?",
     "busy": "Huk uraykachiykunapas purichkanmi. Huk ratullapi hukmanta kallpachakuy.",
     "limit": "Qillqaqa willañiqip sayayninta icha imayaypa limite nisqamanta aswan hatunmi.",
     "restricted": "Red social nisqa yaykuyta munan utaq kay qillqaman yaykuyta harkan.",
@@ -231,11 +248,12 @@
     "network": "Red social nisqaman mana tinkiyta atirqanchu. Hukmanta kallpachakuy.",
     "send": "Telegramqa manan hunt’asqatachu takyachirqan. Manaraq wakmanta kallpachakuchkaspa rimanakuypi qhaway.",
     "temporary": "Uraykachisqakunaqa manam kanchu bot pantasqa kasqanrayku. Qhepaman yapamanta kallpachakuy.",
-    "truncated": "Texto pisiyachisqa, largo limite nisqamanta aswan kasqanrayku."
+    "truncated": "Texto pisiyachisqa, largo limite nisqamanta aswan kasqanrayku.",
+    "all": "Tukuy"
   },
   "cmn-Hans": {
     "title": "社交媒体下载",
-    "prompt": "自动分享此聊天中公开帖子中的照片和视频吗？\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "自动分享此聊天中公开帖子中的照片和视频吗？",
     "busy": "其他下载正在运行。稍后再试一次。",
     "limit": "该帖子超出了文件大小或项目限制。",
     "restricted": "社交网络需要登录或限制访问此帖子。",
@@ -244,11 +262,12 @@
     "network": "无法连接到社交网络。再试一次。",
     "send": "Telegram 没有确认完整上传。在重试之前请检查聊天记录。",
     "temporary": "由于机器人错误，无法下载。稍后再试。",
-    "truncated": "文本因超出长度限制而被缩短。"
+    "truncated": "文本因超出长度限制而被缩短。",
+    "all": "所有社交网络"
   },
   "yue-Hant": {
     "title": "社交媒體下載",
-    "prompt": "喺呢個即時通訊入面自動分享公開帖子嘅相片同影片？\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "喺呢個即時通訊入面自動分享公開帖子嘅相片同影片？",
     "busy": "其他下載正喺度。一陣再試下。",
     "limit": "呢個帖子超過咗檔案大小或者項目限制。",
     "restricted": "社交網絡要求登入或者限制存取呢個帖子。",
@@ -257,11 +276,12 @@
     "network": "連接唔到社交網絡。再試多次。",
     "send": "Telegram 冇確認全部上載。再試之前，請先檢查即時通訊。",
     "temporary": "由於機器人錯誤，下載功能唔可用。遲啲再試。",
-    "truncated": "文字縮短咗，因為佢超過長度限制。"
+    "truncated": "文字縮短咗，因為佢超過長度限制。",
+    "all": "所有社交網絡"
   },
   "ach": {
     "title": "Kwanyo jami ki i intanet",
-    "prompt": "Poko cal ki vidio ma ki keto i kin dano i lok man?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Poko cal ki vidio ma ki keto i kin dano i lok man?",
     "busy": "Jami mukene ma ki kwanyo tye ka wot anyim. Tem dok cen i kare manok.",
     "limit": "Gin ma ki coyo ni okato dit pa gin ma ki keto onyo gin ma ki keto.",
     "restricted": "Kabedo me nywako lok ni mito donyo iye onyo gengo donyo i lok man.",
@@ -270,11 +290,12 @@
     "network": "Pi twero kubu i kin dano. Tem doki.",
     "send": "Telegram pi moko ni ki keto ne weny. Nen lok ma ki waco ni ma pwod pi itemo doki.",
     "temporary": "Gin ma ki kwanyo ki i intanet pe tye pien bal pa bot tye. Tem dok lacen.",
-    "truncated": "Coc ma ki dwoko piny pien okato bor ma ki keto."
+    "truncated": "Coc ma ki dwoko piny pien okato bor ma ki keto.",
+    "all": "Kabedo me kubbe pa dano weng"
   },
   "af": {
     "title": "Sosiale media aflaaie",
-    "prompt": "Deel outomaties foto's en video's van publieke plasings in hierdie klets?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Deel outomaties foto's en video's van publieke plasings in hierdie klets?",
     "busy": "Ander aflaaie word uitgevoer. Probeer oor 'n oomblik weer.",
     "limit": "Die plasing oorskry die lêergrootte of itemlimiet.",
     "restricted": "Die sosiale netwerk vereis aanmelding of beperk toegang tot hierdie plasing.",
@@ -283,11 +304,12 @@
     "network": "Kon nie aan die sosiale netwerk koppel nie. Probeer weer.",
     "send": "Telegram het nie die volledige oplaai bevestig nie. Gaan die klets na voordat jy weer probeer.",
     "temporary": "Aflaaie is nie beskikbaar nie weens 'n botfout. Probeer later weer.",
-    "truncated": "Teks is verkort omdat dit die lengtelimiet oorskry."
+    "truncated": "Teks is verkort omdat dit die lengtelimiet oorskry.",
+    "all": "Alle sosiale netwerke"
   },
   "sq": {
     "title": "Shkarkimet e mediave sociale",
-    "prompt": "Të ndahen automatikisht fotografitë dhe videot nga postimet publike në këtë bisedë?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Të ndahen automatikisht fotografitë dhe videot nga postimet publike në këtë bisedë?",
     "busy": "Shkarkimet e tjera po ekzekutohen. Provo sërish pas një momenti.",
     "limit": "Postimi tejkalon madhësinë e skedarit ose kufirin e artikullit.",
     "restricted": "Rrjeti social kërkon hyrjen ose kufizon hyrjen në këtë postim.",
@@ -296,11 +318,12 @@
     "network": "Nuk mund të lidhej me rrjetin social. Provo sërish.",
     "send": "Telegram nuk e konfirmoi ngarkimin e plotë. Kontrollo bisedën përpara se të provosh sërish.",
     "temporary": "Shkarkimet nuk ofrohen për shkak të një gabimi në robot. Provo sërish më vonë.",
-    "truncated": "Teksti u shkurtua sepse e kalon kufirin e gjatësisë."
+    "truncated": "Teksti u shkurtua sepse e kalon kufirin e gjatësisë.",
+    "all": "Të gjitha rrjetet sociale"
   },
   "am": {
     "title": "የማህበራዊ ሚዲያ ውርዶች",
-    "prompt": "በዚህ ውይይት ውስጥ ያሉ ፎቶዎችን እና ቪዲዮዎችን ከወል ልጥፎች በራስ ሰር ይጋሩ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "በዚህ ውይይት ውስጥ ያሉ ፎቶዎችን እና ቪዲዮዎችን ከወል ልጥፎች በራስ ሰር ይጋሩ?",
     "busy": "ሌሎች ማውረዶች በሂደት ላይ ናቸው። ከአፍታ በኋላ እንደገና ይሞክሩ።",
     "limit": "ልጥፉ የፋይል መጠን ወይም የንጥል ገደብ አልፏል።",
     "restricted": "ማህበራዊ አውታረ መረቡ በመለያ መግባትን ይፈልጋል ወይም የዚህን ልጥፍ መዳረሻ ይገድባል።",
@@ -309,11 +332,12 @@
     "network": "ከማህበራዊ አውታረመረብ ጋር መገናኘት አልተቻለም። እንደገና ይሞክሩ።",
     "send": "ቴሌግራም ሙሉ መጫኑን አላረጋገጠም። እንደገና ከመሞከርዎ በፊት ውይይቱን ይመልከቱ።",
     "temporary": "በቦት ስህተት ምክንያት ማውረዶች አይገኙም። ቆይተው እንደገና ይሞክሩ።",
-    "truncated": "የርዝመት ገደቡን ስላለፈ ጽሁፍ አሳጠረ።"
+    "truncated": "የርዝመት ገደቡን ስላለፈ ጽሁፍ አሳጠረ።",
+    "all": "ሁሉም ማህበራዊ አውታረ መረቦች"
   },
   "ar": {
     "title": "تنزيلات وسائل التواصل الاجتماعي",
-    "prompt": "هل تريد مشاركة الصور ومقاطع الفيديو تلقائيًا من المشاركات العامة في هذه الدردشة؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "هل تريد مشاركة الصور ومقاطع الفيديو تلقائيًا من المشاركات العامة في هذه الدردشة؟",
     "busy": "التنزيلات الأخرى قيد التشغيل. حاول مرة أخرى بعد قليل.",
     "limit": "يتجاوز المنشور حجم الملف أو حد العنصر.",
     "restricted": "تتطلب الشبكة الاجتماعية تسجيل الدخول أو تقيد الوصول إلى هذه المشاركة.",
@@ -322,11 +346,12 @@
     "network": "تعذر الاتصال بالشبكة الاجتماعية. حاول ثانية.",
     "send": "لم يؤكد Telegram التحميل الكامل. تحقق من الدردشة قبل المحاولة مرة أخرى.",
     "temporary": "التنزيلات غير متاحة بسبب خطأ في الروبوت. حاول مرة أخرى لاحقًا.",
-    "truncated": "تم اختصار النص لأنه يتجاوز الحد الأقصى للطول."
+    "truncated": "تم اختصار النص لأنه يتجاوز الحد الأقصى للطول.",
+    "all": "جميع الشبكات الاجتماعية"
   },
   "hy": {
     "title": "Սոցիալական լրատվամիջոցների ներբեռնումներ",
-    "prompt": "Ավտոմատ կերպով կիսվե՞լ այս զրույցի հանրային գրառումներից լուսանկարներով և տեսանյութերով:\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Ավտոմատ կերպով կիսվե՞լ այս զրույցի հանրային գրառումներից լուսանկարներով և տեսանյութերով:",
     "busy": "Գործում են այլ ներբեռնումներ: Մի պահ նորից փորձեք:",
     "limit": "Գրառումը գերազանցում է ֆայլի չափը կամ նյութի սահմանաչափը:",
     "restricted": "Սոցիալական ցանցը պահանջում է մուտք գործել կամ սահմանափակել մուտքը այս գրառմանը:",
@@ -335,11 +360,12 @@
     "network": "Չհաջողվեց միանալ սոցիալական ցանցին: Նորից փորձեք:",
     "send": "Telegram-ը չի հաստատել ամբողջական վերբեռնումը: Նախքան նորից փորձելը ստուգեք զրույցը:",
     "temporary": "Ներբեռնումները անհասանելի են բոտի սխալի պատճառով: Փորձեք ավելի ուշ:",
-    "truncated": "Տեքստը կրճատվել է, քանի որ այն գերազանցում է երկարության սահմանաչափը:"
+    "truncated": "Տեքստը կրճատվել է, քանի որ այն գերազանցում է երկարության սահմանաչափը:",
+    "all": "Բոլոր սոցիալական ցանցերը"
   },
   "az": {
     "title": "Sosial media yükləmələri",
-    "prompt": "Bu çatda ictimai postlardan foto və videolar avtomatik paylaşılsın?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Bu çatda ictimai postlardan foto və videolar avtomatik paylaşılsın?",
     "busy": "Digər endirmələr davam edir. Bir an sonra yenidən cəhd edin.",
     "limit": "Post fayl ölçüsünü və ya element limitini aşır.",
     "restricted": "Sosial şəbəkə giriş tələb edir və ya bu yazıya girişi məhdudlaşdırır.",
@@ -348,11 +374,12 @@
     "network": "Sosial şəbəkəyə qoşulmaq mümkün olmadı. Yenidən cəhd edin.",
     "send": "Telegram tam yükləməni təsdiqləməyib. Yenidən cəhd etməzdən əvvəl söhbəti yoxlayın.",
     "temporary": "Bot xətası səbəbindən endirmələr əlçatan deyil. Daha sonra yenidən cəhd edin.",
-    "truncated": "Mətn uzunluq həddini keçdiyi üçün qısaldıldı."
+    "truncated": "Mətn uzunluq həddini keçdiyi üçün qısaldıldı.",
+    "all": "Bütün sosial şəbəkələr"
   },
   "bm": {
     "title": "Sosiyete ka kunnafonidilanw telesarse",
-    "prompt": "Jaw ni wideyow tila ɲɔgɔn na otomatiki la ka bɔ foroba sɛbɛnw na nin baro in kɔnɔ wa?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Jaw ni wideyow tila ɲɔgɔn na otomatiki la ka bɔ foroba sɛbɛnw na nin baro in kɔnɔ wa?",
     "busy": "Téléchargement wɛrɛw bɛ ka boli. Aw bɛ segin ka a lajɛ dɔɔnin dɔɔnin kɔnɔ.",
     "limit": "Poste bɛ tɛmɛ file hakɛ walima fɛn dan hakɛ kan.",
     "restricted": "Réseau sociaux bɛ a ɲini ka don a kɔnɔ walima a bɛ dan sigi ka don o sɛbɛn in kɔnɔ.",
@@ -361,11 +388,12 @@
     "network": "A ma se ka don réseau sociaux la. Aw bɛ segin ka a lajɛ.",
     "send": "Telegram ma o bεε lajɛlen in Sɛmɛntiya. Aw ye baro lajɛ sani aw ka segin a kan.",
     "temporary": "Téléchargements tɛ Se ka Kɛ k’a sababu Kɛ bot fili dɔ ye. Aw bɛ segin ka a lajɛ kɔfɛ.",
-    "truncated": "Sɛbɛnni surunyara bawo a janya bɛ tɛmɛ a janya dan kan."
+    "truncated": "Sɛbɛnni surunyara bawo a janya bɛ tɛmɛ a janya dan kan.",
+    "all": "Réseaux sociaux bɛɛ"
   },
   "bts": {
     "title": "Unduhan media sosial",
-    "prompt": "Otomatis mambagihon poto pakon video humbani postingan publik i obrolan on?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Otomatis mambagihon poto pakon video humbani postingan publik i obrolan on?",
     "busy": "Unduhan na legan domma mardalan. Coba use tongkin nari.",
     "limit": "Postingan ai lobih humbani ukuran file atap batas barang.",
     "restricted": "Jejaring sosial porlu masuk atap mambatasi akses hubani postingan on.",
@@ -374,11 +402,12 @@
     "network": "Lang boi marhubungan hubani jejaring sosial. Coba use.",
     "send": "Telegram lang mengkonfirmasi unggahan lengkap. Pareksa ma chat ai paima mancuba use.",
     "temporary": "Unduhan lang tersedia halani kesalahan bot. Uji ma use use.",
-    "truncated": "Teks ipapondok halani lobih humbani batas ganjang."
+    "truncated": "Teks ipapondok halani lobih humbani batas ganjang.",
+    "all": "Haganup jejaring sosial"
   },
   "be": {
     "title": "Спампоўкі з сацыяльных сетак",
-    "prompt": "Аўтаматычна абагульваць фатаграфіі і відэа з агульнадаступных паведамленняў у гэтым чаце?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Аўтаматычна абагульваць фатаграфіі і відэа з агульнадаступных паведамленняў у гэтым чаце?",
     "busy": "Запускаюцца іншыя загрузкі. Паўтарыце спробу праз імгненне.",
     "limit": "Публікацыя перавышае ліміт памеру файла або элемента.",
     "restricted": "Сацыяльная сетка патрабуе ўваходу або абмяжоўвае доступ да гэтай публікацыі.",
@@ -387,11 +416,12 @@
     "network": "Не атрымалася падключыцца да сацыяльнай сеткі. Паспрабуйце яшчэ раз.",
     "send": "Telegram не пацвердзіў поўную загрузку. Праверце чат перад паўторнай спробай.",
     "temporary": "Спампоўкі недаступныя з-за памылкі бота. Паўтарыце спробу пазней.",
-    "truncated": "Тэкст скарочаны, таму што ён перавышае ліміт даўжыні."
+    "truncated": "Тэкст скарочаны, таму што ён перавышае ліміт даўжыні.",
+    "all": "Усе сацыяльныя сеткі"
   },
   "bn": {
     "title": "সোশ্যাল মিডিয়া ডাউনলোড",
-    "prompt": "এই চ্যাটে সর্বজনীন পোস্ট থেকে ফটো এবং ভিডিওগুলি স্বয়ংক্রিয়ভাবে ভাগ করবেন?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "এই চ্যাটে সর্বজনীন পোস্ট থেকে ফটো এবং ভিডিওগুলি স্বয়ংক্রিয়ভাবে ভাগ করবেন?",
     "busy": "অন্যান্য ডাউনলোড চলছে। কিছুক্ষণের মধ্যে আবার চেষ্টা করুন।",
     "limit": "পোস্টটি ফাইলের আকার বা আইটেমের সীমা ছাড়িয়ে গেছে।",
     "restricted": "সামাজিক নেটওয়ার্কের সাইন-ইন প্রয়োজন বা এই পোস্টে অ্যাক্সেস সীমাবদ্ধ করে।",
@@ -400,11 +430,12 @@
     "network": "সামাজিক নেটওয়ার্কে সংযোগ করা যায়নি৷ আবার চেষ্টা করুন",
     "send": "টেলিগ্রাম সম্পূর্ণ আপলোড নিশ্চিত করেনি। আবার চেষ্টা করার আগে চ্যাট চেক করুন.",
     "temporary": "একটি বট ত্রুটির কারণে ডাউনলোডগুলি অনুপলব্ধ৷ পরে আবার চেষ্টা করুন.",
-    "truncated": "টেক্সট ছোট করা হয়েছে কারণ এটি দৈর্ঘ্যের সীমা অতিক্রম করেছে।"
+    "truncated": "টেক্সট ছোট করা হয়েছে কারণ এটি দৈর্ঘ্যের সীমা অতিক্রম করেছে।",
+    "all": "সমস্ত সামাজিক নেটওয়ার্ক"
   },
   "bew": {
     "title": "Unduhan media sosial",
-    "prompt": "Otomatis berbagi foto dan video dari postingan publik di chat ini?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Otomatis berbagi foto dan video dari postingan publik di chat ini?",
     "busy": "Unduhan lain lagi jalan. Coba lagi bentar lagi.",
     "limit": "Postingannya melebihi ukuran file atau batas item.",
     "restricted": "Jejaring sosial perlu masuk atau membatasi akses ke postingan ini.",
@@ -413,11 +444,12 @@
     "network": "Gak bisa konek ke jejaring sosial. Coba lagi.",
     "send": "Telegram kagak konfirmasi unggahan penuh. Cek chat sebelum nyoba lagi.",
     "temporary": "Unduhan kagak tersedia karena kesalahan bot. Coba lagi nanti.",
-    "truncated": "Teks diperpendek karena melebihi batas panjang."
+    "truncated": "Teks diperpendek karena melebihi batas panjang.",
+    "all": "Semua jejaring sosial"
   },
   "bs": {
     "title": "Preuzimanja sa društvenih mreža",
-    "prompt": "Automatski dijeliti fotografije i videozapise iz javnih objava u ovom chatu?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatski dijeliti fotografije i videozapise iz javnih objava u ovom chatu?",
     "busy": "Druga preuzimanja su u toku. Pokušajte ponovo za trenutak.",
     "limit": "Objava premašuje veličinu datoteke ili ograničenje stavke.",
     "restricted": "Društvena mreža zahtijeva prijavu ili ograničava pristup ovoj objavi.",
@@ -426,11 +458,12 @@
     "network": "Povezivanje na društvenu mrežu nije uspjelo. Pokušajte ponovo.",
     "send": "Telegram nije potvrdio kompletan prijenos. Provjerite chat prije ponovnog pokušaja.",
     "temporary": "Preuzimanja nisu dostupna zbog greške bota. Pokušajte ponovo kasnije.",
-    "truncated": "Tekst je skraćen jer premašuje ograničenje dužine."
+    "truncated": "Tekst je skraćen jer premašuje ograničenje dužine.",
+    "all": "Sve društvene mreže"
   },
   "bg": {
     "title": "Изтегляния от социални медии",
-    "prompt": "Автоматично да се споделят снимки и видеоклипове от обществени публикации в този чат?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Автоматично да се споделят снимки и видеоклипове от обществени публикации в този чат?",
     "busy": "Други изтегляния се изпълняват. Опитайте отново след малко.",
     "limit": "Публикацията надвишава ограничението за размер на файл или елемент.",
     "restricted": "Социалната мрежа изисква влизане или ограничава достъпа до тази публикация.",
@@ -439,11 +472,12 @@
     "network": "Не може да се свърже със социалната мрежа. Опитайте отново.",
     "send": "Telegram не потвърди пълното качване. Проверете чата, преди да опитате отново.",
     "temporary": "Изтеглянията не са достъпни поради грешка на бот. Опитайте отново по-късно.",
-    "truncated": "Текстът е съкратен, защото надвишава ограничението за дължина."
+    "truncated": "Текстът е съкратен, защото надвишава ограничението за дължина.",
+    "all": "Всички социални мрежи"
   },
   "bua": {
     "title": "Ниигэмэй холбооной татабаринууд",
-    "prompt": "Энэ чат соо олониитын бэшэгүүдһээ гэрэл зурагуудые ба видеонуудые автоматаар хубаалдаха гү?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Энэ чат соо олониитын бэшэгүүдһээ гэрэл зурагуудые ба видеонуудые автоматаар хубаалдаха гү?",
     "busy": "Бусад татабаринууд хүдэлжэ байна. Нэгэ агшин соо дахин туршагты.",
     "limit": "Захидал файлай хэмжээнһээ гү, али зүйлэй хизаарлалтаһаа үлүү байна.",
     "restricted": "Ниигэмэй сүлжээндэ орохо хэрэгтэй гү, али энэ бэшэгтэ орохо эрхэ хизаарлагдана.",
@@ -452,11 +486,12 @@
     "network": "Ниигэмэй холбоондо холбогдожо шадаагүй. Дахин туршагты.",
     "send": "Telegram дүүрэн оруулһанаа баталаагүй. Дахин оролдохынгоо урда тээ чат шалгаха хэрэгтэй.",
     "temporary": "Бот алдууһаа боложо татажа абаха аргагүй. Хожом дахин туршагты.",
-    "truncated": "Текст богони болгогдоо, юундэб гэхэдэ утаһанай хизаарлалтаһаа үлүү."
+    "truncated": "Текст богони болгогдоо, юундэб гэхэдэ утаһанай хизаарлалтаһаа үлүү.",
+    "all": "Бүхы социальна холбоонууд"
   },
   "cv": {
     "title": "Социаллӑ сетьсенчи скачатьсем",
-    "prompt": "Ҫак чатра халӑх умӗнче ҫырнӑ сӑнӳкерчӗксемпе видеосене автоматла майпа пайламалла-и?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Ҫак чатра халӑх умӗнче ҫырнӑ сӑнӳкерчӗксемпе видеосене автоматла майпа пайламалла-и?",
     "busy": "Ытти скачатьсем ӗҫлеҫҫӗ. Тепӗр самантран тепӗр хут тытӑнса пӑхӑр.",
     "limit": "Пост файл калӑпӑшӗнчен е элемент чиккинчен пысӑкрах.",
     "restricted": "Социаллӑ сеть ҫак ҫырӑва кӗме ыйтать е ӑна кӗме чарать.",
@@ -465,11 +500,12 @@
     "network": "Социаллӑ сетьпе ҫыхӑнма май килмерӗ. Тепӗр хут тытӑнса пӑхӑр.",
     "send": "Telegram туллин ярса панине ҫирӗплетмен. Тепӗр хут хӑтланса пӑхиччен чата тӗрӗслӗр.",
     "temporary": "Бот йӑнӑшӗ пирки скачать тума май ҫук. Кайран тепӗр хут тытӑнса пӑхӑр.",
-    "truncated": "Текста кӗскетнӗ, мӗншӗн тесен вӑл тӑршшӗ чикӗрен иртет."
+    "truncated": "Текста кӗскетнӗ, мӗншӗн тесен вӑл тӑршшӗ чикӗрен иртет.",
+    "all": "Пур социаллӑ сетьсем те"
   },
   "co": {
     "title": "Scaricamentu di e social media",
-    "prompt": "Sparte automaticamente e foto è i video da i posti publichi in stu chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Sparte automaticamente e foto è i video da i posti publichi in stu chat?",
     "busy": "Altri scaricamenti sò in esecuzione. Pruvate di novu in un mumentu.",
     "limit": "U postu supera a dimensione di u schedariu o u limitu di l'articulu.",
     "restricted": "A reta suciali richiede login o restringe l'accessu à questu post.",
@@ -478,11 +514,12 @@
     "network": "Ùn pudia micca cunnette à a reta suciale. Prova dinò.",
     "send": "Telegram ùn hà micca cunfirmatu a carica completa. Verificate u chat prima di pruvà di novu.",
     "temporary": "I scaricamenti ùn sò micca dispunibili per via di un errore di bot. Pruvate più tardi.",
-    "truncated": "Testu accurtatu perchè supera u limitu di lunghezza."
+    "truncated": "Testu accurtatu perchè supera u limitu di lunghezza.",
+    "all": "Tutte e rete suciale"
   },
   "hr": {
     "title": "Preuzimanja s društvenih mreža",
-    "prompt": "Automatski dijeliti fotografije i videozapise iz javnih objava u ovom chatu?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatski dijeliti fotografije i videozapise iz javnih objava u ovom chatu?",
     "busy": "Ostala preuzimanja su u tijeku. Pokušajte ponovo za trenutak.",
     "limit": "Post premašuje veličinu datoteke ili ograničenje stavke.",
     "restricted": "Društvena mreža zahtijeva prijavu ili ograničava pristup ovoj objavi.",
@@ -491,11 +528,12 @@
     "network": "Nije moguće povezati se s društvenom mrežom. Pokušajte ponovno.",
     "send": "Telegram nije potvrdio cijeli prijenos. Prije ponovnog pokušaja provjerite chat.",
     "temporary": "Preuzimanja nisu dostupna zbog pogreške bota. Pokušajte ponovno kasnije.",
-    "truncated": "Tekst je skraćen jer premašuje ograničenje duljine."
+    "truncated": "Tekst je skraćen jer premašuje ograničenje duljine.",
+    "all": "Sve društvene mreže"
   },
   "cs": {
     "title": "Stahování sociálních médií",
-    "prompt": "Automaticky sdílet fotky a videa z veřejných příspěvků v tomto chatu?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automaticky sdílet fotky a videa z veřejných příspěvků v tomto chatu?",
     "busy": "Ostatní stahování běží. Zkuste to znovu za chvíli.",
     "limit": "Příspěvek překračuje limit velikosti souboru nebo položky.",
     "restricted": "Sociální síť vyžaduje přihlášení nebo omezuje přístup k tomuto příspěvku.",
@@ -504,11 +542,12 @@
     "network": "Nelze se připojit k sociální síti. Zkuste to znovu.",
     "send": "Telegram nepotvrdil úplné nahrání. Než to zkusíte znovu, zkontrolujte chat.",
     "temporary": "Stahování není dostupné kvůli chybě robota. Zkuste to znovu později.",
-    "truncated": "Text byl zkrácen, protože přesahuje limit délky."
+    "truncated": "Text byl zkrácen, protože přesahuje limit délky.",
+    "all": "Všechny sociální sítě"
   },
   "da": {
     "title": "Sociale medier downloads",
-    "prompt": "Vil du automatisk dele billeder og videoer fra offentlige indlæg i denne chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Vil du automatisk dele billeder og videoer fra offentlige indlæg i denne chat?",
     "busy": "Andre downloads kører. Prøv igen om et øjeblik.",
     "limit": "Indlægget overskrider filstørrelsen eller elementgrænsen.",
     "restricted": "Det sociale netværk kræver login eller begrænser adgangen til dette indlæg.",
@@ -517,11 +556,12 @@
     "network": "Kunne ikke oprette forbindelse til det sociale netværk. Prøv igen.",
     "send": "Telegram bekræftede ikke den fulde upload. Tjek chatten, før du prøver igen.",
     "temporary": "Downloads er ikke tilgængelige på grund af en bot-fejl. Prøv igen senere.",
-    "truncated": "Teksten er forkortet, fordi den overskrider længdegrænsen."
+    "truncated": "Teksten er forkortet, fordi den overskrider længdegrænsen.",
+    "all": "Alle sociale netværk"
   },
   "dov": {
     "title": "Kudonwuloda aaIntaneti",
-    "prompt": "Kwaabila zifwoto amavidiyo kuzwa kuzintu zyaambilizyigwa kubuleya mumubandi ooyu?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Kwaabila zifwoto amavidiyo kuzwa kuzintu zyaambilizyigwa kubuleya mumubandi ooyu?",
     "busy": "Amwi ma download alikuchitika. Kosola alimwi mukaindi kaniini.",
     "limit": "Ilugwalo lwayinda bupati bwafailo naakuti mweelwe wachintu.",
     "restricted": "Inzila yakubandika abantu ilayanda kunjila naakuti ilakasya kunjila muchibalo eechi.",
@@ -530,11 +570,12 @@
     "network": "Tachikonzeka pe kunjila a intaneti. Kosola alimwi.",
     "send": "Telegram tiiyakasinizya kuti zyoonse zyakabikkwa. Langa mubandi kotanasola alimwi.",
     "temporary": "Kudonkola takujaniki akaambo kakulubizya kwa bot. Amusole alimwi kumbele.",
-    "truncated": "Malembe akafwiinsigwa nkaambo aayinda aawo mpokugolela."
+    "truncated": "Malembe akafwiinsigwa nkaambo aayinda aawo mpokugolela.",
+    "all": "Ma social network woonse"
   },
   "eo": {
     "title": "Sociaj amaskomunikiloj elŝutoj",
-    "prompt": "Aŭtomate kunhavigi fotojn kaj filmetojn de publikaj afiŝoj en ĉi tiu babilejo?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Aŭtomate kunhavigi fotojn kaj filmetojn de publikaj afiŝoj en ĉi tiu babilejo?",
     "busy": "Aliaj elŝutoj funkcias. Provu denove post momento.",
     "limit": "La afiŝo superas la dosiergrandecon aŭ eronlimon.",
     "restricted": "La socia reto postulas ensaluti aŭ limigas aliron al ĉi tiu afiŝo.",
@@ -543,11 +584,12 @@
     "network": "Ne eblis konekti al la socia reto. Provu denove.",
     "send": "Telegramo ne konfirmis la plenan alŝuton. Kontrolu la babilejon antaŭ provi denove.",
     "temporary": "Elŝutoj estas neatingeblaj pro eraro de bot. Provu denove poste.",
-    "truncated": "Teksto mallongigita ĉar ĝi superas la longlimon."
+    "truncated": "Teksto mallongigita ĉar ĝi superas la longlimon.",
+    "all": "Ĉiuj sociaj retoj"
   },
   "et": {
     "title": "Sotsiaalmeedia allalaadimised",
-    "prompt": "Kas jagada selle vestluse avalikest postitustest automaatselt fotosid ja videoid?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Kas jagada selle vestluse avalikest postitustest automaatselt fotosid ja videoid?",
     "busy": "Muud allalaadimised käivad. Proovige hetke pärast uuesti.",
     "limit": "Postitus ületab faili suuruse või üksuse piirangu.",
     "restricted": "Sotsiaalvõrgustik nõuab sisselogimist või piirab juurdepääsu sellele postitusele.",
@@ -556,11 +598,12 @@
     "network": "Sotsiaalvõrgustikuga ei õnnestunud ühendust luua. Proovi uuesti.",
     "send": "Telegram ei kinnitanud täielikku üleslaadimist. Enne uuesti proovimist kontrollige vestlust.",
     "temporary": "Allalaadimised pole roboti vea tõttu saadaval. Proovige hiljem uuesti.",
-    "truncated": "Teksti on lühendatud, kuna see ületab pikkusepiirangu."
+    "truncated": "Teksti on lühendatud, kuna see ületab pikkusepiirangu.",
+    "all": "Kõik sotsiaalsed võrgustikud"
   },
   "ee": {
     "title": "Hadomegbenɔnɔ ƒe nyatakakadzraɖoƒewo ƒe kɔpiwo",
-    "prompt": "Ma foto kple video siwo woɖe tso dutoƒonyawo me le dzeɖoɖo sia me le ɖokuiwò sia?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Ma foto kple video siwo woɖe tso dutoƒonyawo me le dzeɖoɖo sia me le ɖokuiwò sia?",
     "busy": "Nu bubu siwo woate ŋu awɔ kɔpi na la le dɔ wɔm. Gadze agbagba ake le ɣeyiɣi kpui aɖe megbe.",
     "limit": "Nyatakakaa wu faɛl ƒe lolome alo nusi ƒe seɖoƒe.",
     "restricted": "Hadomegbenɔnɔ ƒe nyatakakadzraɖoƒea bia be nàge ɖe eme alo xe mɔ ɖe nyatakaka sia xɔxɔ nu.",
@@ -569,11 +612,12 @@
     "network": "Mete ŋu do ka kple hadomehabɔbɔa o. Gadze agbagba ake.",
     "send": "Telegram meɖo kpe edzi be wodae ɖe Internet dzi bliboe o. Kpɔ dzeɖoɖoa ɖa hafi nàgadze agbagba ake.",
     "temporary": "Womate ŋu awɔ kɔpiwo o le bot ƒe vodada aɖe ta. Gadze agbagba ake emegbe.",
-    "truncated": "Woɖe nuŋɔŋlɔa dzi kpɔtɔ elabena ewu didime si woɖo ɖi."
+    "truncated": "Woɖe nuŋɔŋlɔa dzi kpɔtɔ elabena ewu didime si woɖo ɖi.",
+    "all": "Hadomegbenɔnɔ ƒe nyatakakadzraɖoƒewo katã"
   },
   "fi": {
     "title": "Sosiaalisen median lataukset",
-    "prompt": "Jaetaanko tämän chatin julkisista viesteistä kuvat ja videot automaattisesti?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Jaetaanko tämän chatin julkisista viesteistä kuvat ja videot automaattisesti?",
     "busy": "Muut lataukset ovat käynnissä. Yritä hetken kuluttua uudelleen.",
     "limit": "Viesti ylittää tiedostokoon tai kohderajoituksen.",
     "restricted": "Sosiaalinen verkosto vaatii kirjautumisen tai rajoittaa pääsyä tähän viestiin.",
@@ -582,11 +626,12 @@
     "network": "Yhteyden muodostaminen sosiaaliseen verkkoon ei onnistunut. Yritä uudelleen.",
     "send": "Telegram ei vahvistanut täyttä latausta. Tarkista chat ennen kuin yrität uudelleen.",
     "temporary": "Lataukset eivät ole saatavilla bottivirheen vuoksi. Yritä myöhemmin uudelleen.",
-    "truncated": "Tekstiä lyhennettiin, koska se ylittää pituusrajoituksen."
+    "truncated": "Tekstiä lyhennettiin, koska se ylittää pituusrajoituksen.",
+    "all": "Kaikki sosiaaliset verkostot"
   },
   "fy": {
     "title": "Sosjale media downloads",
-    "prompt": "Automatysk diele foto's en fideo's fan iepenbiere berjochten yn dit petear?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatysk diele foto's en fideo's fan iepenbiere berjochten yn dit petear?",
     "busy": "Oare downloads rinne. Besykje it oer in momint nochris.",
     "limit": "De post is grutter as de triemgrutte of itemlimyt.",
     "restricted": "It sosjale netwurk fereasket oanmelding of beheint tagong ta dizze post.",
@@ -595,11 +640,12 @@
     "network": "Koe gjin ferbining meitsje mei it sosjale netwurk. Besykje opnij.",
     "send": "Telegram hat de folsleine upload net befêstige. Kontrolearje it petear foardat jo it nochris besykje.",
     "temporary": "Downloads binne net beskikber fanwegen in botflater. Besykje it letter nochris.",
-    "truncated": "Tekst ynkoarte omdat it grutter is as de lingtelimyt."
+    "truncated": "Tekst ynkoarte omdat it grutter is as de lingtelimyt.",
+    "all": "Alle sosjale netwurken"
   },
   "ka": {
     "title": "სოციალური მედიის ჩამოტვირთვები",
-    "prompt": "გსურთ ავტომატურად გააზიაროთ ფოტოები და ვიდეოები საჯარო პოსტებიდან ამ ჩეთში?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "გსურთ ავტომატურად გააზიაროთ ფოტოები და ვიდეოები საჯარო პოსტებიდან ამ ჩეთში?",
     "busy": "სხვა ჩამოტვირთვები მიმდინარეობს. სცადეთ ხელახლა რამდენიმე წუთში.",
     "limit": "პოსტი აჭარბებს ფაილის ზომას ან ელემენტის ლიმიტს.",
     "restricted": "სოციალური ქსელი მოითხოვს შესვლას ან ზღუდავს წვდომას ამ პოსტზე.",
@@ -608,11 +654,12 @@
     "network": "სოციალურ ქსელთან დაკავშირება ვერ მოხერხდა. სცადეთ ხელახლა.",
     "send": "Telegram-მა არ დაადასტურა სრული ატვირთვა. შეამოწმეთ ჩატი ხელახლა ცდამდე.",
     "temporary": "ჩამოტვირთვები მიუწვდომელია ბოტის შეცდომის გამო. სცადეთ მოგვიანებით.",
-    "truncated": "ტექსტი შემცირდა, რადგან ის აჭარბებს სიგრძის ლიმიტს."
+    "truncated": "ტექსტი შემცირდა, რადგან ის აჭარბებს სიგრძის ლიმიტს.",
+    "all": "ყველა სოციალური ქსელი"
   },
   "el": {
     "title": "Λήψεις μέσων κοινωνικής δικτύωσης",
-    "prompt": "Αυτόματη κοινή χρήση φωτογραφιών και βίντεο από δημόσιες αναρτήσεις σε αυτήν τη συνομιλία;\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Αυτόματη κοινή χρήση φωτογραφιών και βίντεο από δημόσιες αναρτήσεις σε αυτήν τη συνομιλία;",
     "busy": "Άλλες λήψεις εκτελούνται. Δοκιμάστε ξανά σε λίγο.",
     "limit": "Η ανάρτηση υπερβαίνει το όριο μεγέθους αρχείου ή αντικειμένου.",
     "restricted": "Το κοινωνικό δίκτυο απαιτεί σύνδεση ή περιορίζει την πρόσβαση σε αυτήν την ανάρτηση.",
@@ -621,11 +668,12 @@
     "network": "Δεν ήταν δυνατή η σύνδεση στο κοινωνικό δίκτυο. Προσπαθήστε ξανά.",
     "send": "Το Telegram δεν επιβεβαίωσε την πλήρη μεταφόρτωση. Ελέγξτε τη συνομιλία πριν προσπαθήσετε ξανά.",
     "temporary": "Οι λήψεις δεν είναι διαθέσιμες λόγω σφάλματος bot. Δοκιμάστε ξανά αργότερα.",
-    "truncated": "Το κείμενο συντομεύτηκε επειδή υπερβαίνει το όριο μήκους."
+    "truncated": "Το κείμενο συντομεύτηκε επειδή υπερβαίνει το όριο μήκους.",
+    "all": "Όλα τα κοινωνικά δίκτυα"
   },
   "gu": {
     "title": "સોશિયલ મીડિયા ડાઉનલોડ્સ",
-    "prompt": "આ ચેટમાં સાર્વજનિક પોસ્ટ્સમાંથી ફોટા અને વીડિયો આપમેળે શેર કરીએ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "આ ચેટમાં સાર્વજનિક પોસ્ટ્સમાંથી ફોટા અને વીડિયો આપમેળે શેર કરીએ?",
     "busy": "અન્ય ડાઉનલોડ ચાલી રહ્યા છે. થોડીવારમાં ફરી પ્રયાસ કરો.",
     "limit": "પોસ્ટ ફાઇલના કદ અથવા આઇટમની મર્યાદાને ઓળંગે છે.",
     "restricted": "સામાજિક નેટવર્કને સાઇન-ઇનની જરૂર છે અથવા આ પોસ્ટની ઍક્સેસને પ્રતિબંધિત કરે છે.",
@@ -634,11 +682,12 @@
     "network": "સામાજિક નેટવર્કથી કનેક્ટ કરી શકાયું નથી. ફરી પ્રયાસ કરો.",
     "send": "ટેલિગ્રામે સંપૂર્ણ અપલોડની પુષ્ટિ કરી નથી. ફરી પ્રયાસ કરતા પહેલા ચેટ તપાસો.",
     "temporary": "બૉટ ભૂલને કારણે ડાઉનલોડ્સ અનુપલબ્ધ છે. પછીથી ફરી પ્રયાસ કરો.",
-    "truncated": "ટેક્સ્ટ ટૂંકો કર્યો કારણ કે તે લંબાઈ મર્યાદાને ઓળંગે છે."
+    "truncated": "ટેક્સ્ટ ટૂંકો કર્યો કારણ કે તે લંબાઈ મર્યાદાને ઓળંગે છે.",
+    "all": "બધા સામાજિક નેટવર્ક્સ"
   },
   "ht": {
     "title": "Telechajman medya sosyal yo",
-    "prompt": "Otomatikman pataje foto ak videyo ki soti nan pòs piblik nan chat sa a?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Otomatikman pataje foto ak videyo ki soti nan pòs piblik nan chat sa a?",
     "busy": "Lòt telechajman ap kouri. Eseye ankò nan yon ti moman.",
     "limit": "Pòs la depase gwosè dosye a oswa limit atik la.",
     "restricted": "Rezo sosyal la mande pou konekte oswa mete restriksyon sou aksè nan pòs sa a.",
@@ -647,11 +696,12 @@
     "network": "Pa t 'kapab konekte ak rezo sosyal la. Eseye ankò.",
     "send": "Telegram pa t konfime upload konplè a. Tcheke chat la anvan w eseye ankò.",
     "temporary": "Telechajman yo pa disponib akòz yon erè bot. Eseye ankò pita.",
-    "truncated": "Tèks vin pi kout paske li depase limit longè a."
+    "truncated": "Tèks vin pi kout paske li depase limit longè a.",
+    "all": "Tout rezo sosyal yo"
   },
   "cnh": {
     "title": "Social network in hmanthlak le video download",
-    "prompt": "Hi chat ah mipi nih an thlahmi hmanthlak le video pawl kha amah tein i hrawm?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Hi chat ah mipi nih an thlahmi hmanthlak le video pawl kha amah tein i hrawm?",
     "busy": "A dang download pawl cu an kal cuahmah. Caan rau lo te ah i zuam tthan.",
     "limit": "Cakuat nih file ngan le thilri ri a lonh.",
     "restricted": "Social network nih luh a herh asiloah hi cakuat luh khawhnak a kham.",
@@ -660,11 +710,12 @@
     "network": "Social network he pehtlaihnak tuah khawh a si lo. I zuam tthan.",
     "send": "Telegram nih a tlingmi thlahnak cu a fehter lo. Na i zuam tthan hlanah chat kha zoh hmasa.",
     "temporary": "Bot palhnak ruangah download tuah khawh a si lo. A hnu ah i zuam tthan.",
-    "truncated": "Telegram ri a lonh caah ca hi a tawizawng in kan tuah."
+    "truncated": "Telegram ri a lonh caah ca hi a tawizawng in kan tuah.",
+    "all": "Social network vialte"
   },
   "ha": {
     "title": "Zazzagewar kafofin watsa labarun",
-    "prompt": "Raba hotuna da bidiyo ta atomatik daga abubuwan da ke cikin wannan taɗi?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Raba hotuna da bidiyo ta atomatik daga abubuwan da ke cikin wannan taɗi?",
     "busy": "Wasu zazzagewar suna gudana. A sake gwadawa nan da wani lokaci.",
     "limit": "Sakon ya wuce girman fayil ko iyakar abu.",
     "restricted": "Cibiyar sadarwar zamantakewa tana buƙatar shiga ko ƙuntata samun dama ga wannan sakon.",
@@ -673,11 +724,12 @@
     "network": "An kasa haɗawa da hanyar sadarwar zamantakewa. Gwada kuma.",
     "send": "Telegram bai tabbatar da cikakken lodawa ba. Duba tattaunawar kafin sake gwadawa.",
     "temporary": "Babu zazzagewa saboda kuskuren bot. A sake gwadawa daga baya.",
-    "truncated": "Rubutu an gajarta saboda ya wuce iyakar tsayi."
+    "truncated": "Rubutu an gajarta saboda ya wuce iyakar tsayi.",
+    "all": "Duk shafukan sada zumunta"
   },
   "he": {
     "title": "הורדות של מדיה חברתית",
-    "prompt": "האם לשתף באופן אוטומטי תמונות וסרטונים מפוסטים ציבוריים בצ'אט הזה?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "האם לשתף באופן אוטומטי תמונות וסרטונים מפוסטים ציבוריים בצ'אט הזה?",
     "busy": "הורדות אחרות פועלות. נסה שוב בעוד רגע.",
     "limit": "הפוסט חורג ממגבלת גודל הקובץ או הפריט.",
     "restricted": "הרשת החברתית דורשת כניסה או מגבילה את הגישה לפוסט זה.",
@@ -686,11 +738,12 @@
     "network": "לא ניתן להתחבר לרשת החברתית. נסה שוב.",
     "send": "טלגרם לא אישרה את ההעלאה המלאה. בדוק את הצ'אט לפני שתנסה שוב.",
     "temporary": "הורדות אינן זמינות בגלל שגיאת בוט. נסה שוב מאוחר יותר.",
-    "truncated": "הטקסט קוצר כי הוא חורג ממגבלת האורך."
+    "truncated": "הטקסט קוצר כי הוא חורג ממגבלת האורך.",
+    "all": "כל הרשתות החברתיות"
   },
   "hi": {
     "title": "सोशल मीडिया डाउनलोड",
-    "prompt": "इस चैट में सार्वजनिक पोस्ट से स्वचालित रूप से फ़ोटो और वीडियो साझा करें?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "इस चैट में सार्वजनिक पोस्ट से स्वचालित रूप से फ़ोटो और वीडियो साझा करें?",
     "busy": "अन्य डाउनलोड चल रहे हैं. थोड़ी देर में पुनः प्रयास करें.",
     "limit": "पोस्ट फ़ाइल आकार या आइटम सीमा से अधिक है.",
     "restricted": "सोशल नेटवर्क को साइन-इन की आवश्यकता है या इस पोस्ट तक पहुंच प्रतिबंधित है।",
@@ -699,11 +752,12 @@
     "network": "सोशल नेटवर्क से कनेक्ट नहीं हो सका. पुनः प्रयास करें।",
     "send": "टेलीग्राम ने पूर्ण अपलोड की पुष्टि नहीं की। दोबारा प्रयास करने से पहले चैट जांचें.",
     "temporary": "बॉट त्रुटि के कारण डाउनलोड अनुपलब्ध हैं। बाद में पुन: प्रयास।",
-    "truncated": "पाठ छोटा किया गया क्योंकि यह लंबाई सीमा से अधिक है।"
+    "truncated": "पाठ छोटा किया गया क्योंकि यह लंबाई सीमा से अधिक है।",
+    "all": "सभी सामाजिक नेटवर्क"
   },
   "hu": {
     "title": "Közösségi média letöltések",
-    "prompt": "Automatikusan megosztja a nyilvános bejegyzésekből származó fotókat és videókat ebben a csevegésben?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatikusan megosztja a nyilvános bejegyzésekből származó fotókat és videókat ebben a csevegésben?",
     "busy": "Más letöltések futnak. Próbálja újra egy pillanat múlva.",
     "limit": "A bejegyzés meghaladja a fájlméret- vagy tételkorlátot.",
     "restricted": "A közösségi hálózat bejelentkezést igényel, vagy korlátozza a hozzáférést ehhez a bejegyzéshez.",
@@ -712,11 +766,12 @@
     "network": "Nem sikerült csatlakozni a közösségi hálózathoz. Próbáld újra.",
     "send": "A Telegram nem erősítette meg a teljes feltöltést. Mielőtt újra próbálkozna, ellenőrizze a csevegést.",
     "temporary": "A letöltések bothiba miatt nem érhetők el. Próbálja újra később.",
-    "truncated": "A szöveg lerövidült, mert meghaladja a hosszkorlátot."
+    "truncated": "A szöveg lerövidült, mert meghaladja a hosszkorlátot.",
+    "all": "Minden közösségi hálózat"
   },
   "is": {
     "title": "Niðurhal á samfélagsmiðlum",
-    "prompt": "Deila myndum og myndskeiðum sjálfkrafa úr opinberum færslum í þessu spjalli?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Deila myndum og myndskeiðum sjálfkrafa úr opinberum færslum í þessu spjalli?",
     "busy": "Önnur niðurhal er í gangi. Reyndu aftur eftir augnablik.",
     "limit": "Færslan fer yfir skráarstærð eða hlutamörk.",
     "restricted": "Samfélagsnetið krefst innskráningar eða takmarkar aðgang að þessari færslu.",
@@ -725,11 +780,12 @@
     "network": "Gat ekki tengst samfélagsnetinu. Reyndu aftur.",
     "send": "Telegram staðfesti ekki upphleðsluna í heild sinni. Athugaðu spjallið áður en þú reynir aftur.",
     "temporary": "Niðurhal er ekki tiltækt vegna villu í botni. Reyndu aftur síðar.",
-    "truncated": "Texti styttur vegna þess að hann fer yfir lengdarmörk."
+    "truncated": "Texti styttur vegna þess að hann fer yfir lengdarmörk.",
+    "all": "Öll samfélagsnet"
   },
   "id": {
     "title": "Unduhan media sosial",
-    "prompt": "Bagikan foto dan video secara otomatis dari postingan publik di chat ini?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Bagikan foto dan video secara otomatis dari postingan publik di chat ini?",
     "busy": "Unduhan lainnya sedang berjalan. Coba lagi sebentar lagi.",
     "limit": "Postingan melebihi ukuran file atau batas item.",
     "restricted": "Jejaring sosial mengharuskan masuk atau membatasi akses ke postingan ini.",
@@ -738,11 +794,12 @@
     "network": "Tidak dapat terhubung ke jejaring sosial. Coba lagi.",
     "send": "Telegram tidak mengkonfirmasi unggahan lengkapnya. Periksa obrolan sebelum mencoba lagi.",
     "temporary": "Unduhan tidak tersedia karena kesalahan bot. Coba lagi nanti.",
-    "truncated": "Teks dipersingkat karena melebihi batas panjangnya."
+    "truncated": "Teks dipersingkat karena melebihi batas panjangnya.",
+    "all": "Semua jejaring sosial"
   },
   "ga": {
     "title": "Íosluchtaigh meáin shóisialta",
-    "prompt": "Comhroinn go huathoibríoch grianghraif agus físeáin ó phostálacha poiblí sa chomhrá seo?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Comhroinn go huathoibríoch grianghraif agus físeáin ó phostálacha poiblí sa chomhrá seo?",
     "busy": "Tá íoslódálacha eile ar siúl. Bain triail eile as i gceann nóiméad.",
     "limit": "Sáraíonn an postáil an méid comhaid nó teorainn na míre.",
     "restricted": "Teastaíonn síniú isteach ón líonra sóisialta nó cuireann sé srian le rochtain ar an bpostáil seo.",
@@ -751,11 +808,12 @@
     "network": "Níorbh fhéidir ceangal leis an líonra sóisialta. Bain triail eile as.",
     "send": "Níor dheimhnigh Telegram an t-uaslódáil iomlán. Seiceáil an comhrá sula ndéanfaidh tú iarracht eile.",
     "temporary": "Níl íoslódálacha ar fáil mar gheall ar earráid bot. Bain triail eile as ar ball.",
-    "truncated": "Giorraíodh an téacs toisc go sáraíonn sé an teorainn faid."
+    "truncated": "Giorraíodh an téacs toisc go sáraíonn sé an teorainn faid.",
+    "all": "Gach líonraí sóisialta"
   },
   "jv": {
     "title": "Ngundhuh media sosial",
-    "prompt": "Enggo bareng foto lan video saka kiriman umum ing obrolan iki?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Enggo bareng foto lan video saka kiriman umum ing obrolan iki?",
     "busy": "Download liyane mlaku. Coba maneh ing wayahe.",
     "limit": "Kiriman ngluwihi ukuran file utawa watesan item.",
     "restricted": "Jaringan sosial mbutuhake mlebu utawa mbatesi akses menyang kiriman iki.",
@@ -764,11 +822,12 @@
     "network": "Ora bisa nyambung menyang jaringan sosial. Coba maneh.",
     "send": "Telegram ora konfirmasi unggahan lengkap. Priksa obrolan sadurunge nyoba maneh.",
     "temporary": "Download ora kasedhiya amarga kesalahan bot. Coba maneh mengko.",
-    "truncated": "Teks dicekak amarga ngluwihi wates dawa."
+    "truncated": "Teks dicekak amarga ngluwihi wates dawa.",
+    "all": "Kabeh jaringan sosial"
   },
   "kn": {
     "title": "ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್‌ಗಳು",
-    "prompt": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಪೋಸ್ಟ್‌ಗಳಿಂದ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹಂಚಿಕೊಳ್ಳುವುದೇ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಪೋಸ್ಟ್‌ಗಳಿಂದ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹಂಚಿಕೊಳ್ಳುವುದೇ?",
     "busy": "ಇತರ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಚಾಲನೆಯಲ್ಲಿವೆ. ಒಂದು ಕ್ಷಣದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "limit": "ಪೋಸ್ಟ್ ಫೈಲ್ ಗಾತ್ರ ಅಥವಾ ಐಟಂ ಮಿತಿಯನ್ನು ಮೀರಿದೆ.",
     "restricted": "ಸಾಮಾಜಿಕ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸೈನ್-ಇನ್ ಅಗತ್ಯವಿದೆ ಅಥವಾ ಈ ಪೋಸ್ಟ್‌ಗೆ ಪ್ರವೇಶವನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ.",
@@ -777,11 +836,12 @@
     "network": "ಸಾಮಾಜಿಕ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "send": "ಟೆಲಿಗ್ರಾಮ್ ಪೂರ್ಣ ಅಪ್‌ಲೋಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಚಾಟ್ ಪರಿಶೀಲಿಸಿ.",
     "temporary": "ಬೋಟ್ ದೋಷದಿಂದಾಗಿ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "truncated": "ಪಠ್ಯವು ಉದ್ದದ ಮಿತಿಯನ್ನು ಮೀರಿರುವುದರಿಂದ ಅದನ್ನು ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಲಾಗಿದೆ."
+    "truncated": "ಪಠ್ಯವು ಉದ್ದದ ಮಿತಿಯನ್ನು ಮೀರಿರುವುದರಿಂದ ಅದನ್ನು ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಲಾಗಿದೆ.",
+    "all": "ಎಲ್ಲಾ ಸಾಮಾಜಿಕ ನೆಟ್ವರ್ಕ್ಗಳು"
   },
   "kk": {
     "title": "Әлеуметтік желіні жүктеп алу",
-    "prompt": "Осы чатта жалпыға қолжетімді жазбалардағы фотосуреттер мен бейнелерді автоматты түрде бөлісу керек пе?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Осы чатта жалпыға қолжетімді жазбалардағы фотосуреттер мен бейнелерді автоматты түрде бөлісу керек пе?",
     "busy": "Басқа жүктеулер орындалуда. Біраз уақыттан кейін қайталап көріңіз.",
     "limit": "Жазба файл өлшемінен немесе элемент шегінен асып кетті.",
     "restricted": "Әлеуметтік желі жүйеге кіруді талап етеді немесе осы жазбаға кіруді шектейді.",
@@ -790,11 +850,12 @@
     "network": "Әлеуметтік желіге қосылу мүмкін болмады. Қайтадан байқап көріңіз.",
     "send": "Telegram толық жүктеп салуды растамады. Әрекетті қайталаудан бұрын чатты тексеріңіз.",
     "temporary": "Жүктеп алулар бот қатесіне байланысты қолжетімсіз. Әрекетті кейінірек қайталаңыз.",
-    "truncated": "Мәтін қысқартылған, себебі ол ұзындық шегінен асып кетті."
+    "truncated": "Мәтін қысқартылған, себебі ол ұзындық шегінен асып кетті.",
+    "all": "Барлық әлеуметтік желілер"
   },
   "km": {
     "title": "ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយសង្គម",
-    "prompt": "ចែករំលែករូបថត និងវីដេអូដោយស្វ័យប្រវត្តិពីការបង្ហោះជាសាធារណៈនៅក្នុងការជជែកនេះ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ចែករំលែករូបថត និងវីដេអូដោយស្វ័យប្រវត្តិពីការបង្ហោះជាសាធារណៈនៅក្នុងការជជែកនេះ?",
     "busy": "ការទាញយកផ្សេងទៀតកំពុងដំណើរការ។ ព្យាយាមម្តងទៀតក្នុងពេលបន្តិចទៀត។",
     "limit": "ការបង្ហោះលើសពីទំហំឯកសារ ឬចំនួនកំណត់។",
     "restricted": "បណ្ដាញសង្គមតម្រូវឱ្យចូល ឬដាក់កម្រិតការចូលប្រើសារបង្ហោះនេះ។",
@@ -803,11 +864,12 @@
     "network": "មិនអាចភ្ជាប់ទៅបណ្តាញសង្គមបានទេ។ ព្យាយាមម្តងទៀត។",
     "send": "Telegram មិន​បាន​បញ្ជាក់​ពី​ការ​ផ្ទុក​ឡើង​ពេញលេញ​ទេ។ សូមពិនិត្យមើលការជជែកមុនពេលព្យាយាមម្តងទៀត។",
     "temporary": "ការទាញយកមិនអាចប្រើបានទេ ដោយសារបញ្ហាបូត។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។",
-    "truncated": "អត្ថបទខ្លីព្រោះវាលើសប្រវែងកំណត់។"
+    "truncated": "អត្ថបទខ្លីព្រោះវាលើសប្រវែងកំណត់។",
+    "all": "បណ្តាញសង្គមទាំងអស់"
   },
   "ku": {
     "title": "Daxistinên medya civakî",
-    "prompt": "Di vê sohbetê de wêne û vîdyoyên ji postên giştî bixweber parve bikin?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Di vê sohbetê de wêne û vîdyoyên ji postên giştî bixweber parve bikin?",
     "busy": "Daxistinên din dimeşînin. Di demekê de dîsa biceribîne.",
     "limit": "Mesaj ji mezinahiya pelê an sînorê babetê derbas dibe.",
     "restricted": "Tora civakî têketinê hewce dike an gihîştina vê postê sînordar dike.",
@@ -816,11 +878,12 @@
     "network": "Nekarî bi tora civakî ve were girêdan. Dubare bixebitin.",
     "send": "Telegram barkirina tevahî piştrast nekir. Berî ku careke din biceribînin chatê kontrol bikin.",
     "temporary": "Dakêşandin ji ber xeletiyek botê ne berdest in. Paşê dîsa biceribîne.",
-    "truncated": "Nivîs hate kurt kirin ji ber ku ew ji sînorê dirêjiyê derbas dibe."
+    "truncated": "Nivîs hate kurt kirin ji ber ku ew ji sînorê dirêjiyê derbas dibe.",
+    "all": "Hemû torên civakî"
   },
   "ky": {
     "title": "Социалдык медиа жүктөөлөр",
-    "prompt": "Бул чатта жалпыга ачык посттордогу сүрөттөр жана видеолор автоматтык түрдө бөлүшүлсүнбү?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Бул чатта жалпыга ачык посттордогу сүрөттөр жана видеолор автоматтык түрдө бөлүшүлсүнбү?",
     "busy": "Башка жүктөп алуулар иштеп жатат. Бир аздан кийин кайталап көрүңүз.",
     "limit": "Пост файлдын өлчөмүнөн же элементтин чегинен ашып кетти.",
     "restricted": "Социалдык тармак кирүүнү талап кылат же бул постко кирүүнү чектейт.",
@@ -829,11 +892,12 @@
     "network": "Социалдык тармакка туташа алган жок. Кайра аракет кыл.",
     "send": "Telegram толук жүктөөнү тастыктаган жок. Кайра аракет кылуудан мурун чатты текшериңиз.",
     "temporary": "Жүктөөлөр бот катасынан улам жеткиликсиз. Кийинчерээк кайра аракет кылыңыз.",
-    "truncated": "Текст узундук чегинен ашып кеткендиктен кыскартылды."
+    "truncated": "Текст узундук чегинен ашып кеткендиктен кыскартылды.",
+    "all": "Бардык социалдык тармактар"
   },
   "lv": {
     "title": "Sociālo mediju lejupielādes",
-    "prompt": "Vai automātiski kopīgot fotoattēlus un videoklipus no publiskajām ziņām šajā tērzēšanas sarunā?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Vai automātiski kopīgot fotoattēlus un videoklipus no publiskajām ziņām šajā tērzēšanas sarunā?",
     "busy": "Notiek citas lejupielādes. Pēc brīža mēģiniet vēlreiz.",
     "limit": "Ziņa pārsniedz faila lieluma vai vienumu ierobežojumu.",
     "restricted": "Sociālajam tīklam ir nepieciešama pierakstīšanās vai piekļuve šai ziņai tiek ierobežota.",
@@ -842,11 +906,12 @@
     "network": "Nevarēja izveidot savienojumu ar sociālo tīklu. Mēģiniet vēlreiz.",
     "send": "Telegram neapstiprināja pilnu augšupielādi. Pirms mēģināt vēlreiz, pārbaudiet tērzēšanu.",
     "temporary": "Lejupielādes nav pieejamas robota kļūdas dēļ. Vēlāk mēģiniet vēlreiz.",
-    "truncated": "Teksts ir saīsināts, jo pārsniedz garuma ierobežojumu."
+    "truncated": "Teksts ir saīsināts, jo pārsniedz garuma ierobežojumu.",
+    "all": "Visi sociālie tīkli"
   },
   "li": {
     "title": "Downloads op sociale media",
-    "prompt": "Foto’s en video’s vaan openbare poste in deze chat deile automatisch?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Foto’s en video’s vaan openbare poste in deze chat deile automatisch?",
     "busy": "Aandere downloads zien in gang. Probeer ‘t nog ‘n momint.",
     "limit": "De post euversjtreit de bestandsgrootte of de itemlimiet.",
     "restricted": "‘t Sociaal netwerk vereist aanmelde of beperk de touwgaank tot deze post.",
@@ -855,11 +920,12 @@
     "network": "Kon neet verbinde mit ut sociaal netwerk. Probeer nog ummer.",
     "send": "Telegram heet de volledige upload neet bevesteg. Controleer de chat veurdat se ‘t nog ‘ns perbeert.",
     "temporary": "Downloads zien neet besjikbaar vanwege un botfout. Probeer ‘t later nog ‘nmaol.",
-    "truncated": "Teks is verkort umdat ‘t de lengtegrens euversjrijf."
+    "truncated": "Teks is verkort umdat ‘t de lengtegrens euversjrijf.",
+    "all": "Alle sociale netwerke"
   },
   "lt": {
     "title": "Socialinių tinklų atsisiuntimai",
-    "prompt": "Automatiškai bendrinti nuotraukas ir vaizdo įrašus iš viešų šio pokalbio įrašų?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatiškai bendrinti nuotraukas ir vaizdo įrašus iš viešų šio pokalbio įrašų?",
     "busy": "Vyksta kiti atsisiuntimai. Po akimirkos bandykite dar kartą.",
     "limit": "Įrašas viršija failo dydį arba elementų apribojimą.",
     "restricted": "Socialinis tinklas reikalauja prisijungti arba apriboja prieigą prie šio įrašo.",
@@ -868,11 +934,12 @@
     "network": "Nepavyko prisijungti prie socialinio tinklo. Bandykite dar kartą.",
     "send": "Telegrama nepatvirtino viso įkėlimo. Prieš bandydami dar kartą, patikrinkite pokalbį.",
     "temporary": "Atsisiuntimai nepasiekiami dėl roboto klaidos. Vėliau bandykite dar kartą.",
-    "truncated": "Tekstas sutrumpintas, nes viršija ilgio limitą."
+    "truncated": "Tekstas sutrumpintas, nes viršija ilgio limitą.",
+    "all": "Visi socialiniai tinklai"
   },
   "lg": {
     "title": "Ebintu ebiwanula ku mikutu gya yintaneeti",
-    "prompt": "Okugabana ebifaananyi n'obutambi okuva mu biwandiiko eby'olukale mu mboozi eno mu ngeri ey'otoma?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Okugabana ebifaananyi n'obutambi okuva mu biwandiiko eby'olukale mu mboozi eno mu ngeri ey'otoma?",
     "busy": "Ebirala ebiwanula bigenda mu maaso. Ddamu gezaako mu kaseera katono.",
     "limit": "Post esukkulumye ku sayizi ya fayiro oba ekkomo ly'ekintu.",
     "restricted": "Omukutu gw’empuliziganya gwetaaga okuyingira oba gukugira okuyingira mu post eno.",
@@ -881,11 +948,12 @@
     "network": "Teyasobodde kuyungibwa ku mukutu gwa yintaneeti. Gezaako nate.",
     "send": "Telegram tekakasizza ku upload mu bujjuvu. Kebera ku mboozi nga tonnaddamu kugezaako.",
     "temporary": "Downloads tezisoboka olw'ensobi ya bot. Gezaako nate oluvannyuma.",
-    "truncated": "Ebiwandiiko bifunze kubanga bisukka ekkomo ku buwanvu."
+    "truncated": "Ebiwandiiko bifunze kubanga bisukka ekkomo ku buwanvu.",
+    "all": "Emikutu gyonna egy’empuliziganya"
   },
   "lb": {
     "title": "Sozial Medien Downloads",
-    "prompt": "Automatesch Fotoen a Videoe vun ëffentleche Posts an dësem Chat deelen?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatesch Fotoen a Videoe vun ëffentleche Posts an dësem Chat deelen?",
     "busy": "Aner Downloads lafen. Probéiert nach eng Kéier.",
     "limit": "De Post iwwerschreift d'Dateigréisst oder Elementlimit.",
     "restricted": "De sozialen Netzwierk erfuerdert Umeldung oder limitéiert den Zougang zu dësem Post.",
@@ -894,11 +962,12 @@
     "network": "Konnt net mam sozialen Netzwierk verbannen. Probéiert nach eng Kéier.",
     "send": "Telegram huet de komplette Upload net bestätegt. Kuckt de Chat ier Dir nach eng Kéier probéiert.",
     "temporary": "Downloads sinn net verfügbar wéinst engem Bot-Feeler. Probéiert méi spéit nach eng Kéier.",
-    "truncated": "Text verkierzt well et d'Längtlimit iwwerschreift."
+    "truncated": "Text verkierzt well et d'Längtlimit iwwerschreift.",
+    "all": "All sozial Netzwierker"
   },
   "mk": {
     "title": "Преземања на социјалните медиуми",
-    "prompt": "Автоматско споделување фотографии и видеа од јавни објави во овој разговор?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Автоматско споделување фотографии и видеа од јавни објави во овој разговор?",
     "busy": "Други преземања се извршуваат. Обидете се повторно за момент.",
     "limit": "Објавата ја надминува големината на датотеката или ограничувањето на ставката.",
     "restricted": "Социјалната мрежа бара најавување или го ограничува пристапот до оваа објава.",
@@ -907,11 +976,12 @@
     "network": "Не може да се поврзе на социјалната мрежа. Обидете се повторно.",
     "send": "Телеграма не го потврди целосното поставување. Проверете го разговорот пред да се обидете повторно.",
     "temporary": "Преземањата се недостапни поради грешка на ботот. Обидете се повторно подоцна.",
-    "truncated": "Текстот е скратен бидејќи го надминува ограничувањето на должината."
+    "truncated": "Текстот е скратен бидејќи го надминува ограничувањето на должината.",
+    "all": "Сите социјални мрежи"
   },
   "ms": {
     "title": "Muat turun media sosial",
-    "prompt": "Kongsi foto dan video secara automatik daripada siaran awam dalam sembang ini?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Kongsi foto dan video secara automatik daripada siaran awam dalam sembang ini?",
     "busy": "Muat turun lain sedang berjalan. Cuba lagi sebentar lagi.",
     "limit": "Siaran melebihi saiz fail atau had item.",
     "restricted": "Rangkaian sosial memerlukan log masuk atau menyekat akses kepada siaran ini.",
@@ -920,11 +990,12 @@
     "network": "Tidak dapat menyambung ke rangkaian sosial. Cuba lagi.",
     "send": "Telegram tidak mengesahkan muat naik penuh. Semak sembang sebelum mencuba lagi.",
     "temporary": "Muat turun tidak tersedia kerana ralat bot. Cuba lagi nanti.",
-    "truncated": "Teks dipendekkan kerana ia melebihi had panjang."
+    "truncated": "Teks dipendekkan kerana ia melebihi had panjang.",
+    "all": "Semua rangkaian sosial"
   },
   "ml": {
     "title": "സോഷ്യൽ മീഡിയ ഡൗൺലോഡുകൾ",
-    "prompt": "ഈ ചാറ്റിലെ പൊതു പോസ്റ്റുകളിൽ നിന്നുള്ള ഫോട്ടോകളും വീഡിയോകളും സ്വയമേവ പങ്കിടണോ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ഈ ചാറ്റിലെ പൊതു പോസ്റ്റുകളിൽ നിന്നുള്ള ഫോട്ടോകളും വീഡിയോകളും സ്വയമേവ പങ്കിടണോ?",
     "busy": "മറ്റ് ഡൗൺലോഡുകൾ പ്രവർത്തിക്കുന്നു. ഒരു നിമിഷത്തിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുക.",
     "limit": "പോസ്റ്റ് ഫയലിൻ്റെ വലുപ്പമോ ഇനത്തിൻ്റെ പരിധിയോ കവിയുന്നു.",
     "restricted": "സോഷ്യൽ നെറ്റ്‌വർക്കിന് സൈൻ-ഇൻ ആവശ്യമാണ് അല്ലെങ്കിൽ ഈ പോസ്റ്റിലേക്കുള്ള ആക്‌സസ് നിയന്ത്രിക്കുന്നു.",
@@ -933,11 +1004,12 @@
     "network": "സോഷ്യൽ നെറ്റ്‌വർക്കിലേക്ക് കണക്റ്റുചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
     "send": "പൂർണ്ണ അപ്‌ലോഡ് ടെലിഗ്രാം സ്ഥിരീകരിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ചാറ്റ് പരിശോധിക്കുക.",
     "temporary": "ബോട്ട് പിശക് കാരണം ഡൗൺലോഡുകൾ ലഭ്യമല്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
-    "truncated": "ദൈർഘ്യ പരിധി കവിഞ്ഞതിനാൽ ടെക്‌സ്‌റ്റ് ചുരുക്കി."
+    "truncated": "ദൈർഘ്യ പരിധി കവിഞ്ഞതിനാൽ ടെക്‌സ്‌റ്റ് ചുരുക്കി.",
+    "all": "എല്ലാ സോഷ്യൽ നെറ്റ്‌വർക്കുകളും"
   },
   "mi": {
     "title": "Ko nga tangohanga pāpāho pāpori",
-    "prompt": "Tiri aunoa i nga whakaahua me nga ataata mai i nga panui a te iwi i tenei korerorero?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Tiri aunoa i nga whakaahua me nga ataata mai i nga panui a te iwi i tenei korerorero?",
     "busy": "Kei te rere etahi atu tangohanga. Ngana ano i te wa poto.",
     "limit": "Ka nui ake te whakairinga i te rahi o te konae, te rohe tuemi ranei.",
     "restricted": "Ko te whatunga hapori e hiahia ana ki te takiuru, ki te aukati ranei i te uru ki tenei whakairinga.",
@@ -946,11 +1018,12 @@
     "network": "Kaore i taea te hono atu ki te whatunga hapori. Ngana ano.",
     "send": "Kaore a Telegram i whakau i te tukunga katoa. Tirohia te korerorero i mua i te ngana ano.",
     "temporary": "Kaore i te waatea nga tangohanga na te hapa karetao. Ngana ano i muri mai.",
-    "truncated": "Kua whakapotohia te kupu na te mea kua hipa ake i te tepe roa."
+    "truncated": "Kua whakapotohia te kupu na te mea kua hipa ake i te tepe roa.",
+    "all": "Nga whatunga hapori katoa"
   },
   "mr": {
     "title": "सोशल मीडिया डाउनलोड",
-    "prompt": "या चॅटमधील सार्वजनिक पोस्टमधील फोटो आणि व्हिडिओ स्वयंचलितपणे शेअर करायचे?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "या चॅटमधील सार्वजनिक पोस्टमधील फोटो आणि व्हिडिओ स्वयंचलितपणे शेअर करायचे?",
     "busy": "इतर डाउनलोड चालू आहेत. काही क्षणात पुन्हा प्रयत्न करा.",
     "limit": "पोस्टने फाइल आकार किंवा आयटम मर्यादा ओलांडली आहे.",
     "restricted": "सोशल नेटवर्कला साइन-इन आवश्यक आहे किंवा या पोस्टवर प्रवेश प्रतिबंधित करते.",
@@ -959,11 +1032,12 @@
     "network": "सोशल नेटवर्कशी कनेक्ट होऊ शकले नाही. पुन्हा प्रयत्न करा.",
     "send": "टेलिग्रामने पूर्ण अपलोडची पुष्टी केली नाही. पुन्हा प्रयत्न करण्यापूर्वी चॅट तपासा.",
     "temporary": "बॉट त्रुटीमुळे डाउनलोड अनुपलब्ध आहेत. नंतर पुन्हा प्रयत्न करा.",
-    "truncated": "मजकूर लहान केला कारण तो लांबी मर्यादा ओलांडत आहे."
+    "truncated": "मजकूर लहान केला कारण तो लांबी मर्यादा ओलांडत आहे.",
+    "all": "सर्व सामाजिक नेटवर्क"
   },
   "mfe": {
     "title": "Bann telesarzman lor rezo sosio",
-    "prompt": "Partaz otomatikman bann foto ek video depi bann post piblik dan sa konversasion-la?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Partaz otomatikman bann foto ek video depi bann post piblik dan sa konversasion-la?",
     "busy": "Bann lezot telesarzman pe deroule. Sey ankor dan enn moman.",
     "limit": "Sa post-la depas grander fisie ou limit item.",
     "restricted": "Rezo sosial-la bizin konekte ou restrikte akse a sa post-la.",
@@ -972,11 +1046,12 @@
     "network": "Pa finn kapav konekte ar rezo sosial. Sey ankor.",
     "send": "Telegram pa finn konfirm upload konple. Verifie konversasion-la avan sey ankor.",
     "temporary": "Bann telesarzman pa disponib akoz enn erer bot. Sey ankor apre.",
-    "truncated": "Text finn rakoursi parski li depas limit longer."
+    "truncated": "Text finn rakoursi parski li depas limit longer.",
+    "all": "Tou bann rezo sosial"
   },
   "chm": {
     "title": "Социальный сетьлаште скачать",
-    "prompt": "Тиде тототлымверыште мер пост гыч фото-влакым да видео-влакым автоматически пайлаш?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Тиде тототлымверыште мер пост гыч фото-влакым да видео-влакым автоматически пайлаш?",
     "busy": "Вес скачать-влак пашам ыштат. Ик жап гыч эше ик гана тӧчен ончо.",
     "limit": "Пост файл кугыт але элемент чек деч кугурак.",
     "restricted": "Социальный сетьыш пураш кӱлеш але тиде пост деке пураш лиймашым чара.",
@@ -985,11 +1060,12 @@
     "network": "Социальный сетьыш ушен кертын огыл. Эше ик гана тӧчен ончо.",
     "send": "Telegram тичмаш загрузкым пеҥгыдемден огыл. Уэш тӧчымӧ деч ончыч тототлымверыште тергымаш.",
     "temporary": "Бот йоҥылышлан кӧра скачиваний-влак огыт лий. Варажым эше ик гана ыштен ончо.",
-    "truncated": "Текст кӱчыкемдыме, вет тудо кужыт чек деч кугурак."
+    "truncated": "Текст кӱчыкемдыме, вет тудо кужыт чек деч кугурак.",
+    "all": "Чыла социальный сетьлаште"
   },
   "mn": {
     "title": "Сошиал медиа татаж авах",
-    "prompt": "Энэ чат дахь нийтийн нийтлэлээс зураг, видеог автоматаар хуваалцах уу?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Энэ чат дахь нийтийн нийтлэлээс зураг, видеог автоматаар хуваалцах уу?",
     "busy": "Бусад татан авалтууд ажиллаж байна. Хэсэг хугацааны дараа дахин оролдоно уу.",
     "limit": "Нийтлэл нь файлын хэмжээ эсвэл зүйлийн хязгаараас хэтэрсэн байна.",
     "restricted": "Нийгмийн сүлжээ нь нэвтрэх шаардлагатай эсвэл энэ нийтлэлд хандах хандалтыг хязгаарладаг.",
@@ -998,11 +1074,12 @@
     "network": "Нийгмийн сүлжээнд холбогдож чадсангүй. Дахин оролдоно уу.",
     "send": "Telegram бүрэн байршуулалтыг баталгаажуулаагүй байна. Дахин оролдохын өмнө чатыг шалгана уу.",
     "temporary": "Ботын алдааны улмаас татаж авах боломжгүй байна. Дараа дахин оролдоно уу.",
-    "truncated": "Текст уртын хязгаараас хэтэрсэн тул богиносгосон."
+    "truncated": "Текст уртын хязгаараас хэтэрсэн тул богиносгосон.",
+    "all": "Бүх нийгмийн сүлжээнүүд"
   },
   "nr": {
     "title": "Ukulandwa kwemidiya yezehlalakuhle",
-    "prompt": "Ukwabelana ngokuzenzakalelako ngeenthombe namavidiyo avela eendaweni zomphakathi engcocweni le?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Ukwabelana ngokuzenzakalelako ngeenthombe namavidiyo avela eendaweni zomphakathi engcocweni le?",
     "busy": "Okunye ukudawuniloda kuyasebenza. Linga godu msinyana.",
     "limit": "Iposi lidlula ubukhulu befayela nofana umkhawulo wento.",
     "restricted": "Inethiwekhi yezokuthintana idinga ukungena namkha ivimbele ukufikelela kilokhu okuthunyelwe.",
@@ -1011,11 +1088,12 @@
     "network": "Bekungakghoni ukuxhuma kunethiwekhi yezehlalakuhle. Linga godu.",
     "send": "Ithelegramu azange iqinisekise ukulayitjhwa okupheleleko. Hlola ingcoco ngaphambi kobana uzame godu.",
     "temporary": "Ukudawuniloda akutholakali ngebanga lephutha le-bot. Linga godu ngokukhamba kwesikhathi.",
-    "truncated": "Umtlolo ufinyeziwe ngombana udlula umkhawulo wobude."
+    "truncated": "Umtlolo ufinyeziwe ngombana udlula umkhawulo wobude.",
+    "all": "Woke amanethiwekhi wezehlalakuhle"
   },
   "ne": {
     "title": "सामाजिक मिडिया डाउनलोडहरू",
-    "prompt": "यस च्याटमा सार्वजनिक पोस्टहरूबाट फोटो र भिडियोहरू स्वचालित रूपमा साझेदारी गर्ने हो?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "यस च्याटमा सार्वजनिक पोस्टहरूबाट फोटो र भिडियोहरू स्वचालित रूपमा साझेदारी गर्ने हो?",
     "busy": "अन्य डाउनलोडहरू चलिरहेका छन्। केही क्षणमा पुन: प्रयास गर्नुहोस्।",
     "limit": "पोस्टले फाइल साइज वा वस्तुको सीमा नाघ्यो।",
     "restricted": "सामाजिक सञ्जाललाई साइन इन आवश्यक छ वा यो पोष्टमा पहुँच प्रतिबन्धित गर्दछ।",
@@ -1024,11 +1102,12 @@
     "network": "सामाजिक सञ्जालमा जडान हुन सकेन। पुन: प्रयास गर्नुहोस्।",
     "send": "टेलिग्रामले पूर्ण अपलोड पुष्टि गरेन। फेरि प्रयास गर्नु अघि च्याट जाँच गर्नुहोस्।",
     "temporary": "बट त्रुटिको कारण डाउनलोडहरू अनुपलब्ध छन्। पछि फेरि प्रयास गर्नुहोस्।",
-    "truncated": "पाठ छोटो भयो किनभने यसले लम्बाइ सीमा नाघ्यो।"
+    "truncated": "पाठ छोटो भयो किनभने यसले लम्बाइ सीमा नाघ्यो।",
+    "all": "सबै सामाजिक सञ्जालहरू"
   },
   "no": {
     "title": "Nedlasting av sosiale medier",
-    "prompt": "Vil du automatisk dele bilder og videoer fra offentlige innlegg i denne chatten?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Vil du automatisk dele bilder og videoer fra offentlige innlegg i denne chatten?",
     "busy": "Andre nedlastinger kjører. Prøv igjen om et øyeblikk.",
     "limit": "Innlegget overskrider filstørrelsen eller varegrensen.",
     "restricted": "Det sosiale nettverket krever pålogging eller begrenser tilgangen til dette innlegget.",
@@ -1037,11 +1116,12 @@
     "network": "Kunne ikke koble til det sosiale nettverket. Prøv igjen.",
     "send": "Telegram bekreftet ikke hele opplastingen. Sjekk chatten før du prøver igjen.",
     "temporary": "Nedlastinger er utilgjengelige på grunn av en bot-feil. Prøv igjen senere.",
-    "truncated": "Teksten er forkortet fordi den overskrider lengdegrensen."
+    "truncated": "Teksten er forkortet fordi den overskrider lengdegrensen.",
+    "all": "Alle sosiale nettverk"
   },
   "os": {
     "title": "Социалон хызæгты æркастытæ",
-    "prompt": "Автоматонæй дих кæнут къамтæ æмæ видеотæ æхсæнадон фыстæй ацы чаты?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Автоматонæй дих кæнут къамтæ æмæ видеотæ æхсæнадон фыстæй ацы чаты?",
     "busy": "Иннæ æркастытæ кусынц. Иу рæстæджы фæстæ та ногæй бафæлвар.",
     "limit": "Фыст ахызт файлы дæргъæй кæнæ æрмæджы арæнæй.",
     "restricted": "Социалон хызæг домы бацæуын кæнæ арæн кæны ацы фыстæгмæ бацæуæн.",
@@ -1050,11 +1130,12 @@
     "network": "Социалон хызæгмæ баиу кæнын нæ бантыст. Ногæй бафæлвар.",
     "send": "Telegram æххæст æрбадæттæг нæ сбæлвырд кодта. Цалынмæ ногæй нæ бафæлварай, уæдмæ сбæрæг кæн чат.",
     "temporary": "Боты рæдыды тыххæй æрбакæнын нæй гæнæн. Фæстæдæр та ногæй бафæлвар.",
-    "truncated": "Текст цыбыргонд, уымæн æмæ ахызт дæргъвæтин арæнæй."
+    "truncated": "Текст цыбыргонд, уымæн æмæ ахызт дæргъвæтин арæнæй.",
+    "all": "Æппæт социалон хызæгтæ"
   },
   "pap": {
     "title": "Deskargamentu di medionan sosial",
-    "prompt": "Kompartí potrèt i videonan outomátikamente for di postnan públiko den e kòmbersashon aki?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Kompartí potrèt i videonan outomátikamente for di postnan públiko den e kòmbersashon aki?",
     "busy": "Otro downloadnan ta kore. Purba atrobe den un ratu.",
     "limit": "E post ta surpasá e tamaño di e archivo òf e límite di artíkulo.",
     "restricted": "E ret sosial ta rekerí sign-in òf ta restringí akseso na e post aki.",
@@ -1063,11 +1144,12 @@
     "network": "No por a konektá na e ret sosial. Purba atrobe.",
     "send": "Telegram no a konfirmá e subida kompletu. Kontrolá e kòmbersashon promé ku bo purba atrobe.",
     "temporary": "Downloadnan no ta disponibel pa motibu di un eror di bot. Purba atrobe despues.",
-    "truncated": "Teksto kòrtiku pasobra e ta surpasá e límite di largura."
+    "truncated": "Teksto kòrtiku pasobra e ta surpasá e límite di largura.",
+    "all": "Tur retnan sosial"
   },
   "ps": {
     "title": "د ټولنیزو رسنیو ډاونلوډونه",
-    "prompt": "په دې چیٹ کې د عامه پوسټونو عکسونه او ویډیوګانې په اوتومات ډول شریک کړئ؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "په دې چیٹ کې د عامه پوسټونو عکسونه او ویډیوګانې په اوتومات ډول شریک کړئ؟",
     "busy": "نور ډاونلوډونه روان دي. په یوه شیبه کې بیا هڅه وکړئ.",
     "limit": "پوسټ د فایل اندازه یا توکي حد څخه تیریږي.",
     "restricted": "ټولنیز شبکه لاسلیک ته اړتیا لري یا دې پوسټ ته لاسرسی محدودوي.",
@@ -1076,11 +1158,12 @@
     "network": "د ټولنیزې شبکې سره وصل نشو. بیا هڅه وکړئ.",
     "send": "ټیلیګرام بشپړ اپلوډ تایید نه کړ. د بیا هڅه کولو دمخه چیٹ چیک کړئ.",
     "temporary": "ډاونلوډونه د بوټ غلطۍ له امله شتون نلري. وروسته بیا هڅه وکړئ.",
-    "truncated": "متن لنډ شوی ځکه چې دا د اوږدوالي حد څخه ډیر دی."
+    "truncated": "متن لنډ شوی ځکه چې دا د اوږدوالي حد څخه ډیر دی.",
+    "all": "ټول ټولنیز شبکې"
   },
   "fa": {
     "title": "بارگیری در رسانه های اجتماعی",
-    "prompt": "عکس‌ها و ویدیوهای پست‌های عمومی در این گپ به‌طور خودکار به اشتراک گذاشته شود؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "عکس‌ها و ویدیوهای پست‌های عمومی در این گپ به‌طور خودکار به اشتراک گذاشته شود؟",
     "busy": "دانلودهای دیگر در حال اجرا هستند. یک لحظه دیگر دوباره امتحان کنید.",
     "limit": "اندازه پست از حد مجاز فایل یا مورد بیشتر است.",
     "restricted": "شبکه اجتماعی نیاز به ورود به سیستم دارد یا دسترسی به این پست را محدود می کند.",
@@ -1089,11 +1172,12 @@
     "network": "نمی توان به شبکه اجتماعی متصل شد. دوباره امتحان کنید.",
     "send": "تلگرام آپلود کامل را تایید نکرد. قبل از تلاش مجدد، چت را بررسی کنید.",
     "temporary": "دانلودها به دلیل خطای ربات در دسترس نیستند. بعداً دوباره امتحان کنید.",
-    "truncated": "متن کوتاه شد زیرا از حد مجاز فراتر رفت."
+    "truncated": "متن کوتاه شد زیرا از حد مجاز فراتر رفت.",
+    "all": "همه شبکه های اجتماعی"
   },
   "pa": {
     "title": "ਸੋਸ਼ਲ ਮੀਡੀਆ ਡਾਊਨਲੋਡ",
-    "prompt": "ਕੀ ਇਸ ਚੈਟ ਵਿੱਚ ਜਨਤਕ ਪੋਸਟਾਂ ਤੋਂ ਫੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਨੂੰ ਸਵੈਚਲਿਤ ਤੌਰ 'ਤੇ ਸਾਂਝਾ ਕਰਨਾ ਹੈ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ਕੀ ਇਸ ਚੈਟ ਵਿੱਚ ਜਨਤਕ ਪੋਸਟਾਂ ਤੋਂ ਫੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਨੂੰ ਸਵੈਚਲਿਤ ਤੌਰ 'ਤੇ ਸਾਂਝਾ ਕਰਨਾ ਹੈ?",
     "busy": "ਹੋਰ ਡਾਊਨਲੋਡ ਚੱਲ ਰਹੇ ਹਨ। ਇੱਕ ਪਲ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "limit": "ਪੋਸਟ ਫਾਈਲ ਆਕਾਰ ਜਾਂ ਆਈਟਮ ਸੀਮਾ ਤੋਂ ਵੱਧ ਹੈ।",
     "restricted": "ਸੋਸ਼ਲ ਨੈੱਟਵਰਕ ਨੂੰ ਸਾਈਨ-ਇਨ ਦੀ ਲੋੜ ਹੈ ਜਾਂ ਇਸ ਪੋਸਟ ਤੱਕ ਪਹੁੰਚ ਨੂੰ ਪ੍ਰਤਿਬੰਧਿਤ ਕਰਦਾ ਹੈ।",
@@ -1102,11 +1186,12 @@
     "network": "ਸੋਸ਼ਲ ਨੈੱਟਵਰਕ ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ.",
     "send": "ਟੈਲੀਗ੍ਰਾਮ ਨੇ ਪੂਰੇ ਅੱਪਲੋਡ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਚੈਟ ਦੀ ਜਾਂਚ ਕਰੋ।",
     "temporary": "ਇੱਕ ਬੋਟ ਗਲਤੀ ਦੇ ਕਾਰਨ ਡਾਊਨਲੋਡ ਅਣਉਪਲਬਧ ਹਨ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "truncated": "ਟੈਕਸਟ ਛੋਟਾ ਕੀਤਾ ਗਿਆ ਕਿਉਂਕਿ ਇਹ ਲੰਬਾਈ ਸੀਮਾ ਤੋਂ ਵੱਧ ਹੈ।"
+    "truncated": "ਟੈਕਸਟ ਛੋਟਾ ਕੀਤਾ ਗਿਆ ਕਿਉਂਕਿ ਇਹ ਲੰਬਾਈ ਸੀਮਾ ਤੋਂ ਵੱਧ ਹੈ।",
+    "all": "ਸਾਰੇ ਸਮਾਜਿਕ ਨੈੱਟਵਰਕ"
   },
   "rom": {
     "title": "Social media te lel pes tele",
-    "prompt": "Automatikane ulaven fotografie thaj videora katar publikane postura ande kado chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatikane ulaven fotografie thaj videora katar publikane postura ande kado chat?",
     "busy": "Aver teleshutimata si te keren buti. Zumav pale ko jekh momento.",
     "limit": "O lil nakhela o barope e lilesko vaj o limito e artiklosko.",
     "restricted": "I socialo mreža mangel te thoves andre vaj te phandel o akceso ki akaja posta.",
@@ -1115,11 +1200,12 @@
     "network": "Nashti te konektiriv man ko socialno netvorko. Zumav pale.",
     "send": "O Telegram na konfirmisardas o pherdo upload. Dikh o chat anglal te zumaves pale.",
     "temporary": "Le teleshutimata naj disponibile anda jekh bot-esko xatăripen. Zumav pale maj palal.",
-    "truncated": "O tèksto si skurto sosqe nakhelas o limito e lungipnasqo."
+    "truncated": "O tèksto si skurto sosqe nakhelas o limito e lungipnasqo.",
+    "all": "Sa e socialne mreže"
   },
   "ro": {
     "title": "Descărcări de rețele sociale",
-    "prompt": "Partajați automat fotografii și videoclipuri din postările publice din acest chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Partajați automat fotografii și videoclipuri din postările publice din acest chat?",
     "busy": "Alte descărcări rulează. Încercați din nou peste un moment.",
     "limit": "Postarea depășește dimensiunea fișierului sau limita de articole.",
     "restricted": "Rețeaua socială necesită autentificare sau restricționează accesul la această postare.",
@@ -1128,11 +1214,12 @@
     "network": "Nu s-a putut conecta la rețeaua socială. Încearcă din nou.",
     "send": "Telegram nu a confirmat încărcarea completă. Verificați chatul înainte de a încerca din nou.",
     "temporary": "Descărcările nu sunt disponibile din cauza unei erori de bot. Încercați din nou mai târziu.",
-    "truncated": "Textul a fost scurtat deoarece depășește limita de lungime."
+    "truncated": "Textul a fost scurtat deoarece depășește limita de lungime.",
+    "all": "Toate rețelele sociale"
   },
   "sm": {
     "title": "Fa'asalalau fa'asalalau fa'asalalau",
-    "prompt": "Fa'asoa otometi ata ma vitiō mai fa'asalalauga lautele i lenei talatalanoaga?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Fa'asoa otometi ata ma vitiō mai fa'asalalauga lautele i lenei talatalanoaga?",
     "busy": "O lo'o fa'agasolo isi laiga. Toe taumafai i sina taimi.",
     "limit": "O le pou e sili atu i le tele o le faila po'o le mea fa'atapula'a.",
     "restricted": "O feso'ota'iga fa'aagafesootai e mana'omia le saini i totonu pe fa'atapula'aina le avanoa i lenei pou.",
@@ -1141,11 +1228,12 @@
     "network": "Le mafai ona feso'ota'i ile feso'ota'iga lautele. Toe taumafai.",
     "send": "Telegram e leʻi faʻamaonia le faʻapipiʻiina atoa. Siaki le talanoaga a'o le'i toe taumafai.",
     "temporary": "E le'o avanoa le la'u mai ona o se fa'aletonu bot. Toe taumafai mulimuli ane.",
-    "truncated": "Fa'apu'upu'u tusitusiga ona e sili atu i le tapula'a umi."
+    "truncated": "Fa'apu'upu'u tusitusiga ona e sili atu i le tapula'a umi.",
+    "all": "O feso'ota'iga lautele uma"
   },
   "sa": {
     "title": "सामाजिकमाध्यमेषु डाउनलोड् भवति",
-    "prompt": "अस्मिन् गपशप-मध्ये सार्वजनिक-पोस्ट्-तः फोटो-वीडियो-इत्यादीनि स्वयमेव साझां कुर्वन्तु?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "अस्मिन् गपशप-मध्ये सार्वजनिक-पोस्ट्-तः फोटो-वीडियो-इत्यादीनि स्वयमेव साझां कुर्वन्तु?",
     "busy": "अन्ये डाउनलोड् प्रचलन्ति। क्षणान्तरे पुनः प्रयासं कुरुत।",
     "limit": "पदं सञ्चिकायाः ​​आकारं वा द्रव्यसीमाम् अतिक्रमति ।",
     "restricted": "सामाजिकजालस्य प्रवेशस्य आवश्यकता अस्ति अथवा अस्य पदस्य प्रवेशं प्रतिबन्धयति।",
@@ -1154,11 +1242,12 @@
     "network": "सामाजिकजालसङ्गणकेन सह सम्बद्धं कर्तुं न शक्तवान्। पुनः प्रयासं कुरुत।",
     "send": "टेलिग्राम इत्यनेन पूर्ण अपलोड् इत्यस्य पुष्टिः न कृता। पुनः प्रयासं कर्तुं पूर्वं गपशपं पश्यन्तु।",
     "temporary": "बोट् त्रुटिकारणात् डाउनलोड् अनुपलब्धम् अस्ति । पश्चात् पुनः प्रयासं कुर्वन्तु।",
-    "truncated": "पाठः लघुः यतः सः दीर्घतासीमाम् अतिक्रमति।"
+    "truncated": "पाठः लघुः यतः सः दीर्घतासीमाम् अतिक्रमति।",
+    "all": "सर्वाणि"
   },
   "st": {
     "title": "Likotlolo tsa media tsa sechaba",
-    "prompt": "Na u ka arolelana linepe le lifitio tse tsoang ho batho bohle moqoqong ona?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Na u ka arolelana linepe le lifitio tse tsoang ho batho bohle moqoqong ona?",
     "busy": "Lisebelisoa tse ling li ntse li tsoela pele. Leka hape ka mor'a nakoana.",
     "limit": "Poso e feta boholo ba faele kapa moeli oa ntho.",
     "restricted": "Marang-rang a metsoalle e hloka ho kena kapa e thibela ho kena posong ena.",
@@ -1167,11 +1256,12 @@
     "network": "Ha e khone ho hokela marang-rang a sechaba. Leka hape.",
     "send": "Thelekramo ha ea ka ea netefatsa ho kenya ka botlalo. Sheba moqoqo pele o leka hape.",
     "temporary": "Lits'oants'o ha li fumanehe ka lebaka la phoso ea bot. Leka hape hamorao.",
-    "truncated": "Mongolo o khutsufalitsoe hobane o feta moeli oa bolelele."
+    "truncated": "Mongolo o khutsufalitsoe hobane o feta moeli oa bolelele.",
+    "all": "Liwebsaete tsohle tsa metsoalle"
   },
   "si": {
     "title": "සමාජ මාධ්‍ය බාගැනීම්",
-    "prompt": "මෙම කතාබහේ ඇති පොදු පළ කිරීම්වලින් ඡායාරූප සහ වීඩියෝ ස්වයංක්‍රීයව බෙදා ගන්නද?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "මෙම කතාබහේ ඇති පොදු පළ කිරීම්වලින් ඡායාරූප සහ වීඩියෝ ස්වයංක්‍රීයව බෙදා ගන්නද?",
     "busy": "අනෙකුත් බාගැනීම් ක්‍රියාත්මක වේ. මොහොතකින් නැවත උත්සාහ කරන්න.",
     "limit": "පළ කිරීම ගොනු ප්‍රමාණය හෝ අයිතම සීමාව ඉක්මවයි.",
     "restricted": "සමාජ ජාලයට පුරනය වීම හෝ මෙම පළ කිරීමට ප්‍රවේශය සීමා කිරීම අවශ්‍ය වේ.",
@@ -1180,11 +1270,12 @@
     "network": "සමාජ ජාලයට සම්බන්ධ වීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
     "send": "Telegram සම්පූර්ණ උඩුගත කිරීම තහවුරු කළේ නැත. නැවත උත්සාහ කිරීමට පෙර කතාබස් පරීක්ෂා කරන්න.",
     "temporary": "බොට් දෝෂයක් නිසා බාගැනීම් නොමැත. පසුව නැවත උත්සාහ කරන්න.",
-    "truncated": "දිග සීමාව ඉක්මවන බැවින් පෙළ කෙටි කරන ලදී."
+    "truncated": "දිග සීමාව ඉක්මවන බැවින් පෙළ කෙටි කරන ලදී.",
+    "all": "සියලුම සමාජ ජාල"
   },
   "sk": {
     "title": "Sťahovanie zo sociálnych médií",
-    "prompt": "Automaticky zdieľať fotografie a videá z verejných príspevkov v tomto rozhovore?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automaticky zdieľať fotografie a videá z verejných príspevkov v tomto rozhovore?",
     "busy": "Ostatné sťahovanie je spustené. Skúste to znova o chvíľu.",
     "limit": "Príspevok prekračuje limit veľkosti súboru alebo položky.",
     "restricted": "Sociálna sieť vyžaduje prihlásenie alebo obmedzuje prístup k tomuto príspevku.",
@@ -1193,11 +1284,12 @@
     "network": "Nepodarilo sa pripojiť k sociálnej sieti. Skúste to znova.",
     "send": "Telegram nepotvrdil úplné nahranie. Pred opätovným pokusom skontrolujte čet.",
     "temporary": "Sťahovanie nie je k dispozícii z dôvodu chyby robota. Skúste to znova neskôr.",
-    "truncated": "Text bol skrátený, pretože prekračuje limit dĺžky."
+    "truncated": "Text bol skrátený, pretože prekračuje limit dĺžky.",
+    "all": "Všetky sociálne siete"
   },
   "sl": {
     "title": "Prenosi iz družbenih medijev",
-    "prompt": "Želite samodejno deliti fotografije in videoposnetke iz javnih objav v tem klepetu?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Želite samodejno deliti fotografije in videoposnetke iz javnih objav v tem klepetu?",
     "busy": "Drugi prenosi potekajo. Poskusite znova čez trenutek.",
     "limit": "Objava presega velikost datoteke ali omejitev elementa.",
     "restricted": "Družbeno omrežje zahteva prijavo ali omejuje dostop do te objave.",
@@ -1206,11 +1298,12 @@
     "network": "Ni bilo mogoče vzpostaviti povezave s socialnim omrežjem. poskusi ponovno",
     "send": "Telegram ni potrdil celotnega nalaganja. Preverite klepet, preden poskusite znova.",
     "temporary": "Prenosi niso na voljo zaradi napake bota. Poskusite znova pozneje.",
-    "truncated": "Besedilo je skrajšano, ker presega omejitev dolžine."
+    "truncated": "Besedilo je skrajšano, ker presega omejitev dolžine.",
+    "all": "Vsa socialna omrežja"
   },
   "so": {
     "title": "Soodejisyada warbaahinta bulshada",
-    "prompt": "Si toos ah u wadaaga sawirada iyo fiidyaha fariimaha guud ee wada sheekaysigan?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Si toos ah u wadaaga sawirada iyo fiidyaha fariimaha guud ee wada sheekaysigan?",
     "busy": "Soo dajisyo kale ayaa socda Isku day mar kale in yar gudaheed",
     "limit": "Boostu waxay dhaaftay cabbirka faylka ama xadka shayga.",
     "restricted": "Shabakadda bulshadu waxay u baahan tahay soo gelid ama waxay xaddidaysaa gelitaanka qoraalkan.",
@@ -1219,11 +1312,12 @@
     "network": "Lama xiriirin karo shabakada bulshada Isku day mar kale",
     "send": "Telegram ma xaqiijin soo gelinta buuxda Hubi sheekada ka hor intaadan isku dayin mar kale.",
     "temporary": "Soodejintu lama heli karo sababtoo ah qalad bot Isku day mar kale hadhow",
-    "truncated": "Qoraalka waa la gaabiyey sababtoo ah waxay dhaaftay xadka dhererka."
+    "truncated": "Qoraalka waa la gaabiyey sababtoo ah waxay dhaaftay xadka dhererka.",
+    "all": "Dhamaan shabakadaha bulshada"
   },
   "su": {
     "title": "undeuran média sosial",
-    "prompt": "Bagikeun poto sareng video sacara otomatis tina postingan umum dina obrolan ieu?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Bagikeun poto sareng video sacara otomatis tina postingan umum dina obrolan ieu?",
     "busy": "undeuran séjén ngajalankeun. Cobian deui sakedap.",
     "limit": "Posna ngaleuwihan ukuran file atanapi wates barang.",
     "restricted": "Jaringan sosial butuh asup atanapi ngabatesan aksés kana pos ieu.",
@@ -1232,11 +1326,12 @@
     "network": "Teu bisa nyambung ka jaringan sosial. Cobian deui.",
     "send": "Telegram henteu mastikeun unggah pinuh. Pariksa obrolan sateuacan nyobian deui.",
     "temporary": "Undeuran henteu sayogi kusabab kasalahan bot. Cobian deui engké.",
-    "truncated": "Téks disingget sabab ngaleuwihan wates panjangna."
+    "truncated": "Téks disingget sabab ngaleuwihan wates panjangna.",
+    "all": "Sadaya jaringan sosial"
   },
   "sw": {
     "title": "Vipakuliwa vya mitandao ya kijamii",
-    "prompt": "Je, ungependa kushiriki picha na video kiotomatiki kutoka kwa machapisho ya umma kwenye gumzo hili?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Je, ungependa kushiriki picha na video kiotomatiki kutoka kwa machapisho ya umma kwenye gumzo hili?",
     "busy": "Vipakuliwa vingine vinaendeshwa. Jaribu tena baada ya muda mfupi.",
     "limit": "Chapisho limezidi ukubwa wa faili au kikomo cha bidhaa.",
     "restricted": "Mtandao wa kijamii unahitaji kuingia au kuzuia ufikiaji wa chapisho hili.",
@@ -1245,11 +1340,12 @@
     "network": "Haikuweza kuunganisha kwenye mtandao wa kijamii. Jaribu tena.",
     "send": "Telegramu haikuthibitisha upakiaji kamili. Angalia gumzo kabla ya kujaribu tena.",
     "temporary": "Vipakuliwa havipatikani kwa sababu ya hitilafu ya kijibu. Jaribu tena baadaye.",
-    "truncated": "Maandishi yamefupishwa kwa sababu yanazidi kikomo cha urefu."
+    "truncated": "Maandishi yamefupishwa kwa sababu yanazidi kikomo cha urefu.",
+    "all": "Mitandao yote ya kijamii"
   },
   "sv": {
     "title": "Nedladdningar av sociala medier",
-    "prompt": "Vill du automatiskt dela foton och videor från offentliga inlägg i den här chatten?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Vill du automatiskt dela foton och videor från offentliga inlägg i den här chatten?",
     "busy": "Andra nedladdningar körs. Försök igen om ett ögonblick.",
     "limit": "Inlägget överskrider filstorleken eller objektgränsen.",
     "restricted": "Det sociala nätverket kräver inloggning eller begränsar åtkomsten till det här inlägget.",
@@ -1258,11 +1354,12 @@
     "network": "Det gick inte att ansluta till det sociala nätverket. Försök igen.",
     "send": "Telegram bekräftade inte hela uppladdningen. Kontrollera chatten innan du försöker igen.",
     "temporary": "Nedladdningar är inte tillgängliga på grund av ett botfel. Försök igen senare.",
-    "truncated": "Texten förkortas eftersom den överskrider längdgränsen."
+    "truncated": "Texten förkortas eftersom den överskrider längdgränsen.",
+    "all": "Alla sociala nätverk"
   },
   "tg": {
     "title": "Зеркашиҳои шабакаҳои иҷтимоӣ",
-    "prompt": "Аксҳо ва видеоҳоро аз паёмҳои ҷамъиятӣ дар ин чат ба таври худкор мубодила кунед?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Аксҳо ва видеоҳоро аз паёмҳои ҷамъиятӣ дар ин чат ба таври худкор мубодила кунед?",
     "busy": "Боргириҳои дигар иҷро мешаванд. Пас аз як лаҳза бори дигар кӯшиш кунед.",
     "limit": "Ин паём аз андозаи файл ё маҳдудияти ашё зиёд аст.",
     "restricted": "Шабакаи иҷтимоӣ ворид шуданро талаб мекунад ё дастрасӣ ба ин паёмро маҳдуд мекунад.",
@@ -1271,11 +1368,12 @@
     "network": "Ба шабакаи иҷтимоӣ пайваст шуда натавонист. Як бори дигар санҷед.",
     "send": "Telegram боркунии пурраро тасдиқ накард. Пеш аз кӯшиши дубора сӯҳбатро санҷед.",
     "temporary": "Боргириҳо аз сабаби хатогии бот дастрас нестанд. Баъдтар бори дигар кӯшиш кунед.",
-    "truncated": "Матн кӯтоҳ карда шуд, зеро он аз маҳдудияти дарозӣ зиёд аст."
+    "truncated": "Матн кӯтоҳ карда шуд, зеро он аз маҳдудияти дарозӣ зиёд аст.",
+    "all": "Ҳама шабакаҳои иҷтимоӣ"
   },
   "ta": {
     "title": "சமூக ஊடக பதிவிறக்கங்கள்",
-    "prompt": "இந்த அரட்டையில் உள்ள பொது இடுகைகளில் உள்ள புகைப்படங்களையும் வீடியோக்களையும் தானாகப் பகிரவா?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "இந்த அரட்டையில் உள்ள பொது இடுகைகளில் உள்ள புகைப்படங்களையும் வீடியோக்களையும் தானாகப் பகிரவா?",
     "busy": "மற்ற பதிவிறக்கங்கள் இயங்குகின்றன. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
     "limit": "இடுகை கோப்பு அளவு அல்லது உருப்படி வரம்பை மீறுகிறது.",
     "restricted": "சமூக வலைப்பின்னலுக்கு உள்நுழைவு தேவைப்படுகிறது அல்லது இந்த இடுகைக்கான அணுகலைக் கட்டுப்படுத்துகிறது.",
@@ -1284,11 +1382,12 @@
     "network": "சமூக வலைப்பின்னலுடன் இணைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "send": "டெலிகிராம் முழுப் பதிவேற்றத்தையும் உறுதிப்படுத்தவில்லை. மீண்டும் முயற்சிக்கும் முன் அரட்டையைச் சரிபார்க்கவும்.",
     "temporary": "போட் பிழை காரணமாக பதிவிறக்கங்கள் கிடைக்கவில்லை. பிறகு முயற்சிக்கவும்.",
-    "truncated": "நீள வரம்பை மீறுவதால் உரை சுருக்கப்பட்டது."
+    "truncated": "நீள வரம்பை மீறுவதால் உரை சுருக்கப்பட்டது.",
+    "all": "அனைத்து சமூக வலைப்பின்னல்கள்"
   },
   "tet": {
     "title": "Download sira hosi mídia sosiál",
-    "prompt": "Automatikamente fahe foto no vídeo sira husi posting públiku sira iha chat ida-ne'e?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Automatikamente fahe foto no vídeo sira husi posting públiku sira iha chat ida-ne'e?",
     "busy": "Download sira seluk hala'o hela. Koko fali iha momentu ida.",
     "limit": "Post ida-ne'e liu medida arkivu nian ka limite sasán nian.",
     "restricted": "Rede sosiál presiza tama ka restrinje asesu ba post ida-ne'e.",
@@ -1297,11 +1396,12 @@
     "network": "La konsege liga ba rede sosiál. Koko fali.",
     "send": "Telegram la konfirma upload kompletu. Verifika chat antes koko fali.",
     "temporary": "Download sira la disponivel tanba erru bot nian. Koko fali depois.",
-    "truncated": "Testu badak tanba liu limite komprimentu."
+    "truncated": "Testu badak tanba liu limite komprimentu.",
+    "all": "Rede sosiál hotu-hotu"
   },
   "th": {
     "title": "ดาวน์โหลดโซเชียลมีเดีย",
-    "prompt": "แชร์รูปภาพและวิดีโอจากโพสต์สาธารณะในการแชทนี้โดยอัตโนมัติหรือไม่\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "แชร์รูปภาพและวิดีโอจากโพสต์สาธารณะในการแชทนี้โดยอัตโนมัติหรือไม่",
     "busy": "การดาวน์โหลดอื่นๆ กำลังทำงานอยู่ โปรดลองอีกครั้งในอีกสักครู่",
     "limit": "โพสต์เกินขนาดไฟล์หรือขีดจำกัดรายการ",
     "restricted": "เครือข่ายโซเชียลจำเป็นต้องลงชื่อเข้าใช้หรือจำกัดการเข้าถึงโพสต์นี้",
@@ -1310,11 +1410,12 @@
     "network": "ไม่สามารถเชื่อมต่อกับเครือข่ายโซเชียลได้ ลองอีกครั้ง",
     "send": "โทรเลขไม่ได้ยืนยันการอัปโหลดแบบเต็ม ตรวจสอบการแชทก่อนลองอีกครั้ง",
     "temporary": "การดาวน์โหลดไม่พร้อมใช้งานเนื่องจากข้อผิดพลาดของบอท ลองอีกครั้งในภายหลัง",
-    "truncated": "ข้อความสั้นลงเนื่องจากยาวเกินขีดจำกัด"
+    "truncated": "ข้อความสั้นลงเนื่องจากยาวเกินขีดจำกัด",
+    "all": "เครือข่ายโซเชียลทั้งหมด"
   },
   "ti": {
     "title": "ማሕበራዊ ሚድያ ዳውንሎድ",
-    "prompt": "ኣብዚ ዕላል ካብ ህዝባዊ ጽሑፋት ዝወጽእ ስእልታትን ቪድዮታትን ብኣውቶማቲክ ምክፋል?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ኣብዚ ዕላል ካብ ህዝባዊ ጽሑፋት ዝወጽእ ስእልታትን ቪድዮታትን ብኣውቶማቲክ ምክፋል?",
     "busy": "ካልኦት ዳውንሎድታት ይጎዩ ኣለዉ። ድሕሪ ቁሩብ ግዜ ደጊምካ ፈትን።",
     "limit": "እቲ ፖስት ካብቲ ፋይል ስፍሓት ወይ ገደብ ኣቕሓ ንላዕሊ እዩ።",
     "restricted": "እቲ ማሕበራዊ መራኸቢታት ምእታው ይጠልብ ወይ ድማ ነዚ ጽሑፍ ምእታው ይድርት።",
@@ -1323,11 +1424,12 @@
     "network": "ምስ ማሕበራዊ መራኸቢታት ክራኸብ ኣይከኣለን። እንደገና ፈትን።",
     "send": "ቴሌግራም ሙሉእ ትሕዝቶኡ ኣየረጋገጸን። ቅድሚ ዳግማይ ምፍታንካ ነቲ ቻት መርምሮ።",
     "temporary": "ብሰንኪ ናይ ቦት ጌጋ ዳውንሎድ ኣይርከብን እዩ። ድሒርካ ደጊምካ ፈትን።",
-    "truncated": "ጽሑፍ ካብቲ ናይ ንውሓት ገደብ ስለ ዝሓልፍ ተሓጺሩ።"
+    "truncated": "ጽሑፍ ካብቲ ናይ ንውሓት ገደብ ስለ ዝሓልፍ ተሓጺሩ።",
+    "all": "ኩሉ ማሕበራዊ መራኸቢታት"
   },
   "tr": {
     "title": "Sosyal medya indirmeleri",
-    "prompt": "Bu sohbette herkese açık yayınlardaki fotoğraf ve videolar otomatik olarak paylaşılsın mı?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Bu sohbette herkese açık yayınlardaki fotoğraf ve videolar otomatik olarak paylaşılsın mı?",
     "busy": "Diğer indirmeler çalışıyor. Birazdan tekrar deneyin.",
     "limit": "Gönderi, dosya boyutunu veya öğe sınırını aşıyor.",
     "restricted": "Sosyal ağ oturum açmayı gerektiriyor veya bu gönderiye erişimi kısıtlıyor.",
@@ -1336,11 +1438,12 @@
     "network": "Sosyal ağa bağlanılamadı. Tekrar deneyin.",
     "send": "Telegram tam yüklemeyi onaylamadı. Tekrar denemeden önce sohbeti kontrol edin.",
     "temporary": "Bir bot hatası nedeniyle indirmeler kullanılamıyor. Daha sonra tekrar deneyin.",
-    "truncated": "Metin uzunluk sınırını aştığı için kısaltılmıştır."
+    "truncated": "Metin uzunluk sınırını aştığı için kısaltılmıştır.",
+    "all": "Tüm sosyal ağlar"
   },
   "tyv": {
     "title": "Социал четкилерден скачатьтаашкыннар",
-    "prompt": "Бо чатка хөй-ниити бижиктеринден чуруктарны болгаш видеоларны автоматтыг үлежип турар бе?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Бо чатка хөй-ниити бижиктеринден чуруктарны болгаш видеоларны автоматтыг үлежип турар бе?",
     "busy": "Өске скачатьтар чоруп турар. Бир секунда болгаш катап шенеп көрүңер.",
     "limit": "Запись файлдың хемчээлинден азы элементиниң кызыгаарындан ажа берген.",
     "restricted": "Социал четки бо бижикче кирерин негеп турар азы кызыгаарлап турар.",
@@ -1349,11 +1452,12 @@
     "network": "Социал четкиже кожуп шыдаваан. Катап база шенеп көрүңерем.",
     "send": "Телеграм долузу-биле үндүргенин бадыткаваан. Катап шенээр мурнунда чатты хынап алыңар.",
     "temporary": "Боттуң частырыы дээш скачиваниелер болдунмас. Соонда катап шенеп көрүңер.",
-    "truncated": "Сөзүглел кыскалаттынган, чүге дизе ол узунду кызыгаарындан ажа берген."
+    "truncated": "Сөзүглел кыскалаттынган, чүге дизе ол узунду кызыгаарындан ажа берген.",
+    "all": "Шупту социал четкилер"
   },
   "udm": {
     "title": "Социальной сетьёсысь загрузкаос",
-    "prompt": "Та чатысь публичной постъёсысь туспуктэмъёсты но видеоосты автоматически люкыны?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Та чатысь публичной постъёсысь туспуктэмъёсты но видеоосты автоматически люкыны?",
     "busy": "Мукет загрузкаос ужало. Ӝоген выльысь тырше.",
     "limit": "Пост файллэсь быдӟалазэ яке элементлэсь лимитсэ ортче.",
     "restricted": "Социальной сеть пыронэз кулэ каре яке та пост доры пыронэз люкетэ.",
@@ -1362,11 +1466,12 @@
     "network": "Не удалось подключаться к социальной сети. Эшшо одӥг пол тырше.",
     "send": "Telegram ӧз юнматэ тыр загрузкаез. Эскерыны чат азьын выльысь тыршыны.",
     "temporary": "Загрузкаос уг луы, малы ке шуоно ботлэн янгышез. Бӧрысь выльысь тырше.",
-    "truncated": "Текст вакчиятэмын, малы ке шуоно со кузьдалаезлэсь ортче."
+    "truncated": "Текст вакчиятэмын, малы ке шуоно со кузьдалаезлэсь ортче.",
+    "all": "Вань социальной сетьёс"
   },
   "uk": {
     "title": "Завантаження з соціальних мереж",
-    "prompt": "Автоматично ділитися фотографіями та відео з загальнодоступних публікацій у цьому чаті?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Автоматично ділитися фотографіями та відео з загальнодоступних публікацій у цьому чаті?",
     "busy": "Виконуються інші завантаження. Повторіть спробу за мить.",
     "limit": "Публікація перевищує ліміт розміру файлу або елемента.",
     "restricted": "Соціальна мережа вимагає авторизації або обмежує доступ до цієї публікації.",
@@ -1375,11 +1480,12 @@
     "network": "Не вдалося підключитися до соціальної мережі. Спробуйте знову.",
     "send": "Telegram не підтвердив повне завантаження. Перш ніж спробувати знову, перевірте чат.",
     "temporary": "Завантаження недоступні через помилку бота. Повторіть спробу пізніше.",
-    "truncated": "Текст скорочено, оскільки він перевищує ліміт довжини."
+    "truncated": "Текст скорочено, оскільки він перевищує ліміт довжини.",
+    "all": "Всі соціальні мережі"
   },
   "vi": {
     "title": "Tải xuống phương tiện truyền thông xã hội",
-    "prompt": "Tự động chia sẻ ảnh và video từ các bài đăng công khai trong cuộc trò chuyện này?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Tự động chia sẻ ảnh và video từ các bài đăng công khai trong cuộc trò chuyện này?",
     "busy": "Các tải xuống khác đang chạy. Hãy thử lại sau giây lát.",
     "limit": "Bài đăng vượt quá giới hạn kích thước tệp hoặc mục.",
     "restricted": "Mạng xã hội yêu cầu đăng nhập hoặc hạn chế quyền truy cập vào bài đăng này.",
@@ -1388,11 +1494,12 @@
     "network": "Không thể kết nối với mạng xã hội. Hãy thử lại.",
     "send": "Telegram không xác nhận việc tải lên đầy đủ. Kiểm tra cuộc trò chuyện trước khi thử lại.",
     "temporary": "Không thể tải xuống do lỗi bot. Hãy thử lại sau.",
-    "truncated": "Văn bản bị rút ngắn vì vượt quá giới hạn độ dài."
+    "truncated": "Văn bản bị rút ngắn vì vượt quá giới hạn độ dài.",
+    "all": "Tất cả các mạng xã hội"
   },
   "cy": {
     "title": "Lawrlwythiadau cyfryngau cymdeithasol",
-    "prompt": "Rhannu lluniau a fideos o bostiadau cyhoeddus yn y sgwrs hon yn awtomatig?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Rhannu lluniau a fideos o bostiadau cyhoeddus yn y sgwrs hon yn awtomatig?",
     "busy": "Mae lawrlwythiadau eraill yn rhedeg. Ceisiwch eto mewn eiliad.",
     "limit": "Mae'r post yn fwy na maint y ffeil neu'r terfyn eitem.",
     "restricted": "Mae angen mewngofnodi ar y rhwydwaith cymdeithasol neu mae'n cyfyngu mynediad i'r post hwn.",
@@ -1401,11 +1508,12 @@
     "network": "Methu cysylltu â'r rhwydwaith cymdeithasol. Ceisiwch eto.",
     "send": "Ni chadarnhaodd Telegram y llwythiad llawn. Gwiriwch y sgwrs cyn ceisio eto.",
     "temporary": "Nid yw lawrlwythiadau ar gael oherwydd gwall bot. Ceisiwch eto yn nes ymlaen.",
-    "truncated": "Testun wedi'i fyrhau oherwydd ei fod yn fwy na'r terfyn hyd."
+    "truncated": "Testun wedi'i fyrhau oherwydd ei fod yn fwy na'r terfyn hyd.",
+    "all": "Pob rhwydwaith cymdeithasol"
   },
   "xh": {
     "title": "Ukhuphelo lwemidiya yoluntu",
-    "prompt": "Yabelana ngokuzenzekelayo iifoto kunye neevidiyo ezisuka kwizithuba zoluntu kule ngxoxo?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Yabelana ngokuzenzekelayo iifoto kunye neevidiyo ezisuka kwizithuba zoluntu kule ngxoxo?",
     "busy": "Ezinye izinto ezikhutshelweyo ziyasebenza. Zama kwakhona emzuzwini.",
     "limit": "Iposti igqithise ubungakanani befayile okanye umda wento.",
     "restricted": "Inethiwekhi yoluntu ifuna ukungena okanye ithintele ukufikelela kule post.",
@@ -1414,11 +1522,12 @@
     "network": "Ayikwazanga ukuqhagamshela kwinethiwekhi yoluntu. Zama kwakhona.",
     "send": "ITelegram ayizange iqinisekise ukufakwa ngokupheleleyo. Jonga incoko phambi kokuba uzame kwakhona.",
     "temporary": "Ukhuphelo alufumaneki ngenxa yempazamo yebhot. Zama kwakhona kamva.",
-    "truncated": "Umbhalo ufinyeziwe ngenxa yokuba ugqithise kumlinganiselo wobude."
+    "truncated": "Umbhalo ufinyeziwe ngenxa yokuba ugqithise kumlinganiselo wobude.",
+    "all": "Zonke iinethiwekhi zentlalo"
   },
   "sah": {
     "title": "Социальнай ситимнэргэ хачайдыыр",
-    "prompt": "Бу чатка уопсастыбаннай суруйуулартан хаартыскалары уонна видеолары автоматически үллэстэр дуо?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Бу чатка уопсастыбаннай суруйуулартан хаартыскалары уонна видеолары автоматически үллэстэр дуо?",
     "busy": "Атын скачиваниелар үлэлии сылдьаллар. Биир түгэҥҥэ өссө төгүл сатаан көр.",
     "limit": "Сурук билэ кээмэйин эбэтэр пуун кээмэйин аһарар.",
     "restricted": "Социальнай ситим киириини ирдиир эбэтэр бу суруйууга киириини хааччахтыыр.",
@@ -1427,11 +1536,12 @@
     "network": "Социальнай ситимҥэ кыайан холбоно илик. Эмиэ боруобалаан көр.",
     "send": "Telegram толору ыытыыны бигэргэппэтэ. Хата сатыаххын иннинэ чаты бэрэбиэркэлээ.",
     "temporary": "Бот сыыһатыттан сылтаан хачайдыыр кыах суох. Кэлин хатылаан көр.",
-    "truncated": "Тиэкис кылгатыллыбыт, тоҕо диэтэххэ уһуна кээмэйин аһарбыт."
+    "truncated": "Тиэкис кылгатыллыбыт, тоҕо диэтэххэ уһуна кээмэйин аһарбыт.",
+    "all": "Бары социальнай ситимнэр"
   },
   "yo": {
     "title": "Awujo media gbigba lati ayelujara",
-    "prompt": "Pinpin awọn fọto ati awọn fidio ni aladaaṣe lati awọn ifiweranṣẹ gbangba ni iwiregbe yii bi?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Pinpin awọn fọto ati awọn fidio ni aladaaṣe lati awọn ifiweranṣẹ gbangba ni iwiregbe yii bi?",
     "busy": "Awọn igbasilẹ miiran nṣiṣẹ. Gbiyanju lẹẹkansi ni iṣẹju kan.",
     "limit": "Ifiweranṣẹ naa kọja iwọn faili tabi opin ohun kan.",
     "restricted": "Nẹtiwọọki awujọ nilo ibuwolu wọle tabi ni ihamọ iraye si ifiweranṣẹ yii.",
@@ -1440,11 +1550,12 @@
     "network": "Ko le sopọ si nẹtiwọki awujo. Gbiyanju lẹẹkansi.",
     "send": "Telegram ko jẹrisi ikojọpọ ni kikun. Ṣayẹwo iwiregbe ṣaaju ki o to gbiyanju lẹẹkansi.",
     "temporary": "Awọn igbasilẹ ko si nitori aṣiṣe bot kan. Gbiyanju lẹẹkansi nigbamii.",
-    "truncated": "Ọrọ kuru nitori pe o kọja opin ipari."
+    "truncated": "Ọrọ kuru nitori pe o kọja opin ipari.",
+    "all": "Gbogbo awujo nẹtiwọki"
   },
   "zu": {
     "title": "Okulandwayo kwezokuxhumana",
-    "prompt": "Yabelana ngokuzenzakalela izithombe namavidiyo avela kokuthunyelwe esidlangalaleni kule ngxoxo?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Yabelana ngokuzenzakalela izithombe namavidiyo avela kokuthunyelwe esidlangalaleni kule ngxoxo?",
     "busy": "Okunye ukulanda kuyasebenza. Zama futhi ngemva kwesikhashana.",
     "limit": "Okuthunyelwe kweqa usayizi wefayela noma umkhawulo wento.",
     "restricted": "Inethiwekhi yokuxhumana nabantu idinga ukungena ngemvume noma ikhawulela ukufinyelela kulokhu okuthunyelwe.",
@@ -1453,11 +1564,12 @@
     "network": "Ayikwazanga ukuxhuma kunethiwekhi yokuxhumana nomphakathi. Zama futhi.",
     "send": "I-Telegram ayizange ikuqinisekise ukulayishwa okugcwele. Hlola ingxoxo ngaphambi kokuzama futhi.",
     "temporary": "Okulandiwe akutholakali ngenxa yephutha le-bot. Zama futhi emuva kwesikhathi.",
-    "truncated": "Umbhalo ufushanisiwe ngoba weqa umkhawulo wobude."
+    "truncated": "Umbhalo ufushanisiwe ngoba weqa umkhawulo wobude.",
+    "all": "Wonke amanethiwekhi omphakathi"
   },
   "ko": {
     "title": "소셜 미디어 다운로드",
-    "prompt": "이 채팅의 공개 게시물에 있는 사진과 동영상을 자동으로 공유하시겠습니까?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "이 채팅의 공개 게시물에 있는 사진과 동영상을 자동으로 공유하시겠습니까?",
     "busy": "다른 다운로드가 실행 중입니다. 잠시 후에 다시 시도해 보세요.",
     "limit": "게시물이 파일 크기 또는 항목 제한을 초과했습니다.",
     "restricted": "소셜 네트워크에 로그인이 필요하거나 이 게시물에 대한 액세스가 제한되어 있습니다.",
@@ -1466,11 +1578,12 @@
     "network": "소셜 네트워크에 연결할 수 없습니다. 다시 시도해 보세요.",
     "send": "텔레그램은 전체 업로드를 확인하지 않았습니다. 다시 시도하기 전에 채팅을 확인하세요.",
     "temporary": "봇 오류로 인해 다운로드할 수 없습니다. 나중에 다시 시도하세요.",
-    "truncated": "길이 제한을 초과하여 텍스트가 짧아졌습니다."
+    "truncated": "길이 제한을 초과하여 텍스트가 짧아졌습니다.",
+    "all": "모든 소셜 네트워크"
   },
   "aa": {
     "title": "Ayyuntiinô ratteemah oobisitte",
-    "prompt": "Ta walalah addat tan ummattah takayroh muucittee kee viidiyooya sissikuk tabaatabisaa?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Ta walalah addat tan ummattah takayroh muucittee kee viidiyooya sissikuk tabaatabisaa?",
     "busy": "Gersi oobisitte gexot tan. Qagitaak gibbat dago uddurut.",
     "limit": "takayro faayil giddakkiino akkek uwwayti waadok taturta.",
     "restricted": "Ayyuntiinô retteemah culma faxxa hinnay ta takayroh wadba waadissah.",
@@ -1479,11 +1592,12 @@
     "network": "Ayyuntiinô retteemat yangoorowem maduuda. Qagitaak gibbat.",
     "send": "Telegraam inkih yan takriyyi moggolinna. Qagitaak gibbatak naharal walal cubbus.",
     "temporary": "Oobisitte mageytimta kah kinnim bot qellat. Sarra qagitaak gibbata.",
-    "truncated": "kutbe uxxih kah kinnim is deddar waadok taturte."
+    "truncated": "kutbe uxxih kah kinnim is deddar waadok taturte.",
+    "all": "Inkih tan Ayyuntiinô retteema"
   },
   "ab": {
     "title": "Асоциалтә медиа аҭагалара",
-    "prompt": "Ари ачат аҟны зегьы ирзеиԥшу апостқәа рҟынтәи афотосахьақәеи авидеоқәеи автоматла еицаҳзеиԥшума?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Ари ачат аҟны зегьы ирзеиԥшу апостқәа рҟынтәи афотосахьақәеи авидеоқәеи автоматла еицаҳзеиԥшума?",
     "busy": "Егьырҭ ачагарақәа аус руеит. Аамҭак ашьҭахь даҽазнык шәҽазышәшәа.",
     "limit": "Апост афаил ашәагаа ма аелемент аҳәаа иацҵоуп.",
     "restricted": "Асоциалтә еимадара аҭалара аҭахуп ма абри аҭыжьымҭахь анеира ԥкра аиҭоит.",
@@ -1492,11 +1606,12 @@
     "network": "Асоциалтә еимадара ауам. Даҽазнык шәҽазышәшәа.",
     "send": "Телеграмма аҭагалара зегьы шьақәнарӷәӷәаӡом. Даҽазнык шәҽазышәшәаанӡа ачат гәашәҭ.",
     "temporary": "Аҭагаларақәа ҟалаӡом абот агха иахҟьаны. Даҽазнык шәҽазышәшәа.",
-    "truncated": "Атекст ркьаҿуп, избан акәзар уи аура аҳәаа иахысуеит."
+    "truncated": "Атекст ркьаҿуп, избан акәзар уи аура аҳәаа иахысуеит.",
+    "all": "Асоциалтә еимадарақәа зегьы"
   },
   "as": {
     "title": "ছ’চিয়েল মিডিয়া ডাউনলোড",
-    "prompt": "এই আড্ডাত ৰাজহুৱা পোষ্টৰ ফটো আৰু ভিডিঅ' স্বয়ংক্ৰিয়ভাৱে শ্বেয়াৰ কৰিব?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "এই আড্ডাত ৰাজহুৱা পোষ্টৰ ফটো আৰু ভিডিঅ' স্বয়ংক্ৰিয়ভাৱে শ্বেয়াৰ কৰিব?",
     "busy": "আন ডাউনলোড চলি আছে। ক্ষন্তেক পিছতে আকৌ চেষ্টা কৰক।",
     "limit": "পোষ্টটোৱে ফাইলৰ আকাৰ বা বস্তুৰ সীমা অতিক্ৰম কৰে।",
     "restricted": "ছ’চিয়েল নেটৱৰ্কত চাইন-ইনৰ প্ৰয়োজন বা এই পোষ্টটোত প্ৰৱেশ নিষিদ্ধ কৰা হৈছে।",
@@ -1505,11 +1620,12 @@
     "network": "ছ’চিয়েল নেটৱৰ্কৰ সৈতে সংযোগ কৰিব পৰা নগ’ল। আকৌ এবাৰ চেষ্টা কৰক।",
     "send": "সম্পূৰ্ণ আপলোড নিশ্চিত কৰা হোৱা নাই টেলিগ্ৰাম। পুনৰ চেষ্টা কৰাৰ আগতে আড্ডাটো পৰীক্ষা কৰক।",
     "temporary": "বটৰ ভুলৰ বাবে ডাউনলোডসমূহ উপলব্ধ নহয়। পিছত আকৌ চেষ্টা কৰক।",
-    "truncated": "লিখনী চুটি কৰা হৈছে কাৰণ ই দৈৰ্ঘ্যৰ সীমা অতিক্ৰম কৰে।"
+    "truncated": "লিখনী চুটি কৰা হৈছে কাৰণ ই দৈৰ্ঘ্যৰ সীমা অতিক্ৰম কৰে।",
+    "all": "সকলো"
   },
   "bm-Nkoo": {
     "title": "ߘߍ߬ߘߐ߬ߦߊ ߓߌ߬ߟߊ߬ߢߐ߲߰ߡߊ߬ ߛߐ߲ߞߐߟߐ߲ ߠߎ߬ ߟߊߖߌ߰ߟߌ",
-    "prompt": "ߖߌ߬ߦߊ߬ߓߍ ߟߎ߬ ߣߌ߫ ߦߋߕߊ ߟߎ߬ ߘߐߕߟߊ߫ ߊ߬ ߖߘߍ߬ߡߊ߬ ߝߘߏ߬ߓߊ߬ ߟߊ߬ߖߍ߲߬ߛߍ߲߬ߠߌ߲ ߠߎ߬ ߘߐ߫ ߓߊ߬ߘߏ ߣߌ߲߬ ߞߣߐ߫ ߓߊ߬؟.\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ߖߌ߬ߦߊ߬ߓߍ ߟߎ߬ ߣߌ߫ ߦߋߕߊ ߟߎ߬ ߘߐߕߟߊ߫ ߊ߬ ߖߘߍ߬ߡߊ߬ ߝߘߏ߬ߓߊ߬ ߟߊ߬ߖߍ߲߬ߛߍ߲߬ߠߌ߲ ߠߎ߬ ߘߐ߫ ߓߊ߬ߘߏ ߣߌ߲߬ ߞߣߐ߫ ߓߊ߬؟.",
     "busy": "ߟߊ߬ߖߌ߰ߟߌ߬ ߜߘߍ ߟߎ߬ ߦߋ߫ ߛߋ߲߬ߠߊ߫. ߊߥߵ ߦߴߊ߬ ߟߊߖߍ߫ ߥߊ߯ߕߌ ߝߕߌߣߌ ߞߣߐ߫.",
     "limit": "ߗߋߛߓߍ ߕߊ߬ߡߌ߲߬ߣߍ߲߫ ߞߐߕߐ߮ ߘߍ߲߬ߘߍ ߞߊ߲߬ ߥߟߊ߫ ߓߎ߲ߓߎ߲ ߘߊ߲߭.",
     "restricted": "ߘߍ߬ߘߐ߬ߦߊ ߞߙߏߝߏ ߢߌߣߌ߲ߣߍ߲߫ ߘߏ߲߬ߠߌ߲ ߡߊ߬ ߥߟߊ߫ ߞߊ߬ ߗߋߛߓߍ ߣߌ߲߬ ߟߊߛߐ߬ߘߐ߲߬ߠߌ߲ ߘߊ߲߬ߠߊߕߍ߰.",
@@ -1518,11 +1634,12 @@
     "network": "ߊ߬ ߕߍ߫ ߛߋ߫ ߜߊ߲߬ߞߎ߲߬ ߠߊ߫ ߘߍ߬ߘߐ߬ߦߊ ߞߙߏߝߏ ߟߊ߫. ߌ ߡߊߝߍߣߍ߲߫ ߕߎ߲߯.",
     "send": "ߕߍߟߍߜ߭ߙߊߡ ߡߊ߫ ߟߊ߬ߦߟߍ߬ߟߌ ߘߝߊߣߍ߲ ߟߊߛߙߋߦߊ߫. ߓߊ߬ߘߏ߬ߢߐ߲߰ߦߊ ߡߊߝߟߍ߫ ߦߊ߬ߣߴߌ ߦߴߊ߬ ߡߊߝߍߣߍ߲߫ ߞߎߘߊߞߍ߫.",
     "temporary": "ߟߊ߬ߖߌ߰ߟߌ ߟߎ߬ ߕߴߛߋ߫ ߓߟߏߞߘߐ߫ ߞߊ߬ߡߊߛߐ߬ߘߐ߲߬ ߝߎ߬ߕߎ߲߬ߕߌ ߘߏ߫ ߝߍ߬ ߌ ߡߊߝߍߣߍ߲߫ ߕߎ߲߯ ߞߐߟߊ߫.",
-    "truncated": "ߞߟߏߜߍ ߓߘߊ߫ ߛߎ߬ߘߎ߲߬ߧߊ߫ ߓߊߏ߬ ߊ߬ ߕߊ߬ߡߌ߲߬ߣߍ߲߫ ߖߊ߲߬ߧߊ ߘߊ߲߭ ߠߊ߫."
+    "truncated": "ߞߟߏߜߍ ߓߘߊ߫ ߛߎ߬ߘߎ߲߬ߧߊ߫ ߓߊߏ߬ ߊ߬ ߕߊ߬ߡߌ߲߬ߣߍ߲߫ ߖߊ߲߬ߧߊ ߘߊ߲߭ ߠߊ߫.",
+    "all": "ߘߍ߬ߘߐ߬ߦߊ ߞߙߏߝߏ ߡߎ߰ߡߍ"
   },
   "br": {
     "title": "Pellgargadennoù war ar mediaoù sokial",
-    "prompt": "Rannañ ent emgefre luc'hskeudennoù ha videoioù eus kemennadennoù foran er flap-mañ ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Rannañ ent emgefre luc'hskeudennoù ha videoioù eus kemennadennoù foran er flap-mañ ?",
     "busy": "Pellgargadennoù all a zo o vont en-dro. Klaskit en-dro a-benn ur pennadig.",
     "limit": "Tremen a ra ar postel ment ar restr pe bevenn an elfenn.",
     "restricted": "Ret eo d'ar rouedad sokial mont e-barzh pe strishaat a ra an tremen d'ar postel-mañ.",
@@ -1531,11 +1648,12 @@
     "network": "N'haller ket kevreañ ouzh ar rouedad sokial. Klaskit en-dro.",
     "send": "Telegram n'en deus ket kadarnaet an enporzhiadur klok. Sellit ouzh ar flap a-raok klask en-dro.",
     "temporary": "N'eus ket tu da bellgargañ abalamour d'ur fazi bot. Klaskit en-dro diwezhatoc'h.",
-    "truncated": "Berraet eo bet an destenn rak tremen a ra ar vevenn hirder."
+    "truncated": "Berraet eo bet an destenn rak tremen a ra ar vevenn hirder.",
+    "all": "An holl rouedadoù sokial"
   },
   "ckb": {
     "title": "دابەزاندنی سۆشیال میدیا",
-    "prompt": "بە شێوەیەکی ئۆتۆماتیکی وێنە و ڤیدیۆی پۆستە گشتیەکان لەم چاتەدا بڵاوبکەرەوە؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "بە شێوەیەکی ئۆتۆماتیکی وێنە و ڤیدیۆی پۆستە گشتیەکان لەم چاتەدا بڵاوبکەرەوە؟",
     "busy": "دابەزاندنەکانی تریش کاردەکەن. لە ساتێکدا هەوڵبدەرەوە.",
     "limit": "پۆستەکە قەبارەی فایل یان سنووری بابەتی تێپەڕاندووە.",
     "restricted": "تۆڕی کۆمەڵایەتی پێویستی بە چوونەژوورەوە هەیە یان دەستڕاگەیشتن بەم پۆستە سنووردار دەکات.",
@@ -1544,11 +1662,12 @@
     "network": "نەیتوانی پەیوەندی بە تۆڕی کۆمەڵایەتییەوە بکات. دووبارە هەوڵبدەرەوە.",
     "send": "تێلێگرام تەواوی ئەپلۆدەکەی پشتڕاست نەکردەوە. پێش ئەوەی هەوڵی دووبارە بدەیتەوە چاتەکە بپشکنە.",
     "temporary": "دابەزاندنەکان بەردەست نین بەهۆی هەڵەی بۆتەوە. دواتر هەوڵبدەرەوە.",
-    "truncated": "دەق کورتکراوەتەوە چونکە سنووری درێژییەکەی تێدەپەڕێنێت."
+    "truncated": "دەق کورتکراوەتەوە چونکە سنووری درێژییەکەی تێدەپەڕێنێت.",
+    "all": "هەموو"
   },
   "crs": {
     "title": "bann telesarzman lo medya sosyal",
-    "prompt": "partaz otomatikman bann portre ek video sorti dan bann post piblik dan sa chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "partaz otomatikman bann portre ek video sorti dan bann post piblik dan sa chat?",
     "busy": "lezot telesarzman pe marse. esey ankor dan en moman.",
     "limit": "sa post i depas groser dosye ou limit item.",
     "restricted": "sa rezo sosyal i demann sinyen oubyen i restrikte akse avek sa post.",
@@ -1557,11 +1676,12 @@
     "network": "pa'n kapab konekte avek rezo sosyal. esey ankor.",
     "send": "Telegram pa'n konfirm sa upload konplet. tyek sa konversasyon avan esey ankor.",
     "temporary": "bann download pa disponib akoz en lerer bot. esey ankor pli tar.",
-    "truncated": "teks in ganny rakoursi akoz i depas limit longer."
+    "truncated": "teks in ganny rakoursi akoz i depas limit longer.",
+    "all": "tou rezo sosyal"
   },
   "fa-AF": {
     "title": "دانلود رسانه های اجتماعی",
-    "prompt": "آیا عکس ها و ویدیوها را از پست های عامه در این چت بطور خودکار به اشتراک میگذارید؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "آیا عکس ها و ویدیوها را از پست های عامه در این چت بطور خودکار به اشتراک میگذارید؟",
     "busy": "بارگیری های دیگر در حال اجرا هستند. در یک لحظه دوباره تلاش کنید.",
     "limit": "نوشته از اندازه فایل یا حد مورد تجاوز میکند.",
     "restricted": "شبکه اجتماعی نیاز به ورود دارد یا دسترسی به این نوشته را محدود میسازد.",
@@ -1570,11 +1690,12 @@
     "network": "نتوانست به شبکه اجتماعی وصل شود. دوباره تلاش کنید.",
     "send": "تلگرام آپلود کامل را تایید نکرد. قبل از اینکه دوباره تلاش کنید، گپ را چک کنید.",
     "temporary": "بارگیری ها به علت یک خطای ربات موجود نیستند. بعداً دوباره امتحان کنید.",
-    "truncated": "متن کوتاه شده است بخاطریکه از حد طول تجاوز میکند."
+    "truncated": "متن کوتاه شده است بخاطریکه از حد طول تجاوز میکند.",
+    "all": "تمام شبکه های اجتماعی"
   },
   "fr-CA": {
     "title": "Téléchargements sur les médias sociaux",
-    "prompt": "Partager automatiquement des photos et des vidéos de publications publiques dans ce clavardage ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Partager automatiquement des photos et des vidéos de publications publiques dans ce clavardage ?",
     "busy": "D'autres téléchargements sont en cours. Réessayez dans un instant.",
     "limit": "La publication dépasse la taille du fichier ou la limite d'éléments.",
     "restricted": "Le réseau social nécessite une connexion ou restreint l'accès à cette publication.",
@@ -1583,11 +1704,12 @@
     "network": "Impossible de se connecter au réseau social. Essayer de nouveau.",
     "send": "Telegram n'a pas confirmé le téléchargement complet. Vérifiez le clavardage avant de réessayer.",
     "temporary": "Les téléchargements ne sont pas disponibles en raison d'une erreur du robot. Réessayez plus tard.",
-    "truncated": "Texte raccourci parce qu'il dépasse la longueur limite."
+    "truncated": "Texte raccourci parce qu'il dépasse la longueur limite.",
+    "all": "Tous les médias sociaux"
   },
   "gv": {
     "title": "Lurgaghyn mediayn sooshal",
-    "prompt": "Vel oo laccal rheynn dy h-aathoibragh jallooyn as feeshanyn veih postyn theayagh ayns y cho-loayrtys shoh?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Vel oo laccal rheynn dy h-aathoibragh jallooyn as feeshanyn veih postyn theayagh ayns y cho-loayrtys shoh?",
     "busy": "Ta downloads elley er-reih. Feayrish reesht ayns y traa.",
     "limit": "Ta'n post goll harrish y mhean file ny y limmey jeh'n obbyr.",
     "restricted": "Ta'n red soshal feme sign-in ny s'cosoylagh rish y phost shoh.",
@@ -1596,11 +1718,12 @@
     "network": "Cha b'aashagh ceaghley rish y red soshal. Feayrish reesht.",
     "send": "Cha row Telegram er n'eaishtagh rish y lhoob. Check y chat ry-cheilley roish y ghra.",
     "temporary": "Cha nel ny downloadyn ry-gheddyn son error bot. Feayrish reesht ny yei.",
-    "truncated": "Ta’n teks giareyit er yn oyr dy vel eh erskyn cagliagh Telegram."
+    "truncated": "Ta’n teks giareyit er yn oyr dy vel eh erskyn cagliagh Telegram.",
+    "all": "Ooilley reddyn sooshal"
   },
   "kri": {
     "title": "Soshal midia we dɛn kin dawnlod",
-    "prompt": "Otomatik shere foto ɛn vidio frɔm pɔblik post dɛn na dis chat?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Otomatik shere foto ɛn vidio frɔm pɔblik post dɛn na dis chat?",
     "busy": "Ɔda dawlod dɛn de rɔn. Tray bak insay smɔl tɛm.",
     "limit": "Di post pas di fayl saiz ɔ di aytem limit.",
     "restricted": "Di soshal nɛtwɔk nid fɔ sayn-in ɔ i de stɔp pɔsin fɔ yuz dis post.",
@@ -1609,11 +1732,12 @@
     "network": "Nɔ bin ebul fɔ kɔnɛkt to di soshal nɛtwɔk. Tray bak.",
     "send": "Telegram no konfam di ful aplod. Chek di chat bifo yu tray bak.",
     "temporary": "Daunlod nɔ de bikɔs ɔf wan bot mistek. Tray bak leta.",
-    "truncated": "Teks shɔt bikɔs i pas di lɔng limit."
+    "truncated": "Teks shɔt bikɔs i pas di lɔng limit.",
+    "all": "Ɔl di soshal nɛtwɔk dɛn"
   },
   "ms-Arab": {
     "title": "موات تورون ميديا ​​سوسيال",
-    "prompt": "كوڠسيكن ڬمبر دان ۏيدياو سچارا اوتوماتيس دري ڤوست عوام دالم چاتتن اين؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "كوڠسيكن ڬمبر دان ۏيدياو سچارا اوتوماتيس دري ڤوست عوام دالم چاتتن اين؟",
     "busy": "موات تورون يڠ لا؞ين سدڠ برجالن. چوبا لاڬي دالم ماس تردكت.",
     "limit": "ڤوست ملبيهي اوكورن فايل اتاو حد بارڠ.",
     "restricted": "رڠكاين سوسيال ممرلوكن ڤماسڠن اتاو مڠهالڠ اكسس كڤد ڤوست اين.",
@@ -1622,11 +1746,12 @@
     "network": "تيدق داڤت برسامبوڠ ك رڠكاين سوسيال. چوبا لاڬي.",
     "send": "تيليڬرم تيدق مڠصحكن ڤڠواتن ڤنوه. چيك چاتتن سبلوم چوبا سمولا.",
     "temporary": "موات تورون تيدق ترداڤت كران كسالهن بوت. چوبا لاڬي ننتي.",
-    "truncated": "تيك س دڤنجڠكن كران ملبيهي حد ڤنجڠ."
+    "truncated": "تيك س دڤنجڠكن كران ملبيهي حد ڤنجڠ.",
+    "all": "سموا رڠكاين سوسيال"
   },
   "my": {
     "title": "ဆိုရှယ်မီဒီယာဒေါင်းလုဒ်များ",
-    "prompt": "ဤချတ်တွင် အများမြင်နိုင်သော ပို့စ်များမှ ဓာတ်ပုံနှင့် ဗီဒီယိုများကို အလိုအလျောက် မျှဝေလိုပါသလား။\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ဤချတ်တွင် အများမြင်နိုင်သော ပို့စ်များမှ ဓာတ်ပုံနှင့် ဗီဒီယိုများကို အလိုအလျောက် မျှဝေလိုပါသလား။",
     "busy": "အခြားဒေါင်းလုဒ်များ လုပ်ဆောင်နေပါသည်။ ခဏအကြာတွင် ထပ်စမ်းကြည့်ပါ။",
     "limit": "ပို့စ်သည် ဖိုင်အရွယ်အစား သို့မဟုတ် အကြောင်းအရာကန့်သတ်ချက်ထက် ကျော်လွန်နေပါသည်။",
     "restricted": "လူမှုကွန်ရက်သည် လက်မှတ်ထိုးဝင်ရန် လိုအပ်သည် သို့မဟုတ် ဤပို့စ်ကို ဝင်ရောက်ခွင့်ကို ကန့်သတ်ထားသည်။",
@@ -1635,11 +1760,12 @@
     "network": "လူမှုကွန်ရက်သို့ ချိတ်ဆက်၍မရပါ။ ထပ်ကြိုးစားပါ။",
     "send": "Telegram သည် အပ်လုဒ်အပြည့်အစုံကို အတည်မပြုပါ။ ထပ်မကြိုးစားမီ ချတ်ကိုစစ်ဆေးပါ။",
     "temporary": "ဘော့တ်အမှားကြောင့် ဒေါင်းလုဒ်များ မရရှိနိုင်ပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။",
-    "truncated": "အရှည်ကန့်သတ်ချက်ထက် ကျော်လွန်နေသောကြောင့် စာသားအတိုချုံးထားသည်။"
+    "truncated": "အရှည်ကန့်သတ်ချက်ထက် ကျော်လွန်နေသောကြောင့် စာသားအတိုချုံးထားသည်။",
+    "all": "လူမှုကွန်ရက်အားလုံး"
   },
   "ndc-ZW": {
     "title": "Zvinotorwa zvemagariro evanhu .",
-    "prompt": "Kugoverana mafodho nemavhidhiyo kubva kune zvinyorwa zveveruzhinji muhurukuro iyi?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Kugoverana mafodho nemavhidhiyo kubva kune zvinyorwa zveveruzhinji muhurukuro iyi?",
     "busy": "Zvimweni zvinotorwa zviri kushanda. Edza zvakare munguwa pfupi.",
     "limit": "Iyo post inodarika saizi yefaira kana muganhu wechinhu.",
     "restricted": "Iyo social network inoda kupinda kana kurambidza kupinda kune iyi post.",
@@ -1648,11 +1774,12 @@
     "network": "Haana kukwanisa kubatanidza kune yemagariro network. Edza zvakare.",
     "send": "Telegram haina kusimbisa kurodha kwakazara. Tarisa hurukuro usati waedza zvakare.",
     "temporary": "Zvinodhindwa hazviwanikwi nekuda kwekukanganisa kwebot. Edza zvakare gare gare.",
-    "truncated": "Text yakapfupikiswa nekuti inodarika muganhu wekureba."
+    "truncated": "Text yakapfupikiswa nekuti inodarika muganhu wekureba.",
+    "all": "Zvese"
   },
   "or": {
     "title": "ସୋସିଆଲ୍ ମିଡିଆ ଡାଉନଲୋଡ୍ |",
-    "prompt": "ଏହି ଚାଟରେ ସର୍ବସାଧାରଣ ପୋଷ୍ଟରୁ ଫଟୋ ଏବଂ ଭିଡିଓ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଂଶୀଦାର କରନ୍ତୁ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ଏହି ଚାଟରେ ସର୍ବସାଧାରଣ ପୋଷ୍ଟରୁ ଫଟୋ ଏବଂ ଭିଡିଓ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଂଶୀଦାର କରନ୍ତୁ?",
     "busy": "ଅନ୍ୟ ଡାଉନଲୋଡ୍ ଗୁଡିକ ଚାଲୁଛି | ଏକ ମୁହୂର୍ତ୍ତରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |",
     "limit": "ପୋଷ୍ଟ ଫାଇଲ୍ ଆକାର କିମ୍ବା ଆଇଟମ୍ ସୀମା ଅତିକ୍ରମ କରିଛି |",
     "restricted": "ସାମାଜିକ ନେଟୱାର୍କ ସାଇନ-ଇନ୍ ଆବଶ୍ୟକ କରେ କିମ୍ବା ଏହି ପୋଷ୍ଟକୁ ପ୍ରବେଶକୁ ପ୍ରତିବନ୍ଧିତ କରେ |",
@@ -1661,11 +1788,12 @@
     "network": "ସାମାଜିକ ନେଟୱାର୍କ ସହିତ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ | ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |",
     "send": "ଟେଲିଗ୍ରାମ ସମ୍ପୂର୍ଣ୍ଣ ଅପଲୋଡ୍ ନିଶ୍ଚିତ କରିନାହିଁ | ପୁନର୍ବାର ଚେଷ୍ଟା କରିବା ପୂର୍ବରୁ ଚାଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ |",
     "temporary": "ଏକ ବଟ୍ ତ୍ରୁଟି ହେତୁ ଡାଉନଲୋଡ୍ ଉପଲବ୍ଧ ନାହିଁ | ପରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |",
-    "truncated": "ପାଠ୍ୟ କ୍ଷୁଦ୍ର ହୋଇଛି କାରଣ ଏହା ଲମ୍ବ ସୀମା ଅତିକ୍ରମ କରିଛି |"
+    "truncated": "ପାଠ୍ୟ କ୍ଷୁଦ୍ର ହୋଇଛି କାରଣ ଏହା ଲମ୍ବ ସୀମା ଅତିକ୍ରମ କରିଛି |",
+    "all": "ସମସ୍ତ ସାମାଜିକ ନେଟୱାର୍କ"
   },
   "pa-Arab": {
     "title": "سوشل میڈیا ڈاؤن لوڈز",
-    "prompt": "ایس چیٹ وچ عوامی پوسٹاں توں تصویراں تے ویڈیوز خود بخود شیئر کیتیاں جاندیاں نیں؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ایس چیٹ وچ عوامی پوسٹاں توں تصویراں تے ویڈیوز خود بخود شیئر کیتیاں جاندیاں نیں؟",
     "busy": "دوجے ڈاؤن لوڈز چل رئے نے۔ اک لمحے چ دوبارہ کوشش کرو۔",
     "limit": "پوسٹ فائل دے سائز یا آئٹم دی حد توں ودھ گئی اے۔",
     "restricted": "سوشل نیٹ ورک نو سائن ان کرن دی لوڑ اے یا اس پوسٹ تک رسائی نو محدود کردا اے۔",
@@ -1674,11 +1802,12 @@
     "network": "سوشل نیٹ ورک نال نئیں جڑ سکیا۔ فیر کوشش کرو۔",
     "send": "ٹیلی گرام نے مکمل اپ لوڈ دی تصدیق نئیں کیتی۔ دوبارہ کوشش کرن توں پہلے چیٹ چیک کرو۔",
     "temporary": "بوٹ دی غلطی دی وجہ توں ڈاؤن لوڈ دستیاب نئیں اے۔ بعد چ دوبارہ کوشش کرو۔",
-    "truncated": "متن چھوٹا کیتا گیا اے کیونکہ ایہ لمبائی دی حد توں ودھ گیا اے۔"
+    "truncated": "متن چھوٹا کیتا گیا اے کیونکہ ایہ لمبائی دی حد توں ودھ گیا اے۔",
+    "all": "سارے سوشل نیٹ ورک"
   },
   "sat": {
     "title": "ᱥᱚᱥᱤᱭᱟᱞ ᱢᱤᱰᱤᱭᱟ ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ",
-    "prompt": "ᱱᱚᱣᱟ ᱪᱟᱴ ᱨᱮ ᱥᱟᱱᱟᱢ ᱦᱚᱲ ᱠᱚᱣᱟᱜ ᱯᱚᱥᱴ ᱠᱷᱚᱱ ᱟᱡ ᱛᱮ ᱯᱷᱳᱴᱳ ᱟᱨ ᱵᱷᱤᱰᱤᱭᱳ ᱥᱮᱭᱟᱨ ᱢᱮ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ᱱᱚᱣᱟ ᱪᱟᱴ ᱨᱮ ᱥᱟᱱᱟᱢ ᱦᱚᱲ ᱠᱚᱣᱟᱜ ᱯᱚᱥᱴ ᱠᱷᱚᱱ ᱟᱡ ᱛᱮ ᱯᱷᱳᱴᱳ ᱟᱨ ᱵᱷᱤᱰᱤᱭᱳ ᱥᱮᱭᱟᱨ ᱢᱮ?",
     "busy": "ᱮᱴᱟᱜ ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ ᱪᱟᱹᱞᱩ ᱠᱟᱱᱟ ᱾ ᱢᱤᱫ ᱜᱷᱟᱹᱲᱤ ᱛᱟᱭᱚᱢ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ᱾",
     "limit": "ᱯᱚᱥᱴ ᱫᱚ ᱨᱮᱫ ᱜᱚᱲᱦᱚᱱ ᱵᱟᱝᱠᱷᱟᱱ ᱡᱤᱱᱤᱥ ᱥᱤᱢᱟᱹ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱜᱮᱭᱟ ᱾",
     "restricted": "ᱥᱚᱥᱤᱭᱟᱞ ᱱᱮᱴᱣᱟᱨᱠ ᱨᱮ ᱥᱟᱭᱤᱱ-ᱤᱱ ᱞᱟᱹᱠᱛᱤᱜ ᱠᱟᱱᱟ ᱵᱟᱝᱠᱷᱟᱱ ᱱᱚᱣᱟ ᱯᱚᱥᱴ ᱨᱮ ᱮᱠᱥᱮᱥ ᱵᱟᱱᱫᱷᱟᱣ ᱢᱮᱱᱟᱜᱼᱟ ᱾",
@@ -1687,11 +1816,12 @@
     "network": "ᱥᱚᱥᱤᱭᱟᱞ ᱱᱮᱴᱣᱟᱨᱠ ᱥᱟᱶ ᱵᱟᱝ ᱡᱚᱯᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ ᱾ ᱫᱚᱦᱲᱟ ᱠᱩᱨᱩᱢᱩᱴᱩᱭ ᱢᱮ᱾",
     "send": "ᱴᱮᱞᱤᱜᱽᱨᱟᱢ ᱫᱚ ᱯᱩᱨᱟᱹ ᱟᱯᱞᱳᱰ ᱵᱟᱭ ᱴᱷᱟᱹᱣᱠᱟᱹ ᱞᱮᱫᱟ ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱞᱟᱦᱟᱨᱮ ᱪᱟᱴ ᱧᱮᱞ ᱢᱮ᱾",
     "temporary": "ᱵᱚᱴ ᱦᱤᱲᱤᱡ ᱠᱷᱟᱹᱛᱤᱨ ᱰᱟᱩᱱᱞᱳᱰ ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ ᱾ ᱛᱟᱭᱚᱢ ᱛᱮ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ᱾",
-    "truncated": "ᱚᱞ ᱠᱷᱟᱴᱚ ᱮᱱᱟ ᱪᱮᱫᱟᱜ ᱥᱮ ᱱᱚᱣᱟ ᱡᱮᱞᱮᱝ ᱥᱤᱢᱟᱹ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱮᱱᱟ ᱾"
+    "truncated": "ᱚᱞ ᱠᱷᱟᱴᱚ ᱮᱱᱟ ᱪᱮᱫᱟᱜ ᱥᱮ ᱱᱚᱣᱟ ᱡᱮᱞᱮᱝ ᱥᱤᱢᱟᱹ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱮᱱᱟ ᱾",
+    "all": "ᱥᱟᱱᱟᱢ ᱥᱚᱥᱤᱭᱟᱞ ᱱᱮᱴᱣᱟᱨᱠ"
   },
   "sd": {
     "title": "سوشل ميڊيا ڊائون لوڊ",
-    "prompt": "پاڻمرادو شيئر ڪريو فوٽوز ۽ وڊيوز عوامي پوسٽن مان هن چيٽ ۾؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "پاڻمرادو شيئر ڪريو فوٽوز ۽ وڊيوز عوامي پوسٽن مان هن چيٽ ۾؟",
     "busy": "ٻيا ڊائون لوڊ جاري آهن. هڪ لمحي ۾ ٻيهر ڪوشش ڪريو.",
     "limit": "پوسٽ فائل سائيز يا شيون جي حد کان وڌي ٿي.",
     "restricted": "سماجي نيٽ ورڪ کي سائن ان جي ضرورت آهي يا هن پوسٽ تائين رسائي کي محدود ڪري ٿو.",
@@ -1700,11 +1830,12 @@
     "network": "سماجي نيٽ ورڪ سان ڳنڍجي نه سگهيو. ٻيهر ڪوشش ڪريو.",
     "send": "ٽيليگرام مڪمل اپلوڊ جي تصديق نه ڪئي. ٻيهر ڪوشش ڪرڻ کان پهريان چيٽ چيڪ ڪريو.",
     "temporary": "بوٽ جي غلطي جي ڪري ڊائون لوڊ دستياب نه آهن. بعد ۾ ٻيهر ڪوشش ڪريو.",
-    "truncated": "متن ننڍو ڪيو ويو ڇاڪاڻ ته اهو ڊگھائي جي حد کان وڌيڪ آهي."
+    "truncated": "متن ننڍو ڪيو ويو ڇاڪاڻ ته اهو ڊگھائي جي حد کان وڌيڪ آهي.",
+    "all": "سڀ سماجي نيٽ ورڪ"
   },
   "se": {
     "title": "Sosiála mediaid viežžan",
-    "prompt": "Juohkit go automáhtalaččat govaid ja videoid almmolaš čállosiin dán ságastallamis?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Juohkit go automáhtalaččat govaid ja videoid almmolaš čállosiin dán ságastallamis?",
     "busy": "Eará neahttasiiddut leat jođus. Geahččal fas muhtun áiggi geahčen.",
     "limit": "Čálus badjelgeahččá fiilla sturrodaga dahje ávdnasa ráji.",
     "restricted": "Sosiála neahtta gáibida sisaloggema dahje ráddje beassama dán čállosii.",
@@ -1713,11 +1844,12 @@
     "network": "Ii sáhttán čatnat oktavuođa sosiála neahttafierpmádahkii. Geahččal fas.",
     "send": "Telegram ii duođaštan olles lasiheami. Dárkkis ságastallama ovdal go geahččalat fas.",
     "temporary": "Neahttasiiddut eai leat olámuttos bot-meattáhusa geažil. Geahččal fas maŋŋelabbos.",
-    "truncated": "Teaksta geahpeduvvo danne go dat badjelmeare guhkkodatmeari."
+    "truncated": "Teaksta geahpeduvvo danne go dat badjelmeare guhkkodatmeari.",
+    "all": "Buot sosiála neahttafierpmádagat"
   },
   "sr": {
     "title": "Преузимања са друштвених медија",
-    "prompt": "Желите ли аутоматски да делите фотографије и видео снимке из јавних објава у овом ћаскању?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Желите ли аутоматски да делите фотографије и видео снимке из јавних објава у овом ћаскању?",
     "busy": "Друга преузимања су у току. Покушајте поново за тренутак.",
     "limit": "Објава премашује величину датотеке или ограничење ставке.",
     "restricted": "Друштвена мрежа захтева пријављивање или ограничава приступ овој објави.",
@@ -1726,11 +1858,12 @@
     "network": "Повезивање са друштвеном мрежом није успело. Покушајте поново.",
     "send": "Телеграм није потврдио потпуно отпремање. Проверите ћаскање пре него што покушате поново.",
     "temporary": "Преузимања нису доступна због грешке бота. Покушајте поново касније.",
-    "truncated": "Текст је скраћен јер премашује ограничење дужине."
+    "truncated": "Текст је скраћен јер премашује ограничење дужине.",
+    "all": "Све друштвене мреже"
   },
   "szl": {
     "title": "Ściōngniyńcia mediōw społecznościowych",
-    "prompt": "Autōmatycznie udostępniajōm fotografije i filmy z publicznych postōw w tym czacie?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Autōmatycznie udostępniajōm fotografije i filmy z publicznych postōw w tym czacie?",
     "busy": "Inksze ściōngniyńcia sōm uruchomiōne. Sprōbuj jeszcze raz za chwilka.",
     "limit": "Post przekroczo limit srogości pliku abo elymyntōw.",
     "restricted": "Nec społecznościowy wymogo zalogowanio sie abo ôgraniczo dostymp do tego postu.",
@@ -1739,11 +1872,12 @@
     "network": "Niy mōg prziłōnczyć sie do necu społecznościowego. Sprōbuj jeszcze raz.",
     "send": "Telegram niy potwierdziōł połnego przesyłanio. Przed ponownym prōbōm sprawdź czat.",
     "temporary": "Pobrania sōm niedostympne skirz błyndu bota. Sprōbuj niyskorzij.",
-    "truncated": "Tekst skrōcōny, pōniywoż przekroczo ôgraniczōno dugość."
+    "truncated": "Tekst skrōcōny, pōniywoż przekroczo ôgraniczōno dugość.",
+    "all": "wszyske nece społecznościowe"
   },
   "tcy": {
     "title": "ಸಾಮಾಜಿಕ ಜಾಲತಾಣೊದ ಡೌನ್ ಲೋಡ್ ಲು",
-    "prompt": "ಈ ಚಾಟ್ ಡ್ ಸಾರ್ವಜನಿಕ ಪೋಸ್ಟ್ ಲೆಡ್ದ್ ಫೋಟೋ ಬೊಕ್ಕ ವಿಡಿಯೋಲೆನ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಪಾಡುಲೆ?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ಈ ಚಾಟ್ ಡ್ ಸಾರ್ವಜನಿಕ ಪೋಸ್ಟ್ ಲೆಡ್ದ್ ಫೋಟೋ ಬೊಕ್ಕ ವಿಡಿಯೋಲೆನ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಪಾಡುಲೆ?",
     "busy": "ಬೇತೆ ಡೌನ್ ಲೋಡ್ ಲು ನಡತೊಂದುಂಡು. ಒಂಜಿ ಕ್ಷಣೊಡು ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.",
     "limit": "ಪೋಸ್ಟ್ ಫೈಲ್ ಗಾತ್ರ ಅತ್ತಂದೆ ಐಟಂ ಮಿತಿನ್ ಮೀರ್ದ್ಂಡ್.",
     "restricted": "ಸಾಮಾಜಿಕ ಜಾಲತಾಣೊಗು ಸೈನ್-ಇನ್ ಅಗತ್ಯ ಉಂಡು ಅತ್ತಂದೆ ಈ ಪೋಸ್ಟ್ ಗ್ ಪ್ರವೇಶೊನು ನಿರ್ಬಂಧ ಮಲ್ಪುಂಡು.",
@@ -1752,11 +1886,12 @@
     "network": "ಸಾಮಾಜಿಕ ಜಾಲತಾಣೊಗು ಸಂಪರ್ಕ ಮಲ್ಪೆರೆ ಸಾಧ್ಯ ಆಯಿಜಿ. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.",
     "send": "ಟೆಲಿಗ್ರಾಮ್ ಪೂರ್ತಿ ಅಪ್ ಲೋಡ್ ನ್ ಖಚಿತ್ ಮಲ್ತ್ಜಿ. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುನ ದುಂಬು ಚಾಟ್ ನ್ ತೂಲೆ.",
     "temporary": "ಒಂಜಿ ಬೊಟ್ ದೋಷೊಡ್ದ್ ಡೌನ್ ಲೋಡ್ ಲು ಲಭ್ಯ ಇಜ್ಜಿ. ನನೊಂಜಿ ಸರ್ತಿ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.",
-    "truncated": "ಉದ್ದದ ಮಿತಿನ್ ಮೀರ್ದ್ ಉಪ್ಪುನೆರ್ದಾತ್ರ ಪಠ್ಯೊನು ಕಮ್ಮಿ ಮಲ್ತೆರ್."
+    "truncated": "ಉದ್ದದ ಮಿತಿನ್ ಮೀರ್ದ್ ಉಪ್ಪುನೆರ್ದಾತ್ರ ಪಠ್ಯೊನು ಕಮ್ಮಿ ಮಲ್ತೆರ್.",
+    "all": "ಮಾತಾ ಸಾಮಾಜಿಕ ಜಾಲತಾಣೊಲು"
   },
   "te": {
     "title": "సోషల్ మీడియా డౌన్‌లోడ్‌లు",
-    "prompt": "ఈ చాట్‌లోని పబ్లిక్ పోస్ట్‌ల నుండి ఫోటోలు మరియు వీడియోలను స్వయంచాలకంగా భాగస్వామ్యం చేయాలా?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "ఈ చాట్‌లోని పబ్లిక్ పోస్ట్‌ల నుండి ఫోటోలు మరియు వీడియోలను స్వయంచాలకంగా భాగస్వామ్యం చేయాలా?",
     "busy": "ఇతర డౌన్‌లోడ్‌లు అమలవుతున్నాయి. క్షణంలో మళ్లీ ప్రయత్నించండి.",
     "limit": "పోస్ట్ ఫైల్ పరిమాణం లేదా అంశం పరిమితిని మించిపోయింది.",
     "restricted": "సోషల్ నెట్‌వర్క్‌కి సైన్-ఇన్ అవసరం లేదా ఈ పోస్ట్‌కి యాక్సెస్‌ని పరిమితం చేస్తుంది.",
@@ -1765,11 +1900,12 @@
     "network": "సోషల్ నెట్‌వర్క్‌కి కనెక్ట్ చేయడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి.",
     "send": "టెలిగ్రామ్ పూర్తి అప్‌లోడ్‌ను నిర్ధారించలేదు. మళ్లీ ప్రయత్నించే ముందు చాట్‌ని తనిఖీ చేయండి.",
     "temporary": "బాట్ లోపం కారణంగా డౌన్‌లోడ్‌లు అందుబాటులో లేవు. తర్వాత మళ్లీ ప్రయత్నించండి.",
-    "truncated": "వచనం నిడివి పరిమితిని మించినందున కుదించబడింది."
+    "truncated": "వచనం నిడివి పరిమితిని మించినందున కుదించబడింది.",
+    "all": "అన్ని సామాజిక నెట్వర్క్లు"
   },
   "tt": {
     "title": "Социаль медиа йөкләү",
-    "prompt": "Бу чаттагы фотолардан һәм видеолардан автоматик рәвештә бүлешегез?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "Бу чаттагы фотолардан һәм видеолардан автоматик рәвештә бүлешегез?",
     "busy": "Башка йөкләүләр эшли. Бер мизгелдән кабатлап карагыз.",
     "limit": "Пост файл күләменнән яки пункт чикләреннән артып китә.",
     "restricted": "Социаль челтәр керүне таләп итә яки бу язмага керү мөмкинлеген чикли.",
@@ -1778,11 +1914,12 @@
     "network": "Социаль челтәргә тоташып булмады. Кабатлап карагыз.",
     "send": "Телеграм тулы йөкләнүне расламады. Чатны кабатлап караганчы тикшерегез.",
     "temporary": "Бот хата аркасында йөкләү мөмкин түгел. Соңрак кабатлап карагыз.",
-    "truncated": "Текст кыскартылды, чөнки ул озынлык чикләреннән артты."
+    "truncated": "Текст кыскартылды, чөнки ул озынлык чикләреннән артты.",
+    "all": "Барлык социаль челтәрләр"
   },
   "ur": {
     "title": "سوشل میڈیا ڈاؤن لوڈز",
-    "prompt": "اس چیٹ میں عوامی پوسٹس سے خودکار طور پر تصاویر اور ویڈیوز کا اشتراک کریں؟\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "اس چیٹ میں عوامی پوسٹس سے خودکار طور پر تصاویر اور ویڈیوز کا اشتراک کریں؟",
     "busy": "دیگر ڈاؤن لوڈز چل رہے ہیں۔ ایک لمحے میں دوبارہ کوشش کریں۔",
     "limit": "پوسٹ فائل سائز یا آئٹم کی حد سے زیادہ ہے۔",
     "restricted": "سوشل نیٹ ورک کو سائن ان کی ضرورت ہے یا اس پوسٹ تک رسائی کو محدود کرتا ہے۔",
@@ -1791,11 +1928,12 @@
     "network": "سوشل نیٹ ورک سے منسلک نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
     "send": "ٹیلیگرام نے مکمل اپ لوڈ کی تصدیق نہیں کی۔ دوبارہ کوشش کرنے سے پہلے چیٹ چیک کریں۔",
     "temporary": "بوٹ کی خرابی کی وجہ سے ڈاؤن لوڈز دستیاب نہیں ہیں۔ بعد میں دوبارہ کوشش کریں۔",
-    "truncated": "متن کو چھوٹا کیا گیا کیونکہ یہ لمبائی کی حد سے زیادہ ہے۔"
+    "truncated": "متن کو چھوٹا کیا گیا کیونکہ یہ لمبائی کی حد سے زیادہ ہے۔",
+    "all": "تمام سوشل نیٹ ورکس"
   },
   "yi": {
     "title": "סאציאל מידיאַ דאַונלאָודז",
-    "prompt": "אָטאַמאַטיק ייַנטיילן פאָטאָס און ווידיאס פון עפנטלעך אַרטיקלען אין דעם שמועס?\n\nInstagram · TikTok · YouTube · Facebook · X (Twitter)",
+    "prompt": "אָטאַמאַטיק ייַנטיילן פאָטאָס און ווידיאס פון עפנטלעך אַרטיקלען אין דעם שמועס?",
     "busy": "אנדערע דאַונלאָודז זענען פליסנדיק. פּרוּווט ווידער אין אַ מאָמענט.",
     "limit": "דער פּאָסטן יקסידז די טעקע גרייס אָדער נומער לימיט.",
     "restricted": "די געזעלשאַפטלעך נעץ ריקווייערז צייכן-אין אָדער ריסטריקץ אַקסעס צו דעם פּאָסטן.",
@@ -1804,6 +1942,7 @@
     "network": "קען נישט פאַרבינדן צו די געזעלשאַפטלעך נעץ. פּרוּווט ווידער.",
     "send": "טעלעגראַם האט נישט באַשטעטיקן די פול ופּלאָאַד. קוק די שמועס איידער טריינג ווידער.",
     "temporary": "דאַונלאָודז זענען אַנאַוויילאַבאַל ווייַל פון אַ באָט טעות. פּרוּווט ווידער שפּעטער.",
-    "truncated": "טעקסט פאַרקירצט ווייַל עס יקסידז די לענג שיעור."
+    "truncated": "טעקסט פאַרקירצט ווייַל עס יקסידז די לענג שיעור.",
+    "all": "אַלע געזעלשאַפטלעך נעטוואָרקס"
   }
 }

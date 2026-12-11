@@ -158,7 +158,7 @@ class PrivateLanguageInventory250Tests(unittest.TestCase):
 
     def test_all_enabled_bot_catalogs_have_complete_format_safe_html_templates(self):
         expected = TRANSLATIONS["en"]
-        self.assertEqual(len(expected), 327)
+        self.assertEqual(len(expected), 328)
         expected_fields = {key: format_fields(value) for key, value in expected.items()}
         expected_invariants = {key: invariants(value) for key, value in expected.items()}
         for option in LANGUAGE_OPTIONS:

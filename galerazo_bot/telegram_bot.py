@@ -42,7 +42,6 @@ from telegram.ext import (
 )
 
 from .chat_config import (
-    build_social_menu,
     CONFIG_PREFIX,
     build_announcements_menu,
     build_command_group_menu,
@@ -73,6 +72,7 @@ from .commands import (
 )
 from .config import Settings, load_settings
 from .database import Database, HisopoMessageCleanup, HisopoSchedule, HisopoSpawn, Trigger
+from .command_handlers.config import handle_social_menu
 from .command_handlers.galerazas import (
     ARGENTINA_TIMEZONE as _ARGENTINA_TIMEZONE,
     galeraza_game_date as _galeraza_game_date,
@@ -2618,6 +2618,8 @@ async def _send_config_menu(db: Database, message: Message) -> bool:
 
 async def _handle_config_callback(db: Database, message: Message, parsed: tuple[str, ...]) -> str | None:
     action = parsed[0]
+    if action == "social":
+        return await handle_social_menu(db, message, parsed[1:])
     chat_id = str(message.chat.id)
     language = _chat_language(db, message.chat.id)
 
@@ -2656,17 +2658,6 @@ async def _handle_config_callback(db: Database, message: Message, parsed: tuple[
             reply_markup=build_announcements_menu(settings.announcements_enabled, language),
         )
         return None
-
-    if action == "social":
-        settings = db.get_chat_settings(chat_id)
-        changed = len(parsed) == 2 and parsed[1] in {"0", "1"}
-        enabled = parsed[1] == "1" if changed else settings.social_downloads_enabled
-        if len(parsed) != 1 and (not changed or enabled == settings.social_downloads_enabled):
-            return None
-        if changed:
-            db.set_social_downloads_enabled(chat_id, enabled)
-        await message.edit_text(t(language, "social.prompt"), reply_markup=build_social_menu(enabled, language))
-        return t(language, "config.updated") if changed else None
 
     if action == "setannouncements" and len(parsed) == 2:
         enabled = parsed[1] == "1"

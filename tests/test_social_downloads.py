@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sqlite3
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -9,10 +10,11 @@ from telegram import Chat, InputMediaPhoto, InputMediaVideo, Message, MessageEnt
 from telegram.error import BadRequest
 
 from galerazo_bot import social_telegram as delivery, telegram_bot
-from galerazo_bot.database import Database
+from galerazo_bot.chat_config import build_social_menu
+from galerazo_bot.database import ChatSettings, Database
 from galerazo_bot.i18n import t
 from galerazo_bot.language_catalogs import LANGUAGE_OPTIONS, SOCIAL_LOCALES
-from galerazo_bot.social_links import CAPTION_LIMIT, POST_TEXT_FILE, TEXT_LIMIT, parse_social_link
+from galerazo_bot.social_links import ALL_SOCIAL_NETWORKS, CAPTION_LIMIT, POST_TEXT_FILE, SOCIAL_NETWORKS, TEXT_LIMIT, parse_social_link
 
 
 URL = 'https://www.instagram.com/p/abc123'
@@ -62,9 +64,11 @@ def test_links_to_other_destinations_and_non_posts_are_ignored(url):
 
 
 def make_message(chat_type='supergroup', *, text=None, caption=None, entities=(), caption_entities=(), topic=False):
-    return Message(1, datetime.now(timezone.utc), Chat(-41, chat_type), text=text, caption=caption,
-                   entities=entities, caption_entities=caption_entities, is_topic_message=topic,
-                   message_thread_id=7)
+    message = Message(1, datetime.now(timezone.utc), Chat(-41, chat_type), text=text, caption=caption,
+                      entities=entities, caption_entities=caption_entities, is_topic_message=topic,
+                      message_thread_id=7)
+    message.set_bot(SimpleNamespace(id=123))
+    return message
 
 
 def test_message_entities_handle_utf16_and_caption_links():
@@ -72,8 +76,8 @@ def test_message_entities_handle_utf16_and_caption_links():
     plain = make_message(text=f'🔗{other} {URL}', entities=(MessageEntity('url', 2, len(other)),
                          MessageEntity('url', 3 + len(other), len(URL))))
     caption = make_message(caption='Instagram', caption_entities=(MessageEntity('text_link', 0, 9, url=URL),))
-    assert delivery._first_link(plain) == delivery._first_link(caption) == parse_social_link(URL)
-    assert delivery._first_link(make_message(text='Hi')) is None
+    assert list(delivery._message_links(plain)) == list(delivery._message_links(caption)) == [parse_social_link(URL)]
+    assert list(delivery._message_links(make_message(text='Hi'))) == []
 
 
 @pytest.fixture
@@ -102,18 +106,66 @@ async def test_setting_defaults_off_enables_and_disables_only_that_chat(db, chat
 
 def test_group_migration_preserves_opt_in(db):
     db.set_social_downloads_enabled('-41', True)
+    db.set_social_download_networks('-41', frozenset({'facebook'}))
     db.migrate_chat_id('-41', '-42')
     assert db.resolve_chat_id('-41') == '-42'
-    assert db.get_chat_settings('-42').social_downloads_enabled
+    settings = db.get_chat_settings('-42')
+    assert settings.social_downloads_enabled
+    assert settings.social_download_networks == frozenset({'facebook'})
+
+
+def test_existing_chat_keeps_downloads_enabled_for_all_networks_after_upgrade(db):
+    db.set_social_downloads_enabled('-41', True)
+    with sqlite3.connect(db.path) as conn:
+        conn.execute('ALTER TABLE chat_settings DROP COLUMN social_download_networks')
+    upgraded = Database(db.path)
+    settings = upgraded.get_chat_settings('-41')
+    assert settings.social_downloads_enabled
+    assert settings.social_download_networks is None
+    assert settings.selected_social_networks == ALL_SOCIAL_NETWORKS
+
+
+async def test_network_buttons_preserve_manual_choices_and_enable_all(db):
+    message = SimpleNamespace(chat=Chat(-41, 'supergroup'), edit_text=AsyncMock())
+    callback = telegram_bot._handle_config_callback
+    await callback(db, message, ('social', '1'))
+    keyboard = message.edit_text.await_args.kwargs['reply_markup'].inline_keyboard
+    assert [row[0].text for row in keyboard[1:-1]] == ['✅ Todas', *(f'✅ {name}' for name in SOCIAL_NETWORKS.values())]
+    assert await callback(db, message, ('social', 'all', '1')) is None
+    assert await callback(db, message, ('social', 'all', '0')) == t('es', 'config.updated')
+    assert db.get_chat_settings('-41').social_download_networks == ALL_SOCIAL_NETWORKS
+    keyboard = message.edit_text.await_args.kwargs['reply_markup'].inline_keyboard
+    assert [row[0].text for row in keyboard[1:-1]] == ['❌ Todas', *(f'✅ {name}' for name in SOCIAL_NETWORKS.values())]
+    await callback(db, message, ('social', 'all', '1'))
+    assert db.get_chat_settings('-41').social_download_networks is None
+    assert await callback(db, message, ('social', 'instagram', '1')) is None
+    await callback(db, message, ('social', 'instagram', '0'))
+    keyboard = message.edit_text.await_args.kwargs['reply_markup'].inline_keyboard
+    assert [row[0].text for row in keyboard[1:3]] == ['❌ Todas', '❌ Instagram']
+    assert await callback(db, message, ('social', 'invalid', '0')) is None
+    assert await callback(db, message, ('social', 'all', '0', '0')) is None
+    await callback(db, message, ('social', '0'))
+    assert await callback(db, message, ('social', 'instagram', '1')) is None
+    assert db.get_chat_settings('-41').selected_social_networks == ALL_SOCIAL_NETWORKS - {'instagram'}
+    await callback(db, message, ('social', '1'))
+    await callback(db, message, ('social', 'instagram', '1'))
+    assert db.get_chat_settings('-41').social_download_networks == ALL_SOCIAL_NETWORKS
+    await callback(db, message, ('social', 'all', '1'))
+    await callback(db, message, ('social', 'all', '0'))
+    assert await callback(db, message, ('social', 'all', '0')) is None
+    assert db.get_chat_settings('-42').social_download_networks is None
 
 
 def test_all_locales_have_translated_menu_and_error_messages():
     assert list(SOCIAL_LOCALES) == [option['code'] for option in LANGUAGE_OPTIONS]
     for code, messages in SOCIAL_LOCALES.items():
-        assert messages.keys() == {'title', 'prompt', 'busy', 'limit', 'restricted', 'timeout',
+        assert messages.keys() == {'title', 'prompt', 'all', 'busy', 'limit', 'restricted', 'timeout',
                                     'unavailable', 'network', 'send', 'temporary', 'truncated'}
         assert all(text == t(code, f'social.{key}') and 0 < len(text) < 4096 for key, text in messages.items())
-        assert all(brand in messages['prompt'] for brand in ('Instagram', 'TikTok', 'YouTube', 'Facebook', 'X (Twitter)'))
+        keyboard = build_social_menu(ChatSettings('42', code, True, True)).inline_keyboard
+        assert keyboard[1][0].text == f"✅ {messages['all']}"
+        assert [row[0].text for row in keyboard[2:-1]] == [f"✅ {name}" for name in SOCIAL_NETWORKS.values()]
+        assert all(1 <= len(button.callback_data.encode('utf-8')) <= 64 for row in keyboard for button in row)
         if code not in {'en', 'es', 'es_ES'}:
             assert all(value not in {SOCIAL_LOCALES['es'][key], SOCIAL_LOCALES['en'][key]}
                        for key, value in messages.items())
@@ -129,7 +181,7 @@ async def test_upload_uses_original_reply_and_topic_and_batches_in_order(tmp_pat
         file = tmp_path / f'{number}{suffix}'
         file.write_bytes(b'media')
         files.append(file)
-    await delivery._send_media(message, files, 'Texto original')
+    await delivery._send_media(message, [delivery.SocialMedia(f.suffix == '.mp4', f) for f in files], 'Texto original')
     if len(suffixes) == 1:
         send = bot.send_video if suffixes[0] == '.mp4' else bot.send_photo
         assert send.await_count == 1
@@ -173,7 +225,7 @@ async def test_download_runs_only_when_enabled_and_drops_result_after_disable(db
     await service.consider(app, db, message)
     app.create_task.assert_not_called()
     db.set_social_downloads_enabled('-41', True)
-    send = AsyncMock()
+    send = AsyncMock(return_value=[SimpleNamespace(video=None, photo=[SimpleNamespace(file_id='photo-id')])])
     monkeypatch.setattr(delivery, '_send_media', send)
 
     async def download(_link, directory):
@@ -209,9 +261,12 @@ async def test_disabling_config_during_extraction_suppresses_failure_notice(db, 
     db.set_social_downloads_enabled('-41', True)
     report = AsyncMock()
     monkeypatch.setattr(service, '_report', report)
-    monkeypatch.setattr(delivery, '_download', AsyncMock(side_effect=delivery.WorkerError('restricted')))
+    async def download(_link, _directory):
+        db.set_social_downloads_enabled('-41', False)
+        raise delivery.WorkerError('restricted')
+
+    monkeypatch.setattr(delivery, '_download', download)
     await service.consider(app, db, message)
-    db.set_social_downloads_enabled('-41', False)
     await app.create_task.call_args.args[0]
     report.assert_not_awaited()
 
@@ -262,7 +317,7 @@ async def test_bot_api_skips_an_empty_media_batch():
     bot = Mock()
     message.set_bot(bot)
 
-    await delivery._send_media(message, [])
+    await delivery._send_media(message, [], '')
 
     assert not bot.mock_calls
 
@@ -279,8 +334,11 @@ async def test_bot_api_groups_media_using_only_actual_upload_bytes(tmp_path, pre
         with path.open('wb') as stream:
             stream.truncate(size)
 
-    await delivery._send_media(message, [photo, first, second], 'Publicación',
-                               file_ids={first: 'cached-video'} if prepared else None)
+    await delivery._send_media(message, [
+        delivery.SocialMedia(False, photo),
+        delivery.SocialMedia(True, 'cached-video' if prepared else first),
+        delivery.SocialMedia(True, second),
+    ], 'Publicación')
 
     media = bot.send_media_group.await_args.kwargs['media']
     assert len(media) == (3 if prepared else 2)

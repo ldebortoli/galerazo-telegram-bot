@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import secrets
 import sqlite3
 from collections.abc import Iterable, Iterator
@@ -7,14 +8,17 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from time import time
 from zoneinfo import ZoneInfo
 
 from .club_rewards import reconcile_rewards
 from . import cosmetic_inventory
+from .social_links import ALL_SOCIAL_NETWORKS
 
 
 MAX_HISOPO_SCHEDULES_PER_CHAT_DAY = 10
 MAX_HISOPO_MIRACLE_AWARD = 1_000
+SOCIAL_CACHE_TTL_SECONDS = 7 * 24 * 60 * 60
 _ARGENTINA_TIMEZONE = ZoneInfo("America/Argentina/Buenos_Aires")
 
 
@@ -65,6 +69,22 @@ class ChatSettings:
     language: str
     announcements_enabled: bool
     social_downloads_enabled: bool = False
+    social_download_networks: frozenset[str] | None = None
+
+    @property
+    def selected_social_networks(self) -> frozenset[str]:
+        if self.social_download_networks is None:
+            return ALL_SOCIAL_NETWORKS
+        return self.social_download_networks
+
+    def allows_social_download(self, network: str) -> bool:
+        return self.social_downloads_enabled and network in self.selected_social_networks
+
+
+@dataclass(frozen=True)
+class CachedSocialPost:
+    text: str
+    media: tuple[tuple[bool, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -344,6 +364,20 @@ class Database:
             )
             _ensure_column(conn, "chat_settings", "announcements_enabled", "INTEGER NOT NULL DEFAULT 1")
             _ensure_column(conn, "chat_settings", "social_downloads_enabled", "INTEGER NOT NULL DEFAULT 0")
+            _ensure_column(conn, "chat_settings", "social_download_networks", "TEXT")
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS social_post_cache (
+                    bot_id INTEGER NOT NULL,
+                    url TEXT NOT NULL,
+                    text TEXT NOT NULL,
+                    media TEXT NOT NULL,
+                    expires_at REAL NOT NULL,
+                    PRIMARY KEY (bot_id, url)
+                )
+                """
+            )
+            conn.execute("CREATE INDEX IF NOT EXISTS social_post_cache_expiry ON social_post_cache (expires_at)")
             conn.execute(
                 """CREATE TABLE IF NOT EXISTS payment_language_preferences (
                     user_id TEXT PRIMARY KEY,
@@ -1267,16 +1301,18 @@ class Database:
                 (chat_id,),
             )
             row = conn.execute(
-                "SELECT chat_id, language, announcements_enabled, social_downloads_enabled "
+                "SELECT chat_id, language, announcements_enabled, social_downloads_enabled, social_download_networks "
                 "FROM chat_settings WHERE chat_id = ?",
                 (chat_id,),
             ).fetchone()
 
+        networks = row["social_download_networks"]
         return ChatSettings(
             chat_id=row["chat_id"],
             language=row["language"],
             announcements_enabled=bool(row["announcements_enabled"]),
             social_downloads_enabled=bool(row["social_downloads_enabled"]),
+            social_download_networks=None if networks is None else frozenset(networks.split()),
         )
 
     def set_social_downloads_enabled(self, chat_id: str, enabled: bool) -> None:
@@ -1287,6 +1323,40 @@ class Database:
                 "ON CONFLICT(chat_id) DO UPDATE SET "
                 "social_downloads_enabled = excluded.social_downloads_enabled, updated_at = CURRENT_TIMESTAMP",
                 (chat_id, int(enabled)),
+            )
+
+    def set_social_download_networks(self, chat_id: str, networks: frozenset[str] | None) -> None:
+        chat_id = self.resolve_chat_id(chat_id)
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO chat_settings (chat_id, social_download_networks) VALUES (?, ?) "
+                "ON CONFLICT(chat_id) DO UPDATE SET "
+                "social_download_networks = excluded.social_download_networks, updated_at = CURRENT_TIMESTAMP",
+                (chat_id, None if networks is None else " ".join(sorted(networks))),
+            )
+
+    def get_cached_social_post(self, bot_id: int, url: str) -> CachedSocialPost | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT text, media FROM social_post_cache WHERE bot_id = ? AND url = ? AND expires_at > ?",
+                (bot_id, url, time()),
+            ).fetchone()
+        if row is None:
+            return None
+        return CachedSocialPost(row["text"], tuple((video, file_id) for video, file_id in json.loads(row["media"])))
+
+    def save_cached_social_post(self, bot_id: int, url: str, post: CachedSocialPost) -> None:
+        now = time()
+        with self._connect() as conn:
+            conn.execute("DELETE FROM social_post_cache WHERE expires_at <= ?", (now,))
+            conn.execute(
+                """
+                INSERT INTO social_post_cache (bot_id, url, text, media, expires_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(bot_id, url) DO UPDATE SET
+                    text = excluded.text, media = excluded.media, expires_at = excluded.expires_at
+                """,
+                (bot_id, url, post.text, json.dumps(post.media), now + SOCIAL_CACHE_TTL_SECONDS),
             )
 
     def get_payment_language(self, user_id: str, default: str) -> str:

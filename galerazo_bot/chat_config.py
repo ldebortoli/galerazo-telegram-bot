@@ -5,8 +5,10 @@ from hashlib import sha256
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
+from .database import ChatSettings
 from .i18n import t
 from .language_catalogs import LANGUAGE_NAMES, LANGUAGE_OPTIONS
+from .social_links import SOCIAL_NETWORKS
 
 
 CONFIG_PREFIX = "config"
@@ -112,8 +114,18 @@ def build_announcements_menu(enabled: bool, language: str) -> InlineKeyboardMark
     return _build_toggle_menu("setannouncements", enabled, language, "main")
 
 
-def build_social_menu(enabled: bool, language: str) -> InlineKeyboardMarkup:
-    return _build_toggle_menu("social", enabled, language, "main")
+def build_social_menu(settings: ChatSettings) -> InlineKeyboardMarkup:
+    language = settings.language
+    rows = [_toggle_row("social", settings.social_downloads_enabled, language)]
+    if settings.social_downloads_enabled:
+        states = [("all", t(language, "social.all"), settings.social_download_networks is None)]
+        states.extend((key, label, key in settings.selected_social_networks) for key, label in SOCIAL_NETWORKS.items())
+        rows.extend([
+            InlineKeyboardButton(f"{'✅' if checked else '❌'} {label}",
+                                 callback_data=f"{CONFIG_PREFIX}:social:{key}:{int(not checked)}"),
+        ] for key, label, checked in states)
+    rows.append(_navigation_row(language, f"{CONFIG_PREFIX}:main"))
+    return InlineKeyboardMarkup(rows)
 
 
 def build_command_groups_menu(language: str) -> InlineKeyboardMarkup:
@@ -131,20 +143,17 @@ def build_command_group_menu(command_group: str, enabled: bool, language: str) -
 
 def _build_toggle_menu(action: str, enabled: bool, language: str, back: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
-        [
-            [
-                InlineKeyboardButton(
-                    _selected_label(t(language, "config.yes"), enabled),
-                    callback_data=f"{CONFIG_PREFIX}:{action}:1",
-                ),
-                InlineKeyboardButton(
-                    _selected_label(t(language, "config.no"), not enabled),
-                    callback_data=f"{CONFIG_PREFIX}:{action}:0",
-                ),
-            ],
-            _navigation_row(language, f"{CONFIG_PREFIX}:{back}"),
-        ]
+        [_toggle_row(action, enabled, language), _navigation_row(language, f"{CONFIG_PREFIX}:{back}")]
     )
+
+
+def _toggle_row(action: str, enabled: bool, language: str) -> list[InlineKeyboardButton]:
+    return [
+        InlineKeyboardButton(_selected_label(t(language, "config.yes"), enabled),
+                             callback_data=f"{CONFIG_PREFIX}:{action}:1"),
+        InlineKeyboardButton(_selected_label(t(language, "config.no"), not enabled),
+                             callback_data=f"{CONFIG_PREFIX}:{action}:0"),
+    ]
 
 
 def build_hisopo_menu(enabled: bool, intensity_percent: int, language: str) -> InlineKeyboardMarkup:
