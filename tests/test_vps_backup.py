@@ -78,18 +78,30 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.transport = SimpleNamespace(
             connect=AsyncMock(), sign_in=AsyncMock(return_value=SimpleNamespace(id=9, bot=True)),
             get_input_entity=AsyncMock(return_value='authorized-peer'),
-            send_file=AsyncMock(return_value=SimpleNamespace(id=123, document=SimpleNamespace(size=self.path.stat().st_size))),
-            get_messages=AsyncMock(return_value='previous-message'),
+            send_file=AsyncMock(return_value=SimpleNamespace(id=123, reply_to=SimpleNamespace(forum_topic=True,reply_to_top_id=None,reply_to_msg_id=1349), document=SimpleNamespace(size=self.path.stat().st_size))),
+            get_messages=AsyncMock(return_value=SimpleNamespace(reply_to=SimpleNamespace(forum_topic=True,reply_to_top_id=None,reply_to_msg_id=1349))),
             download_media=AsyncMock(side_effect=download), disconnect=AsyncMock(),
         )
 
     async def send(self, **kwargs):
         return await deliver(self.path, self.identity, self.receipt, api=self.api, transport=self.transport, **kwargs)
 
+    async def test_topic_guard_checks_id_before_restore_and_does_not_duplicate(self):
+        from galerazo_bot.telegram_bot import _log_topic
+        self.assertEqual(_log_topic("-1004440313456"), {"message_thread_id": 1349})
+        self.assertEqual(_log_topic(10), {})
+        self.transport.send_file.return_value.reply_to.reply_to_top_id = 1357
+        with self.assertRaisesRegex(ValueError, "topic"):
+            await self.send()
+        self.transport.download_media.assert_not_awaited()
+        self.assertTrue((await self.send())["verified"])
+        self.transport.send_file.assert_awaited_once()
+
     async def test_round_trip_restores_backup_and_records_receipt_without_secrets(self):
         result = await self.send()
         self.assertTrue(result['verified'])
         self.assertEqual(result['messageId'], 123)
+        self.assertEqual(self.transport.send_file.await_args.kwargs['reply_to'], 1349)
         self.assertEqual(result['sha256'], hashlib.sha256(self.path.read_bytes()).hexdigest())
         saved = json.loads(self.receipt.read_text())
         self.assertEqual(saved, result)

@@ -88,15 +88,18 @@ async def deliver(path: Path, identity: BackupIdentity, receipt_path: Path, *, a
             receipt = previous
         else:
             message = await transport.send_file(
-                peer, str(path), force_document=True, file_size=size, parse_mode=None,
+                peer, str(path), reply_to=1349, force_document=True, file_size=size, parse_mode=None,
                 caption=f'Database backup: {path.name}\nSHA-256: {digest}',
             )
             if message.document.size != size:
                 raise ValueError('Telegram receipt size differs from the uploaded artifact.')
-            receipt = {'chatId': LOG_CHAT_ID, 'messageId': message.id, 'filename': path.name,
+            receipt = {'chatId': LOG_CHAT_ID, 'threadId': 1349, 'messageId': message.id, 'filename': path.name,
                        'sizeBytes': size, 'sha256': digest, 'verified': False}
             # Save confirmed upload before the download so retries do not resend it.
             save_receipt(receipt_path, receipt)
+        header = message.reply_to
+        if not header or not header.forum_topic or (header.reply_to_top_id or header.reply_to_msg_id) != 1349:
+            raise ValueError('Unexpected backup topic.')
         await transport.download_media(message, file=str(restore))
         if checksum(restore) != digest:
             raise ValueError('Downloaded backup hash differs from the source.')

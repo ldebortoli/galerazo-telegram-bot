@@ -3189,7 +3189,7 @@ async def _send_log_document(
 ) -> bool:
     async def send_document() -> None:
         await bot.send_document(
-            chat_id=_parse_chat_id(log_chat_id),
+            chat_id=_parse_chat_id(log_chat_id), **_log_topic(log_chat_id),
             document=BytesIO(payload),
             filename=filename,
             read_timeout=TELEGRAM_DOCUMENT_TIMEOUT_SECONDS,
@@ -3204,6 +3204,10 @@ async def _send_log_document(
         logger.warning("No pude enviar el TXT de un error al canal de logging: %s", exc)
         return False
     return True
+
+
+def _log_topic(chat_id: str | int) -> dict[str, int]:
+    return {"message_thread_id": 1349} if str(chat_id) == "-1004440313456" else {}
 
 
 async def _send_log_event(bot: Bot, log_chat_id: str | None, text: str) -> bool:
@@ -3223,11 +3227,11 @@ async def _send_log_text_with_truncation(
     try:
         was_truncated = len(text) > TELEGRAM_MESSAGE_LIMIT_CHARS
         await bot.send_message(
-            chat_id=_parse_chat_id(log_chat_id),
+            chat_id=_parse_chat_id(log_chat_id), **_log_topic(log_chat_id),
             text=text[:TELEGRAM_MESSAGE_LIMIT_CHARS],
         )
         if was_truncated and truncation_notice:
-            await bot.send_message(chat_id=_parse_chat_id(log_chat_id), text=truncation_notice)
+            await bot.send_message(chat_id=_parse_chat_id(log_chat_id), **_log_topic(log_chat_id), text=truncation_notice)
         save_logging_status(True, "Canal de logging accesible.")
     except (TelegramError, ValueError) as exc:
         logger.warning("No pude enviar evento al canal de logging: %s", exc)
@@ -3253,7 +3257,7 @@ async def _send_announcement(
     try:
         was_truncated = len(text) > TELEGRAM_MESSAGE_LIMIT_CHARS
         await bot.send_message(
-            chat_id=_parse_chat_id(announcements_chat_id),
+            chat_id=_parse_chat_id(announcements_chat_id), **_log_topic(announcements_chat_id),
             text=text[:TELEGRAM_MESSAGE_LIMIT_CHARS],
             link_preview_options=DISABLED_LINK_PREVIEW_OPTIONS,
         )
@@ -3289,7 +3293,7 @@ async def _broadcast_announcement(
             continue
         try:
             await bot.send_message(
-                chat_id=_parse_chat_id(chat.chat_id),
+                chat_id=_parse_chat_id(chat.chat_id), **_log_topic(chat.chat_id),
                 text=format_announcement(text, settings.language),
                 link_preview_options=DISABLED_LINK_PREVIEW_OPTIONS,
             )
@@ -3308,7 +3312,7 @@ async def _broadcast_announcement(
         channel_language = _chat_language(db, announcement_chat_id)
         try:
             await bot.send_message(
-                chat_id=_parse_chat_id(announcement_chat_id),
+                chat_id=_parse_chat_id(announcement_chat_id), **_log_topic(announcement_chat_id),
                 text=format_announcement(text, channel_language),
                 link_preview_options=DISABLED_LINK_PREVIEW_OPTIONS,
             )
