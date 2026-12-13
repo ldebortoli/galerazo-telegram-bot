@@ -127,7 +127,7 @@ def notify_release(event: str, encoded_detail: str | None = None) -> dict[str, A
     _telegram_json(
         "sendMessage",
         _token(),
-        {"chat_id": chat_id, "text": message},
+        {"chat_id": chat_id, "text": message, **({"message_thread_id": "1357"} if chat_id == "-1004440313456" else {})},
     )
     return {"notified": True, "event": event}
 
@@ -486,7 +486,7 @@ def moderate_trigger(trigger_id: str, action: str) -> dict[str, Any]:
     announcement_sent = False
     errors: list[str] = []
     try:
-        _telegram_json("sendMessage", _token(), {"chat_id": chat_id, "text": warning})
+        _telegram_json("sendMessage", _token(), {"chat_id": chat_id, "text": warning, **({"message_thread_id": "1357"} if chat_id == "-1004440313456" else {})})
         announcement_sent = True
     except Exception as exc:
         errors.append(TOKEN_PATTERN.sub("[TELEGRAM_TOKEN_OCULTO]", str(exc))[:300])

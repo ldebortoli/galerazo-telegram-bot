@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.84.4] - 2026-12-13
+
+- Separar los registros y las copias de Galerazo Bot de los avisos de Bot Control Center en los temas de Telegram del equipo.
+
 ## [0.84.3] - 2026-12-11
 
 - Compartir la caché entre enlaces normales, cortos y Shorts de YouTube con el mismo ID, conservando las entradas anteriores.

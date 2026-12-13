@@ -130,6 +130,7 @@ class BotControlContractTests(unittest.TestCase):
         method, _token, fields = telegram.call_args.args
         self.assertEqual(method, "sendMessage")
         self.assertEqual(fields["chat_id"], "-1004440313456")
+        self.assertEqual(fields["message_thread_id"], "1357")
         self.assertIn("terminé", fields["text"])
 
     def test_failed_release_notification_includes_a_bounded_sanitized_detail(self) -> None:
