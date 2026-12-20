@@ -586,16 +586,25 @@ En `/config`, elegí **Juegos gratis** y tocá **Sí**. También podés abrir el
 
 El bot consulta una vez por hora [FreeSteamGames.now](https://www.freesteamgames.now/feeds/) para todos los grupos juntos. Si nadie activó los avisos, omite la consulta. Incluye juegos de PC de Steam, Epic Games Store y GOG que pasan de pagos a gratis por tiempo limitado y que podés conservar. Descarta pruebas, fines de semana gratis y DLC. La fuente [verifica las tiendas de EE. UU.](https://www.freesteamgames.now/how-we-verify/). Revisá la disponibilidad y el precio en tu país antes de reclamar el juego.
 
-Cada comando agrega una frase. Podés guardar hasta 12 de 64 caracteres cada una.
+En **Filtros** podés elegir Steam, Epic Games Store y GOG por separado, fijar un precio habitual mínimo en dólares y elegir los mínimos de reseñas de Steam. Al principio están seleccionadas las tres tiendas y los mínimos son cero. Si desmarcás todas las tiendas, no llega ningún juego. Los cambios se guardan para ese grupo sin activar los avisos.
+
+Podés usar los botones o escribir los dos mínimos de reseñas en un mismo mensaje. Para incluir o excluir texto, agregá una frase por mensaje. Hay lugar para 12 frases de hasta 64 caracteres cada una.
 
 | Comando | Efecto |
 | --- | --- |
 | `/juegosgratis + Steam` | Incluye títulos o tiendas que contengan Steam. |
 | `/juegosgratis + Epic Games` | También incluye los que contengan Epic Games. |
 | `/juegosgratis - Simulator` | Excluye cualquier coincidencia con Simulator, incluso en esas tiendas. |
+| `/juegosgratis 70% 100` | Pide al menos 100 reseñas de Steam y un 70 % de opiniones positivas. |
+| `/juegosgratis 85% 500` | Cambia los mínimos a 85 % y 500 reseñas. |
+| `/juegosgratis 0% 0` | Desactiva ambos mínimos de reseñas. Conserva las demás opciones. |
 | `/juegosgratis` | Muestra los filtros. Para quitar uno, tocá la cruz con su número. |
 
-Si no agregás inclusiones, pasan todas las ofertas que cumplan los demás filtros. El bot busca texto literal en el título o la tienda, sin distinguir mayúsculas y minúsculas. Si elegís un precio habitual mínimo, deja afuera los juegos de menor precio y los que no tienen precio informado. Elegí cero para desactivar ese filtro.
+Si no agregás inclusiones, pasan todas las ofertas que cumplan los demás filtros. El bot busca texto literal en el título o la tienda, sin distinguir mayúsculas y minúsculas. Podés indicar del 0 al 100 % y de 0 a 999999 reseñas. Un cero desactiva ese mínimo.
+
+Las [reseñas de Steam](https://partner.steamgames.com/doc/webapi/IUserReviewsService) incluyen todos los idiomas y tipos de compra. Para juegos de Epic o GOG se usa la referencia de Steam sólo si la búsqueda devuelve una única coincidencia exacta con el título. Si a una promoción de Epic le falta el precio y un grupo lo necesita, el bot busca la misma oferta en [GamerPower](https://www.gamerpower.com/). Las consultas adicionales se comparten entre grupos.
+
+Si falta un dato necesario para un mínimo, el juego queda afuera salvo que elijas **Aceptar datos faltantes**. Un precio o puntaje conocido inferior al mínimo siempre descarta el juego. Por ejemplo, cero reseñas confirmadas no alcanza para un mínimo de 100. Si falla una consulta y el grupo exige ese dato, se vuelve a intentar en la próxima revisión mientras la oferta siga vigente.
 
 El primer control corre un minuto después de iniciar el bot. El grupo recibe sólo promociones que empezaron desde su última activación y siguen vigentes. Cada mensaje reúne hasta cinco juegos con enlace a la tienda y vencimiento en UTC. Si Telegram rechaza el mensaje, el bot puede volver a intentarlo en la próxima revisión. Si se pierde la confirmación de entrega, evita repetir el envío. Los filtros y los registros de entrega se guardan en SQLite y se trasladan al convertir el grupo en supergrupo.
 

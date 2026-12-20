@@ -7,7 +7,7 @@ import os
 import secrets
 import sys
 import traceback
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
@@ -75,7 +75,9 @@ from .database import Database, HisopoMessageCleanup, HisopoSchedule, HisopoSpaw
 from .command_handlers.config import handle_social_menu
 from .command_handlers.free_games import handle_free_games_menu, send_free_games_menu
 from .free_games import FreeGamesStore, announcement as free_games_announcement
-from .free_games_feed import FeedError, fetch_offers
+from .free_games_feed import FeedError, Offer, fetch_offers
+from .free_games_prices import enrich_prices
+from .free_games_reviews import enrich_reviews
 from .command_handlers.galerazas import (
     ARGENTINA_TIMEZONE as _ARGENTINA_TIMEZONE,
     galeraza_game_date as _galeraza_game_date,
@@ -355,6 +357,30 @@ async def _club_rewards_job(context: ContextTypes.DEFAULT_TYPE) -> None:
     context.application.bot_data["db"].reconcile_club_rewards()
 
 
+async def _complete_free_game_offers(store: FreeGamesStore, offers: list[Offer]) -> list[Offer]:
+    prices, reviews = store.lookup_needs(offers)
+    if prices:
+        # Check uniqueness against the entire snapshot, including already priced games.
+        offers = await enrich_prices(offers)
+        _, reviews = store.lookup_needs(offers)
+    # Keep unrequested data pending if an admin enables a new threshold mid-poll.
+    by_key = {
+        game.key: replace(
+            game,
+            price_unavailable=game.price_unavailable or (
+                not prices and game.store == "Epic Games Store" and game.price_cents is None
+            ),
+            reviews_unavailable=game.key not in reviews,
+        )
+        for game in offers
+    }
+    if reviews:
+        needed = (game for key, game in by_key.items() if key in reviews)
+        updated = await enrich_reviews(sorted(needed, key=lambda game: game.end))
+        by_key.update((game.key, game) for game in updated)
+    return list(by_key.values())
+
+
 async def _free_games_job(context: ContextTypes.DEFAULT_TYPE) -> None:
     db = context.application.bot_data["db"]
     store = FreeGamesStore(db)
@@ -362,7 +388,7 @@ async def _free_games_job(context: ContextTypes.DEFAULT_TYPE) -> None:
     if not subscribers:
         return
     try:
-        offers = await fetch_offers()
+        offers = await _complete_free_game_offers(store, await fetch_offers())
     except FeedError as exc:
         logger.warning("No pude consultar los juegos gratis: %s", exc)
         return

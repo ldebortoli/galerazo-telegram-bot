@@ -8,7 +8,14 @@
     "free_games.term": "Texto",
     "free_games.until": "Hasta",
     "free_games.rules": "Si agregás frases con +, el título o la tienda tiene que contener al menos una. Si coincide con una frase de la lista de exclusión, el juego queda afuera.",
-    "free_games.price": "Precio habitual mínimo"
+    "free_games.price": "Precio habitual mínimo",
+    "free_games.stores": "Tiendas",
+    "free_games.positive": "Reseñas positivas",
+    "free_games.reviews": "Cantidad de reseñas",
+    "free_games.unknown": "Aceptar datos faltantes",
+    "free_games.filters": "Filtros",
+    "free_games.minimum": "Mínimo",
+    "free_games.missing_rule": "Si falta un precio o una valoración, podés dejar pasar el juego. Se siguen aplicando los demás filtros."
   },
   "es_ES": {
     "free_games.title": "Juegos gratis",
@@ -19,7 +26,14 @@
     "free_games.term": "Texto",
     "free_games.until": "Hasta",
     "free_games.rules": "Si añades frases con +, el título o la tienda debe contener al menos una. Las exclusiones tienen prioridad.",
-    "free_games.price": "Precio habitual mínimo"
+    "free_games.price": "Precio habitual mínimo",
+    "free_games.stores": "Tiendas",
+    "free_games.positive": "Reseñas positivas",
+    "free_games.reviews": "Número de reseñas",
+    "free_games.unknown": "Aceptar datos incompletos",
+    "free_games.filters": "Filtros",
+    "free_games.minimum": "Mínimo",
+    "free_games.missing_rule": "Si falta el precio o la valoración, puedes aceptar el juego. Los demás filtros se siguen aplicando."
   },
   "en": {
     "free_games.title": "Free games",
@@ -30,7 +44,14 @@
     "free_games.term": "Text",
     "free_games.until": "Until",
     "free_games.rules": "If you add terms with +, the title or store must contain at least one. An excluded term always blocks the game.",
-    "free_games.price": "Minimum regular price"
+    "free_games.price": "Minimum regular price",
+    "free_games.stores": "Stores",
+    "free_games.positive": "Positive reviews",
+    "free_games.reviews": "Review count",
+    "free_games.unknown": "Allow missing data",
+    "free_games.filters": "Filters",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "You can allow games with no price or rating listed. All other filters still apply."
   },
   "ru": {
     "free_games.title": "Бесплатные игры",
@@ -41,7 +62,14 @@
     "free_games.term": "Текст",
     "free_games.until": "До",
     "free_games.rules": "Достаточно совпадения с одним из включённых условий. Исключения важнее.",
-    "free_games.price": "Минимальная обычная цена"
+    "free_games.price": "Минимальная обычная цена",
+    "free_games.stores": "Магазины",
+    "free_games.positive": "Положительные отзывы",
+    "free_games.reviews": "Число отзывов",
+    "free_games.unknown": "Принимать неполные данные",
+    "free_games.filters": "Фильтры",
+    "free_games.minimum": "Минимум",
+    "free_games.missing_rule": "Можно разрешить игры без цены или рейтинга. Остальные фильтры продолжат действовать."
   },
   "la": {
     "free_games.title": "Ludi gratuiti",
@@ -52,7 +80,14 @@
     "free_games.term": "Verba",
     "free_games.until": "Usque ad",
     "free_games.rules": "Unum verbum ex iis quae admittuntur sufficit. Quae excluduntur praevalent.",
-    "free_games.price": "Pretium solitum minimum"
+    "free_games.price": "Pretium solitum minimum",
+    "free_games.stores": "Tabernae",
+    "free_games.positive": "Iudicia bona",
+    "free_games.reviews": "Numerus iudiciorum",
+    "free_games.unknown": "Data manca admitte",
+    "free_games.filters": "Filtra",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Si pretium aut iudicium deest, ludum admittere potes. Cetera filtra adhuc valent."
   },
   "ja": {
     "free_games.title": "無料ゲーム",
@@ -63,7 +98,14 @@
     "free_games.term": "テキスト",
     "free_games.until": "期限",
     "free_games.rules": "含める条件のいずれかに一致すれば対象です。除外条件が優先されます。",
-    "free_games.price": "通常価格の下限"
+    "free_games.price": "通常価格の下限",
+    "free_games.stores": "ストア",
+    "free_games.positive": "好評のレビュー",
+    "free_games.reviews": "レビュー数",
+    "free_games.unknown": "情報不足でも許可",
+    "free_games.filters": "フィルター",
+    "free_games.minimum": "下限",
+    "free_games.missing_rule": "価格や評価が不明でもゲームを表示できます。他のフィルターは引き続き適用されます。"
   },
   "it": {
     "free_games.title": "Giochi gratis",
@@ -74,7 +116,14 @@
     "free_games.term": "Testo",
     "free_games.until": "Fino al",
     "free_games.rules": "Basta una corrispondenza tra i termini da includere. Le esclusioni hanno la precedenza.",
-    "free_games.price": "Prezzo normale minimo"
+    "free_games.price": "Prezzo normale minimo",
+    "free_games.stores": "Negozi",
+    "free_games.positive": "Recensioni positive",
+    "free_games.reviews": "Numero di recensioni",
+    "free_games.unknown": "Accetta dati incompleti",
+    "free_games.filters": "Filtri",
+    "free_games.minimum": "Minimo",
+    "free_games.missing_rule": "Puoi accettare i giochi senza prezzo o valutazione. Gli altri filtri restano attivi."
   },
   "fr": {
     "free_games.title": "Jeux gratuits",
@@ -85,7 +134,14 @@
     "free_games.term": "Texte",
     "free_games.until": "Jusqu’au",
     "free_games.rules": "Un seul terme à inclure suffit. Les exclusions sont prioritaires.",
-    "free_games.price": "Prix habituel minimum"
+    "free_games.price": "Prix habituel minimum",
+    "free_games.stores": "Boutiques",
+    "free_games.positive": "Avis positifs",
+    "free_games.reviews": "Nombre d’avis",
+    "free_games.unknown": "Accepter les données partielles",
+    "free_games.filters": "Filtres",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Tu peux accepter les jeux sans prix ou sans note. Les autres filtres restent actifs."
   },
   "de": {
     "free_games.title": "Kostenlose Spiele",
@@ -96,7 +152,14 @@
     "free_games.term": "Text",
     "free_games.until": "Bis",
     "free_games.rules": "Ein passender Suchbegriff genügt. Ausschlüsse haben Vorrang.",
-    "free_games.price": "Mindestwert des regulären Preises"
+    "free_games.price": "Regulärer Mindestpreis",
+    "free_games.stores": "Shops",
+    "free_games.positive": "Positive Rezensionen",
+    "free_games.reviews": "Anzahl der Rezensionen",
+    "free_games.unknown": "Fehlende Angaben zulassen",
+    "free_games.filters": "Filter",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Du kannst Spiele ohne Preisangabe oder Bewertung zulassen. Die übrigen Filter gelten weiterhin."
   },
   "nl": {
     "free_games.title": "Gratis spellen",
@@ -107,7 +170,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Tot",
     "free_games.rules": "Eén overeenkomst met een opgenomen term is genoeg. Uitsluitingen gaan voor.",
-    "free_games.price": "Minimale normale prijs"
+    "free_games.price": "Minimale normale prijs",
+    "free_games.stores": "Winkels",
+    "free_games.positive": "Positieve recensies",
+    "free_games.reviews": "Aantal recensies",
+    "free_games.unknown": "Onvolledige data toestaan",
+    "free_games.filters": "Filters",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Je kunt spellen zonder prijs of beoordeling toelaten. De andere filters blijven actief."
   },
   "zh_Hans": {
     "free_games.title": "免费游戏",
@@ -118,7 +188,14 @@
     "free_games.term": "文本",
     "free_games.until": "截止时间",
     "free_games.rules": "匹配任一包含词即可。排除词优先。",
-    "free_games.price": "原价下限"
+    "free_games.price": "原价下限",
+    "free_games.stores": "商店",
+    "free_games.positive": "好评",
+    "free_games.reviews": "评测数量",
+    "free_games.unknown": "允许数据缺失",
+    "free_games.filters": "筛选条件",
+    "free_games.minimum": "最低值",
+    "free_games.missing_rule": "可以放行未标明价格或评分的游戏。其他筛选条件仍然适用。"
   },
   "zh_Hant": {
     "free_games.title": "免費遊戲",
@@ -129,7 +206,14 @@
     "free_games.term": "文字",
     "free_games.until": "截止時間",
     "free_games.rules": "只要符合任一包含條件即可。排除條件優先。",
-    "free_games.price": "原價下限"
+    "free_games.price": "原價下限",
+    "free_games.stores": "商店",
+    "free_games.positive": "好評",
+    "free_games.reviews": "評論數量",
+    "free_games.unknown": "允許資料不全",
+    "free_games.filters": "篩選條件",
+    "free_games.minimum": "最低值",
+    "free_games.missing_rule": "可接受缺少價格或評分的遊戲。其他篩選條件仍然適用。"
   },
   "pt_BR": {
     "free_games.title": "Jogos grátis",
@@ -140,7 +224,14 @@
     "free_games.term": "Texto",
     "free_games.until": "Até",
     "free_games.rules": "Basta encontrar um dos termos incluídos. As exclusões têm prioridade.",
-    "free_games.price": "Preço normal mínimo"
+    "free_games.price": "Preço normal mínimo",
+    "free_games.stores": "Lojas",
+    "free_games.positive": "Avaliações positivas",
+    "free_games.reviews": "Total de avaliações",
+    "free_games.unknown": "Aceitar dados incompletos",
+    "free_games.filters": "Filtros",
+    "free_games.minimum": "Mínimo",
+    "free_games.missing_rule": "Você pode aceitar jogos sem preço ou nota. Os outros filtros continuam valendo."
   },
   "pt_PT": {
     "free_games.title": "Jogos gratuitos",
@@ -151,7 +242,14 @@
     "free_games.term": "Texto",
     "free_games.until": "Até",
     "free_games.rules": "Basta que corresponda a um dos termos incluídos. As exclusões têm prioridade.",
-    "free_games.price": "Preço normal mínimo"
+    "free_games.price": "Preço normal mínimo",
+    "free_games.stores": "Lojas",
+    "free_games.positive": "Análises positivas",
+    "free_games.reviews": "Número de análises",
+    "free_games.unknown": "Aceitar dados em falta",
+    "free_games.filters": "Filtros",
+    "free_games.minimum": "Mínimo",
+    "free_games.missing_rule": "Podes aceitar jogos sem preço ou classificação. Os restantes filtros continuam ativos."
   },
   "ca": {
     "free_games.title": "Jocs gratuïts",
@@ -162,7 +260,14 @@
     "free_games.term": "Text",
     "free_games.until": "Fins al",
     "free_games.rules": "N’hi ha prou que coincideixi un dels termes inclosos. Les exclusions tenen prioritat.",
-    "free_games.price": "Preu habitual mínim"
+    "free_games.price": "Preu habitual mínim",
+    "free_games.stores": "Botigues",
+    "free_games.positive": "Ressenyes positives",
+    "free_games.reviews": "Nombre de ressenyes",
+    "free_games.unknown": "Accepta dades incompletes",
+    "free_games.filters": "Filtres",
+    "free_games.minimum": "Mínim",
+    "free_games.missing_rule": "Pots acceptar jocs sense preu o valoració. Els altres filtres es continuen aplicant."
   },
   "eu": {
     "free_games.title": "Doako jokoak",
@@ -173,7 +278,14 @@
     "free_games.term": "Testua",
     "free_games.until": "Amaiera",
     "free_games.rules": "Sartutako terminoetako bat bat etortzea nahikoa da. Bazterketek dute lehentasuna.",
-    "free_games.price": "Ohiko gutxieneko prezioa"
+    "free_games.price": "Ohiko gutxieneko prezioa",
+    "free_games.stores": "Dendak",
+    "free_games.positive": "Iritzi positiboak",
+    "free_games.reviews": "Iritzi kopurua",
+    "free_games.unknown": "Onartu datuak falta badira",
+    "free_games.filters": "Iragazkiak",
+    "free_games.minimum": "Gutxienekoa",
+    "free_games.missing_rule": "Preziorik edo baloraziorik gabeko jokoak onar ditzakezu. Gainerako iragazkiek indarrean jarraituko dute."
   },
   "gn": {
     "free_games.title": "Ñembosarái reigua",
@@ -184,7 +296,14 @@
     "free_games.term": "Jehaipy",
     "free_games.until": "Peve",
     "free_games.rules": "Peteĩ ñe'ẽ remoingéva ojoajúramo ovaléma. Umi remboykéva oñemotenonde.",
-    "free_games.price": "Hepy jepigua michĩvéva"
+    "free_games.price": "Hepy jepigua michĩvéva",
+    "free_games.stores": "Ñemuha",
+    "free_games.positive": "Ñe'ẽporã",
+    "free_games.reviews": "Mboy ñe'ẽ pa",
+    "free_games.unknown": "Emoneĩ mba'ekuaarã ofaltáva",
+    "free_games.filters": "Ñembogua",
+    "free_games.minimum": "Michĩvéva",
+    "free_games.missing_rule": "Ndaipóriramo hepy térã ijehepyme'ẽ, ikatu remoneĩ pe ñembosarái. Umi ambue ñembogua omba'apo gueteri."
   },
   "quz": {
     "free_games.title": "Qullqinnaq pukllaykuna",
@@ -195,7 +314,14 @@
     "free_games.term": "Qillqa",
     "free_games.until": "Tukukuynin",
     "free_games.rules": "Yapasqa simikunamanta huknin tupaqtinmi aypan. Hawapi saqisqakuna ñawpaqmi kanku.",
-    "free_games.price": "Aswan pisi sapa kuti chanin"
+    "free_games.price": "Aswan pisi sapa kuti chanin",
+    "free_games.stores": "Qhatukuna",
+    "free_games.positive": "Allin rimaykuna",
+    "free_games.reviews": "Hayk'a rimaykuna",
+    "free_games.unknown": "Willay pisiptin chaskiy",
+    "free_games.filters": "Suysunakuna",
+    "free_games.minimum": "Aswan pisi",
+    "free_games.missing_rule": "Chanin utaq chaninchaynin mana kaptinpas pukllayta chaskiwaq. Wak suysunakunaqa llamk'achkallanku."
   },
   "cmn-Hans": {
     "free_games.title": "免费游戏",
@@ -206,7 +332,14 @@
     "free_games.term": "文字",
     "free_games.until": "截止时间",
     "free_games.rules": "匹配任意一个包含词即可。排除词优先。",
-    "free_games.price": "原价下限"
+    "free_games.price": "原价下限",
+    "free_games.stores": "商店",
+    "free_games.positive": "好评",
+    "free_games.reviews": "评论总数",
+    "free_games.unknown": "允许信息不全",
+    "free_games.filters": "筛选条件",
+    "free_games.minimum": "最低值",
+    "free_games.missing_rule": "如果没有价格或评分，仍可允许发布该游戏。其他筛选条件照常生效。"
   },
   "yue-Hant": {
     "free_games.title": "免費遊戲",
@@ -217,7 +350,14 @@
     "free_games.term": "文字",
     "free_games.until": "截止時間",
     "free_games.rules": "符合其中一個包括條件就得。排除條件優先。",
-    "free_games.price": "原價下限"
+    "free_games.price": "原價下限",
+    "free_games.stores": "商店",
+    "free_games.positive": "好評",
+    "free_games.reviews": "評論數目",
+    "free_games.unknown": "接受資料唔齊",
+    "free_games.filters": "篩選條件",
+    "free_games.minimum": "最低值",
+    "free_games.missing_rule": "冇價錢或者評分都可以接受隻遊戲。其他篩選條件照樣生效。"
   },
   "ach": {
     "free_games.title": "Tuku me nono",
@@ -228,7 +368,14 @@
     "free_games.term": "Coc",
     "free_games.until": "Naka",
     "free_games.rules": "Lok acel ma rwate i kin ma kimedo romo. Ma kikwanyo aye kwongo.",
-    "free_games.price": "Wel ma kitiyo kwede ma piny loyo"
+    "free_games.price": "Wel me nino ducu ma piny",
+    "free_games.stores": "Dukan",
+    "free_games.positive": "Tam mabeco",
+    "free_games.reviews": "Wel tam",
+    "free_games.unknown": "Ye lok ma pe opong",
+    "free_games.filters": "Yero",
+    "free_games.minimum": "Ma piny loyo",
+    "free_games.missing_rule": "Iromo ye tuku ka wel ki nyo cawa me pimo pe tye. Yero mukene mede ki tic."
   },
   "af": {
     "free_games.title": "Gratis speletjies",
@@ -239,7 +386,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Tot",
     "free_games.rules": "Net een ingeslote term hoef te pas. Uitsluitings kry voorrang.",
-    "free_games.price": "Minimum gewone prys"
+    "free_games.price": "Minimum gewone prys",
+    "free_games.stores": "Winkels",
+    "free_games.positive": "Positiewe resensies",
+    "free_games.reviews": "Aantal resensies",
+    "free_games.unknown": "Laat ontbrekende data toe",
+    "free_games.filters": "Filters",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Jy kan speletjies sonder ’n prys of gradering toelaat. Die ander filters bly van krag."
   },
   "sq": {
     "free_games.title": "Lojëra falas",
@@ -250,7 +404,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Deri më",
     "free_games.rules": "Mjafton të përputhet një nga termat e përfshirë. Përjashtimet kanë përparësi.",
-    "free_games.price": "Çmimi i zakonshëm minimal"
+    "free_games.price": "Çmimi i zakonshëm minimal",
+    "free_games.stores": "Dyqane",
+    "free_games.positive": "Vlerësime pozitive",
+    "free_games.reviews": "Numri i vlerësimeve",
+    "free_games.unknown": "Prano të dhëna të paplota",
+    "free_games.filters": "Filtrat",
+    "free_games.minimum": "Minimumi",
+    "free_games.missing_rule": "Mund të lejosh lojëra pa çmim ose pa vlerësim. Filtrat e tjerë mbeten aktivë."
   },
   "am": {
     "free_games.title": "ነፃ ጨዋታዎች",
@@ -261,7 +422,14 @@
     "free_games.term": "ጽሑፍ",
     "free_games.until": "እስከ",
     "free_games.rules": "ከተካተቱት ቃላት አንዱ ቢዛመድ በቂ ነው። የተገለሉት ቃላት ቅድሚያ ይኖራቸዋል።",
-    "free_games.price": "ዝቅተኛው መደበኛ ዋጋ"
+    "free_games.price": "ዝቅተኛው መደበኛ ዋጋ",
+    "free_games.stores": "መደብሮች",
+    "free_games.positive": "አዎንታዊ ግምገማዎች",
+    "free_games.reviews": "የግምገማዎች ብዛት",
+    "free_games.unknown": "ያልተሟላ መረጃ ፍቀድ",
+    "free_games.filters": "ማጣሪያዎች",
+    "free_games.minimum": "ዝቅተኛ",
+    "free_games.missing_rule": "ዋጋ ወይም ደረጃ ያልተገለጸላቸውን ጨዋታዎች መፍቀድ ይችላሉ። ሌሎቹ ማጣሪያዎች መሥራታቸውን ይቀጥላሉ።"
   },
   "ar": {
     "free_games.title": "ألعاب مجانية",
@@ -272,7 +440,14 @@
     "free_games.term": "نص",
     "free_games.until": "حتى",
     "free_games.rules": "يكفي تطابق عبارة واحدة من عبارات التضمين. الأولوية لعبارات الاستبعاد.",
-    "free_games.price": "الحد الأدنى للسعر المعتاد"
+    "free_games.price": "الحد الأدنى للسعر المعتاد",
+    "free_games.stores": "المتاجر",
+    "free_games.positive": "المراجعات الإيجابية",
+    "free_games.reviews": "عدد المراجعات",
+    "free_games.unknown": "قبول البيانات الناقصة",
+    "free_games.filters": "عوامل التصفية",
+    "free_games.minimum": "الحد الأدنى",
+    "free_games.missing_rule": "يمكنك السماح بالألعاب التي ينقصها السعر أو التقييم. تبقى عوامل التصفية الأخرى سارية."
   },
   "hy": {
     "free_games.title": "Անվճար խաղեր",
@@ -283,7 +458,14 @@
     "free_games.term": "Տեքստ",
     "free_games.until": "Մինչև",
     "free_games.rules": "Բավական է ներառված բառերից մեկի համընկնումը։ Բացառություններն առաջնահերթ են։",
-    "free_games.price": "Սովորական գնի ստորին շեմ"
+    "free_games.price": "Սովորական գնի ստորին շեմ",
+    "free_games.stores": "Խանութներ",
+    "free_games.positive": "Դրական կարծիքներ",
+    "free_games.reviews": "Կարծիքների քանակը",
+    "free_games.unknown": "Ընդունել թերի տվյալներ",
+    "free_games.filters": "Զտիչներ",
+    "free_games.minimum": "Նվազագույն",
+    "free_games.missing_rule": "Կարող եք ընդունել խաղն առանց գնի կամ գնահատականի։ Մյուս զտիչները կշարունակեն գործել։"
   },
   "az": {
     "free_games.title": "Pulsuz oyunlar",
@@ -294,7 +476,14 @@
     "free_games.term": "Mətn",
     "free_games.until": "Son vaxt",
     "free_games.rules": "Daxil edilmiş sözlərdən birinin uyğun gəlməsi kifayətdir. İstisnalara üstünlük verilir.",
-    "free_games.price": "Minimum adi qiymət"
+    "free_games.price": "Minimum adi qiymət",
+    "free_games.stores": "Mağazalar",
+    "free_games.positive": "Müsbət rəylər",
+    "free_games.reviews": "Rəylərin sayı",
+    "free_games.unknown": "Natamam məlumatı qəbul et",
+    "free_games.filters": "Filtrlər",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Qiyməti və ya reytinqi olmayan oyunlara icazə verə bilərsiniz. Digər filtrlər qüvvədə qalır."
   },
   "bm": {
     "free_games.title": "Tulon fu",
@@ -305,7 +494,14 @@
     "free_games.term": "Sɛbɛn",
     "free_games.until": "Fo",
     "free_games.rules": "Kuma kelen ka bɛn ni faraliw ye, o bɛ dafa. Kɔfɛtow bɛ kɛ fɔlɔ.",
-    "free_games.price": "Sɔngɔ kɔrɔ min ka dɔgɔ"
+    "free_games.price": "Sɔngɔ kɔrɔ min ka dɔgɔ",
+    "free_games.stores": "Magazɛnw",
+    "free_games.positive": "Hakilina ɲumanw",
+    "free_games.reviews": "Hakilina hakɛ",
+    "free_games.unknown": "Sɔn kunnafoni dafalenbali ma",
+    "free_games.filters": "Sɛgɛsɛgɛliw",
+    "free_games.minimum": "A dɔgɔmannin",
+    "free_games.missing_rule": "Ni sɔngɔ walima hakilina tɛ yen, i bɛ se ka sɔn tulon ma. Sɛgɛsɛgɛli tɔw bɛ to ka baara kɛ."
   },
   "bts": {
     "free_games.title": "Permainan gratis",
@@ -316,7 +512,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Sahat hubani",
     "free_games.rules": "Cukup sada hata na ipamasuk anggo cocok. Hata na ipasingkir do iparlobih.",
-    "free_games.price": "Harga biasa na toru sahali"
+    "free_games.price": "Harga biasa na toru sahali",
+    "free_games.stores": "Toko",
+    "free_games.positive": "Ulasan na dear",
+    "free_games.reviews": "Bilangan ulasan",
+    "free_games.unknown": "Tarima data na so lengkap",
+    "free_games.filters": "Saringan",
+    "free_games.minimum": "Na toru sahali",
+    "free_games.missing_rule": "Boi do itarima ho permainan anggo lang dong harga atap penilaian. Saringan na legan totap marhorja."
   },
   "be": {
     "free_games.title": "Бясплатныя гульні",
@@ -327,7 +530,14 @@
     "free_games.term": "Тэкст",
     "free_games.until": "Да",
     "free_games.rules": "Дастаткова супадзення з адным з уключаных выразаў. Выключэнні маюць прыярытэт.",
-    "free_games.price": "Мінімальная звычайная цана"
+    "free_games.price": "Мінімальная звычайная цана",
+    "free_games.stores": "Крамы",
+    "free_games.positive": "Станоўчыя водгукі",
+    "free_games.reviews": "Колькасць водгукаў",
+    "free_games.unknown": "Дазволіць няпоўныя даныя",
+    "free_games.filters": "Фільтры",
+    "free_games.minimum": "Мінімум",
+    "free_games.missing_rule": "Можна дазволіць гульні без цаны або рэйтынгу. Астатнія фільтры працягнуць дзейнічаць."
   },
   "bn": {
     "free_games.title": "বিনামূল্যের গেম",
@@ -338,7 +548,14 @@
     "free_games.term": "লেখা",
     "free_games.until": "শেষ সময়",
     "free_games.rules": "অন্তর্ভুক্ত শব্দগুলোর যেকোনো একটি মিললেই চলে। বাদ দেওয়া শব্দগুলো অগ্রাধিকার পাবে।",
-    "free_games.price": "সর্বনিম্ন নিয়মিত দাম"
+    "free_games.price": "সর্বনিম্ন নিয়মিত দাম",
+    "free_games.stores": "স্টোর",
+    "free_games.positive": "ইতিবাচক রিভিউ",
+    "free_games.reviews": "রিভিউয়ের সংখ্যা",
+    "free_games.unknown": "অসম্পূর্ণ তথ্য গ্রহণ করুন",
+    "free_games.filters": "ফিল্টার",
+    "free_games.minimum": "সর্বনিম্ন",
+    "free_games.missing_rule": "দাম বা রেটিং না থাকলেও গেমটি গ্রহণ করতে পারেন। অন্য ফিল্টারগুলো কার্যকর থাকবে।"
   },
   "bew": {
     "free_games.title": "Game gratis",
@@ -349,7 +566,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Sampe",
     "free_games.rules": "Cukup satu kata yang dimasukin cocok. Yang dikecualiin diduluin.",
-    "free_games.price": "Harga biasa paling murah"
+    "free_games.price": "Harga biasa paling murah",
+    "free_games.stores": "Toko",
+    "free_games.positive": "Ulasan bagus",
+    "free_games.reviews": "Jumlah ulasan",
+    "free_games.unknown": "Terima data kagak lengkap",
+    "free_games.filters": "Saringan",
+    "free_games.minimum": "Paling dikit",
+    "free_games.missing_rule": "Kalo harga atawa nilai kagak ada, lu bisa terima gamenya. Saringan laen tetep jalan."
   },
   "bs": {
     "free_games.title": "Besplatne igre",
@@ -360,7 +584,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Do",
     "free_games.rules": "Dovoljno je da se podudara jedan uključeni pojam. Isključeni pojmovi imaju prednost.",
-    "free_games.price": "Najniža redovna cijena"
+    "free_games.price": "Najniža redovna cijena",
+    "free_games.stores": "Prodavnice",
+    "free_games.positive": "Pozitivne recenzije",
+    "free_games.reviews": "Broj recenzija",
+    "free_games.unknown": "Prihvati nepotpune podatke",
+    "free_games.filters": "Filteri",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Možeš prihvatiti igre bez cijene ili ocjene. Ostali filteri i dalje vrijede."
   },
   "bg": {
     "free_games.title": "Безплатни игри",
@@ -371,7 +602,14 @@
     "free_games.term": "Текст",
     "free_games.until": "До",
     "free_games.rules": "Достатъчно е съвпадение с един включен израз. Изключенията са с предимство.",
-    "free_games.price": "Минимална редовна цена"
+    "free_games.price": "Минимална редовна цена",
+    "free_games.stores": "Магазини",
+    "free_games.positive": "Положителни отзиви",
+    "free_games.reviews": "Брой отзиви",
+    "free_games.unknown": "Приемай непълни данни",
+    "free_games.filters": "Филтри",
+    "free_games.minimum": "Минимум",
+    "free_games.missing_rule": "Можеш да приемаш игри без цена или оценка. Останалите филтри продължават да действат."
   },
   "bua": {
     "free_games.title": "Түлөөһэгүй нааданууд",
@@ -382,7 +620,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Болзор",
     "free_games.rules": "Оруулһан үгэнүүдэй нэгэниинь таарабал хүрэхэ. Хасагдаһан үгэнүүд түрүүн харагдана.",
-    "free_games.price": "Эгээл бага юрын сэн"
+    "free_games.price": "Эгээл бага юрын сэн",
+    "free_games.stores": "Дэлгүүрнүүд",
+    "free_games.positive": "Һайн һанамжанууд",
+    "free_games.reviews": "Һанамжануудай тоо",
+    "free_games.unknown": "Дутуу мэдээ абаха",
+    "free_games.filters": "Шүүлтүүрнүүд",
+    "free_games.minimum": "Эгээл бага",
+    "free_games.missing_rule": "Сэн гү, али сэгнэлтэ үгы һаа, наада абажа болохо. Бэшэ шүүлтүүрнүүд хүдэлһөөр байха."
   },
   "cv": {
     "free_games.title": "Түлевсӗр вӑйӑсем",
@@ -393,7 +638,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Вӗҫӗ",
     "free_games.rules": "Кӗртнӗ сӑмахсенчен пӗри килӗшсен ҫитет. Кӑларнӑ сӑмахсем малта.",
-    "free_games.price": "Яланхи хакӑн пӗчӗк чикки"
+    "free_games.price": "Яланхи хакӑн пӗчӗк чикки",
+    "free_games.stores": "Лавккасем",
+    "free_games.positive": "Лайӑх хаклавсем",
+    "free_games.reviews": "Хаклавсен шучӗ",
+    "free_games.unknown": "Тулли мар даннӑйсене йышӑнас",
+    "free_games.filters": "Фильтрсем",
+    "free_games.minimum": "Чи сахал",
+    "free_games.missing_rule": "Хак е хаклав ҫук пулсан та вӑйӑна йышӑнма пулать. Ытти фильтрсем ӗҫлеме пӑрахмаҫҫӗ."
   },
   "co": {
     "free_games.title": "Ghjochi di rigalu",
@@ -404,7 +656,14 @@
     "free_games.term": "Testu",
     "free_games.until": "Finu à",
     "free_games.rules": "Basta ch’un termine inclusu currispondi. L’esclusioni anu a priurità.",
-    "free_games.price": "Prezzu nurmale minimu"
+    "free_games.price": "Prezzu nurmale minimu",
+    "free_games.stores": "Butteghe",
+    "free_games.positive": "Parè pusitivi",
+    "free_games.reviews": "Numaru di parè",
+    "free_games.unknown": "Accettà dati incompleti",
+    "free_games.filters": "Filtri",
+    "free_games.minimum": "Minimu",
+    "free_games.missing_rule": "Pudete accettà ghjochi senza prezzu o valutazione. L’altri filtri fermanu attivi."
   },
   "hr": {
     "free_games.title": "Besplatne igre",
@@ -415,7 +674,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Do",
     "free_games.rules": "Dovoljno je da se podudara jedan uključeni pojam. Isključeni pojmovi imaju prednost.",
-    "free_games.price": "Najniža redovna cijena"
+    "free_games.price": "Najniža redovna cijena",
+    "free_games.stores": "Trgovine",
+    "free_games.positive": "Pozitivne recenzije",
+    "free_games.reviews": "Broj recenzija",
+    "free_games.unknown": "Prihvati nepotpune podatke",
+    "free_games.filters": "Filtri",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Možeš prihvatiti igre bez cijene ili ocjene. Ostali filtri i dalje vrijede."
   },
   "cs": {
     "free_games.title": "Hry zdarma",
@@ -426,7 +692,14 @@
     "free_games.term": "Text",
     "free_games.until": "Do",
     "free_games.rules": "Stačí shoda s jedním ze zahrnutých výrazů. Vyloučené výrazy mají přednost.",
-    "free_games.price": "Minimální běžná cena"
+    "free_games.price": "Minimální běžná cena",
+    "free_games.stores": "Obchody",
+    "free_games.positive": "Kladné recenze",
+    "free_games.reviews": "Počet recenzí",
+    "free_games.unknown": "Povolit neúplné údaje",
+    "free_games.filters": "Filtry",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Můžeš povolit hry bez ceny nebo hodnocení. Ostatní filtry zůstávají aktivní."
   },
   "da": {
     "free_games.title": "Gratis spil",
@@ -437,7 +710,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Indtil",
     "free_games.rules": "Et enkelt match blandt de medtagne ord er nok. Udelukkelser har forrang.",
-    "free_games.price": "Laveste normalpris"
+    "free_games.price": "Laveste normalpris",
+    "free_games.stores": "Butikker",
+    "free_games.positive": "Positive anmeldelser",
+    "free_games.reviews": "Antal anmeldelser",
+    "free_games.unknown": "Tillad manglende data",
+    "free_games.filters": "Filtre",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Du kan tillade spil uden pris eller bedømmelse. De øvrige filtre gælder stadig."
   },
   "dov": {
     "free_games.title": "Zisobano zyamahala",
@@ -448,7 +728,14 @@
     "free_games.term": "Malembe",
     "free_games.until": "Kusikila",
     "free_games.rules": "Ijwi lyomwe lyeelyo lyabikkwa lyayanana lilakwana. Aayo asiyidwe anze alatalika.",
-    "free_games.price": "Mutengo wansi waciyanza"
+    "free_games.price": "Mutengo wansi waciyanza",
+    "free_games.stores": "Matente",
+    "free_games.positive": "Makanze mabotu",
+    "free_games.reviews": "Bunji bwamakanze",
+    "free_games.unknown": "Zumina makani aabulide",
+    "free_games.filters": "Zisefelo",
+    "free_games.minimum": "Ciniini",
+    "free_games.missing_rule": "Kuti mutengo na makanze abula, ulakonzya kuzumina cisobano. Zisefelo zimbi zilaambilila kubeleka."
   },
   "eo": {
     "free_games.title": "Senpagaj ludoj",
@@ -459,7 +746,14 @@
     "free_games.term": "Teksto",
     "free_games.until": "Ĝis",
     "free_games.rules": "Sufiĉas kongruo kun unu inkluzivita termino. Ekskludoj havas prioritaton.",
-    "free_games.price": "Minimuma kutima prezo"
+    "free_games.price": "Minimuma kutima prezo",
+    "free_games.stores": "Vendejoj",
+    "free_games.positive": "Pozitivaj recenzoj",
+    "free_games.reviews": "Nombro de recenzoj",
+    "free_games.unknown": "Akcepti mankajn datumojn",
+    "free_games.filters": "Filtriloj",
+    "free_games.minimum": "Minimumo",
+    "free_games.missing_rule": "Vi povas permesi ludojn sen prezo aŭ takso. La aliaj filtriloj restas aktivaj."
   },
   "et": {
     "free_games.title": "Tasuta mängud",
@@ -470,7 +764,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Kuni",
     "free_games.rules": "Piisab ühe kaasatud märksõna vastest. Välistused on ülimuslikud.",
-    "free_games.price": "Minimaalne tavahind"
+    "free_games.price": "Minimaalne tavahind",
+    "free_games.stores": "Poed",
+    "free_games.positive": "Positiivsed arvustused",
+    "free_games.reviews": "Arvustuste arv",
+    "free_games.unknown": "Luba puudulikke andmeid",
+    "free_games.filters": "Filtrid",
+    "free_games.minimum": "Miinimum",
+    "free_games.missing_rule": "Võid lubada mänge, millel hind või hinnang puudub. Ülejäänud filtrid kehtivad endiselt."
   },
   "ee": {
     "free_games.title": "Fefe siwo womeɖea fe ɖe o",
@@ -481,7 +782,14 @@
     "free_games.term": "Nuŋɔŋlɔ",
     "free_games.until": "Va se ɖe",
     "free_games.rules": "Ne nya siwo nètsɔ kpe ɖe eŋu dometɔ ɖeka sɔ la, esɔ gbɔ. Nya siwo nègbe la xɔa ŋgɔ.",
-    "free_games.price": "Asi si woxɔna zi geɖe la ƒe suekpenyenye"
+    "free_games.price": "Asi dzodzro ƒe suekpe",
+    "free_games.stores": "Nudzraƒewo",
+    "free_games.positive": "Nukpɔsusu nyuiwo",
+    "free_games.reviews": "Nukpɔsusuwo ƒe xexlẽme",
+    "free_games.unknown": "Lɔ̃ ɖe nyatakaka sue ŋu",
+    "free_games.filters": "Dzraɖoɖowo",
+    "free_games.minimum": "Suekpe",
+    "free_games.missing_rule": "Ne asi alo akɔntabubu mele fefea ŋu o la, àte ŋu alɔ̃ ɖe eŋu. Dzraɖoɖo bubuwo gale dɔ wɔm."
   },
   "fi": {
     "free_games.title": "Ilmaiset pelit",
@@ -492,7 +800,14 @@
     "free_games.term": "Teksti",
     "free_games.until": "Päättyy",
     "free_games.rules": "Yksi osuma mukaan otetuista sanoista riittää. Poissulku on etusijalla.",
-    "free_games.price": "Pienin normaalihinta"
+    "free_games.price": "Pienin normaalihinta",
+    "free_games.stores": "Kaupat",
+    "free_games.positive": "Myönteiset arviot",
+    "free_games.reviews": "Arvioiden määrä",
+    "free_games.unknown": "Salli puuttuvat tiedot",
+    "free_games.filters": "Suodattimet",
+    "free_games.minimum": "Vähintään",
+    "free_games.missing_rule": "Voit sallia pelit, joilta puuttuu hinta tai arvio. Muut suodattimet ovat yhä käytössä."
   },
   "fy": {
     "free_games.title": "Fergese spultsjes",
@@ -503,7 +818,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Oant",
     "free_games.rules": "Ien oerienkomst mei in opnommen term is genôch. Utslutingen geane foar.",
-    "free_games.price": "Leechste gewoane priis"
+    "free_games.price": "Leechste gewoane priis",
+    "free_games.stores": "Winkels",
+    "free_games.positive": "Positive resinsjes",
+    "free_games.reviews": "Tal resinsjes",
+    "free_games.unknown": "Unfolsleine data tastean",
+    "free_games.filters": "Filters",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Do kinst spultsjes sûnder priis of beoardieling tastean. De oare filters bliuwe aktyf."
   },
   "ka": {
     "free_games.title": "უფასო თამაშები",
@@ -514,7 +836,14 @@
     "free_games.term": "ტექსტი",
     "free_games.until": "ვადა",
     "free_games.rules": "საკმარისია ერთი ჩართული სიტყვის დამთხვევა. გამორიცხვას უპირატესობა აქვს.",
-    "free_games.price": "მინიმალური ჩვეულებრივი ფასი"
+    "free_games.price": "მინიმალური ჩვეულებრივი ფასი",
+    "free_games.stores": "მაღაზიები",
+    "free_games.positive": "დადებითი მიმოხილვები",
+    "free_games.reviews": "მიმოხილვების რაოდენობა",
+    "free_games.unknown": "არასრული მონაცემების დაშვება",
+    "free_games.filters": "ფილტრები",
+    "free_games.minimum": "მინიმუმი",
+    "free_games.missing_rule": "შეგიძლიათ დაუშვათ თამაშები ფასის ან შეფასების გარეშე. სხვა ფილტრები კვლავ მოქმედებს."
   },
   "el": {
     "free_games.title": "Δωρεάν παιχνίδια",
@@ -525,7 +854,14 @@
     "free_games.term": "Κείμενο",
     "free_games.until": "Έως",
     "free_games.rules": "Αρκεί να ταιριάζει ένας από τους όρους συμπερίληψης. Οι εξαιρέσεις έχουν προτεραιότητα.",
-    "free_games.price": "Ελάχιστη κανονική τιμή"
+    "free_games.price": "Ελάχιστη κανονική τιμή",
+    "free_games.stores": "Καταστήματα",
+    "free_games.positive": "Θετικές κριτικές",
+    "free_games.reviews": "Πλήθος κριτικών",
+    "free_games.unknown": "Αποδοχή ελλιπών στοιχείων",
+    "free_games.filters": "Φίλτρα",
+    "free_games.minimum": "Ελάχιστο",
+    "free_games.missing_rule": "Μπορείς να επιτρέψεις παιχνίδια χωρίς τιμή ή βαθμολογία. Τα άλλα φίλτρα εξακολουθούν να ισχύουν."
   },
   "gu": {
     "free_games.title": "મફત ગેમ્સ",
@@ -536,7 +872,14 @@
     "free_games.term": "ટેક્સ્ટ",
     "free_games.until": "અંતિમ સમય",
     "free_games.rules": "સમાવેલા શબ્દોમાંથી એક મેળ ખાય તો પૂરતું છે. બાકાત રાખેલા શબ્દોને પ્રાથમિકતા મળે છે.",
-    "free_games.price": "ન્યૂનતમ નિયમિત કિંમત"
+    "free_games.price": "ન્યૂનતમ નિયમિત કિંમત",
+    "free_games.stores": "સ્ટોર",
+    "free_games.positive": "હકારાત્મક સમીક્ષાઓ",
+    "free_games.reviews": "સમીક્ષાઓની સંખ્યા",
+    "free_games.unknown": "અધૂરી માહિતી સ્વીકારો",
+    "free_games.filters": "ફિલ્ટર",
+    "free_games.minimum": "ઓછામાં ઓછું",
+    "free_games.missing_rule": "કિંમત અથવા રેટિંગ ન હોય તો પણ તમે ગેમ સ્વીકારી શકો છો. અન્ય ફિલ્ટર લાગુ રહેશે."
   },
   "ht": {
     "free_games.title": "Jwèt gratis",
@@ -547,7 +890,14 @@
     "free_games.term": "Tèks",
     "free_games.until": "Jiska",
     "free_games.rules": "Yon sèl mo nan sa ou mete yo sifi. Mo ou eskli yo gen priyorite.",
-    "free_games.price": "Pri nòmal minimòm"
+    "free_games.price": "Pri nòmal minimòm",
+    "free_games.stores": "Boutik",
+    "free_games.positive": "Kòmantè pozitif",
+    "free_games.reviews": "Kantite kòmantè",
+    "free_games.unknown": "Aksepte done ki manke",
+    "free_games.filters": "Filtè",
+    "free_games.minimum": "Minimòm",
+    "free_games.missing_rule": "Ou ka aksepte jwèt ki pa gen pri oswa nòt. Lòt filtè yo toujou aplike."
   },
   "cnh": {
     "free_games.title": "A lak in lentecelhnak",
@@ -558,7 +908,14 @@
     "free_games.term": "Ca",
     "free_games.until": "Tiang",
     "free_games.rules": "Na chiahmi bia pakhat a tlak ahcun a za. Na telh lomi bia nih hmai a ho.",
-    "free_games.price": "A man kel niam bik"
+    "free_games.price": "A man kel niam bik",
+    "free_games.stores": "Dawr pawl",
+    "free_games.positive": "Ruahnak ṭha",
+    "free_games.reviews": "Ruahnak zat",
+    "free_games.unknown": "Tlamtling lomi data cohlan",
+    "free_games.filters": "Thimnak pawl",
+    "free_games.minimum": "A tlawm bik",
+    "free_games.missing_rule": "A man asilole a tahnak a um lo zongah lentecelhnak na cohlan khawh. Thimnak dang an hmang lai."
   },
   "ha": {
     "free_games.title": "Wasanni kyauta",
@@ -569,7 +926,14 @@
     "free_games.term": "Rubutu",
     "free_games.until": "Har zuwa",
     "free_games.rules": "Ya isa kalma ɗaya daga cikin waɗanda aka haɗa ta dace. Waɗanda aka ware suna da fifiko.",
-    "free_games.price": "Mafi ƙarancin farashin da aka saba"
+    "free_games.price": "Farashin asali mafi ƙasa",
+    "free_games.stores": "Shaguna",
+    "free_games.positive": "Ra’ayoyi masu kyau",
+    "free_games.reviews": "Yawan ra’ayoyi",
+    "free_games.unknown": "Karɓi bayanai marasa cika",
+    "free_games.filters": "Tacewa",
+    "free_games.minimum": "Mafi ƙaranci",
+    "free_games.missing_rule": "Za ka iya karɓar wasan da ba shi da farashi ko maki. Sauran matatun za su ci gaba da aiki."
   },
   "he": {
     "free_games.title": "משחקים בחינם",
@@ -580,7 +944,14 @@
     "free_games.term": "טקסט",
     "free_games.until": "עד",
     "free_games.rules": "מספיקה התאמה לאחד הביטויים שנכללו. לביטויים שהוחרגו יש עדיפות.",
-    "free_games.price": "מחיר רגיל מינימלי"
+    "free_games.price": "מחיר רגיל מינימלי",
+    "free_games.stores": "חנויות",
+    "free_games.positive": "ביקורות חיוביות",
+    "free_games.reviews": "מספר ביקורות",
+    "free_games.unknown": "אישור נתונים חסרים",
+    "free_games.filters": "מסננים",
+    "free_games.minimum": "מינימום",
+    "free_games.missing_rule": "אפשר לאפשר משחקים גם כשחסרים מחיר או דירוג. שאר המסננים ממשיכים לחול."
   },
   "hi": {
     "free_games.title": "मुफ़्त गेम",
@@ -591,7 +962,14 @@
     "free_games.term": "टेक्स्ट",
     "free_games.until": "अंतिम समय",
     "free_games.rules": "शामिल किए गए शब्दों में से एक का मिलना काफ़ी है। बाहर रखे गए शब्दों को प्राथमिकता मिलती है।",
-    "free_games.price": "न्यूनतम सामान्य कीमत"
+    "free_games.price": "न्यूनतम सामान्य कीमत",
+    "free_games.stores": "स्टोर",
+    "free_games.positive": "सकारात्मक समीक्षाएँ",
+    "free_games.reviews": "समीक्षाओं की संख्या",
+    "free_games.unknown": "अधूरी जानकारी स्वीकार करें",
+    "free_games.filters": "फ़िल्टर",
+    "free_games.minimum": "न्यूनतम",
+    "free_games.missing_rule": "अगर कीमत या रेटिंग नहीं है, तो भी आप गेम स्वीकार कर सकते हैं। दूसरे फ़िल्टर लागू रहेंगे।"
   },
   "hu": {
     "free_games.title": "Ingyenes játékok",
@@ -602,7 +980,14 @@
     "free_games.term": "Szöveg",
     "free_games.until": "Határidő",
     "free_games.rules": "Elég, ha egy megadott keresőkifejezés egyezik. A kizárások elsőbbséget élveznek.",
-    "free_games.price": "Legalacsonyabb normál ár"
+    "free_games.price": "Legalacsonyabb normál ár",
+    "free_games.stores": "Áruházak",
+    "free_games.positive": "Pozitív értékelések",
+    "free_games.reviews": "Értékelések száma",
+    "free_games.unknown": "Hiányos adatok engedélyezése",
+    "free_games.filters": "Szűrők",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Ár vagy értékelés nélkül is engedélyezheted a játékokat. A többi szűrő továbbra is érvényes."
   },
   "is": {
     "free_games.title": "Ókeypis leikir",
@@ -613,7 +998,14 @@
     "free_games.term": "Texti",
     "free_games.until": "Til",
     "free_games.rules": "Það nægir að eitt af völdu leitarorðunum passi. Útilokanir hafa forgang.",
-    "free_games.price": "Lægsta venjulega verð"
+    "free_games.price": "Lægsta venjulega verð",
+    "free_games.stores": "Verslanir",
+    "free_games.positive": "Jákvæðar umsagnir",
+    "free_games.reviews": "Fjöldi umsagna",
+    "free_games.unknown": "Leyfa að gögn vanti",
+    "free_games.filters": "Síur",
+    "free_games.minimum": "Lágmark",
+    "free_games.missing_rule": "Þú getur leyft leiki þótt verð eða einkunn vanti. Hinar síurnar gilda áfram."
   },
   "id": {
     "free_games.title": "Game gratis",
@@ -624,7 +1016,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Hingga",
     "free_games.rules": "Cukup satu istilah yang disertakan cocok. Pengecualian diutamakan.",
-    "free_games.price": "Harga normal minimum"
+    "free_games.price": "Harga normal minimum",
+    "free_games.stores": "Toko",
+    "free_games.positive": "Ulasan positif",
+    "free_games.reviews": "Jumlah ulasan",
+    "free_games.unknown": "Izinkan data tak lengkap",
+    "free_games.filters": "Filter",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Kamu bisa mengizinkan game tanpa harga atau penilaian. Filter lain tetap berlaku."
   },
   "ga": {
     "free_games.title": "Cluichí saor in aisce",
@@ -635,7 +1034,14 @@
     "free_games.term": "Téacs",
     "free_games.until": "Go dtí",
     "free_games.rules": "Is leor téarma amháin atá san áireamh a mheaitseáil. Tugtar tús áite do na heisiaimh.",
-    "free_games.price": "Gnáthphraghas íosta"
+    "free_games.price": "Gnáthphraghas íosta",
+    "free_games.stores": "Siopaí",
+    "free_games.positive": "Léirmheasanna dearfacha",
+    "free_games.reviews": "Líon na léirmheasanna",
+    "free_games.unknown": "Ceadaigh sonraí in easnamh",
+    "free_games.filters": "Scagairí",
+    "free_games.minimum": "Íosmhéid",
+    "free_games.missing_rule": "Is féidir cluichí gan phraghas nó rátáil a cheadú. Beidh na scagairí eile i bhfeidhm fós."
   },
   "jv": {
     "free_games.title": "Gim gratis",
@@ -646,7 +1052,14 @@
     "free_games.term": "Tèks",
     "free_games.until": "Nganti",
     "free_games.rules": "Cukup ana siji tembung sing dilebokaké cocog. Tembung sing ora dilebokaké diutamakaké.",
-    "free_games.price": "Rega lumrah paling murah"
+    "free_games.price": "Rega lumrah paling murah",
+    "free_games.stores": "Toko",
+    "free_games.positive": "Ulasan apik",
+    "free_games.reviews": "Cacah ulasan",
+    "free_games.unknown": "Tampa data ora pepak",
+    "free_games.filters": "Saringan",
+    "free_games.minimum": "Paling sithik",
+    "free_games.missing_rule": "Yèn ora ana rega utawa pambiji, kowé bisa nampa gimé. Saringan liyané tetep lumaku."
   },
   "kn": {
     "free_games.title": "ಉಚಿತ ಆಟಗಳು",
@@ -657,7 +1070,14 @@
     "free_games.term": "ಪಠ್ಯ",
     "free_games.until": "ಕೊನೆಯ ಸಮಯ",
     "free_games.rules": "ಸೇರಿಸಿದ ಪದಗಳಲ್ಲಿ ಒಂದು ಹೊಂದಿಕೆಯಾದರೆ ಸಾಕು. ಹೊರಗಿಟ್ಟ ಪದಗಳಿಗೆ ಆದ್ಯತೆ ಇದೆ.",
-    "free_games.price": "ಕನಿಷ್ಠ ಸಾಮಾನ್ಯ ಬೆಲೆ"
+    "free_games.price": "ಕನಿಷ್ಠ ಸಾಮಾನ್ಯ ಬೆಲೆ",
+    "free_games.stores": "ಅಂಗಡಿಗಳು",
+    "free_games.positive": "ಸಕಾರಾತ್ಮಕ ವಿಮರ್ಶೆಗಳು",
+    "free_games.reviews": "ವಿಮರ್ಶೆಗಳ ಸಂಖ್ಯೆ",
+    "free_games.unknown": "ಅಪೂರ್ಣ ಮಾಹಿತಿ ಸ್ವೀಕರಿಸಿ",
+    "free_games.filters": "ಫಿಲ್ಟರ್‌ಗಳು",
+    "free_games.minimum": "ಕನಿಷ್ಠ",
+    "free_games.missing_rule": "ಬೆಲೆ ಅಥವಾ ರೇಟಿಂಗ್ ಇಲ್ಲದಿದ್ದರೂ ಆಟವನ್ನು ಅನುಮತಿಸಬಹುದು. ಇತರ ಫಿಲ್ಟರ್‌ಗಳು ಅನ್ವಯಿಸುತ್ತವೆ."
   },
   "kk": {
     "free_games.title": "Тегін ойындар",
@@ -668,7 +1088,14 @@
     "free_games.term": "Мәтін",
     "free_games.until": "Мерзімі",
     "free_games.rules": "Қосылған сөздердің біреуі сәйкес келсе жеткілікті. Алып тасталған сөздер басым болады.",
-    "free_games.price": "Ең төменгі қалыпты баға"
+    "free_games.price": "Ең төменгі қалыпты баға",
+    "free_games.stores": "Дүкендер",
+    "free_games.positive": "Оң пікірлер",
+    "free_games.reviews": "Пікірлер саны",
+    "free_games.unknown": "Толық емес деректі қабылдау",
+    "free_games.filters": "Сүзгілер",
+    "free_games.minimum": "Ең аз",
+    "free_games.missing_rule": "Бағасы немесе рейтингі көрсетілмеген ойындарға рұқсат бере аласыз. Басқа сүзгілер қолданыла береді."
   },
   "km": {
     "free_games.title": "ហ្គេមឥតគិតថ្លៃ",
@@ -679,7 +1106,14 @@
     "free_games.term": "អត្ថបទ",
     "free_games.until": "រហូតដល់",
     "free_games.rules": "ត្រូវគ្នានឹងពាក្យដែលបានបញ្ចូលតែមួយក៏គ្រប់គ្រាន់ដែរ។ ពាក្យដែលបានដកចេញមានអាទិភាព។",
-    "free_games.price": "តម្លៃធម្មតាអប្បបរមា"
+    "free_games.price": "តម្លៃធម្មតាអប្បបរមា",
+    "free_games.stores": "ហាង",
+    "free_games.positive": "ការវាយតម្លៃវិជ្ជមាន",
+    "free_games.reviews": "ចំនួនការវាយតម្លៃ",
+    "free_games.unknown": "ទទួលទិន្នន័យមិនពេញលេញ",
+    "free_games.filters": "តម្រង",
+    "free_games.minimum": "អប្បបរមា",
+    "free_games.missing_rule": "អ្នកអាចទទួលយកហ្គេមដែលគ្មានតម្លៃ ឬពិន្ទុវាយតម្លៃ។ តម្រងផ្សេងទៀតនៅតែមានប្រសិទ្ធភាព។"
   },
   "ku": {
     "free_games.title": "Lîstikên belaş",
@@ -690,7 +1124,14 @@
     "free_games.term": "Nivîs",
     "free_games.until": "Heta",
     "free_games.rules": "Lihevhatina yek peyva ku te xistiye nav bes e. Peyvên derxistî pêşî tên.",
-    "free_games.price": "Bihayê asayî yê herî kêm"
+    "free_games.price": "Bihayê asayî yê herî kêm",
+    "free_games.stores": "Firoşgeh",
+    "free_games.positive": "Nirxandinên erênî",
+    "free_games.reviews": "Hejmara nirxandinan",
+    "free_games.unknown": "Daneyên kêm qebûl bike",
+    "free_games.filters": "Parzûn",
+    "free_games.minimum": "Herî kêm",
+    "free_games.missing_rule": "Ger biha an nirxandin tune be, tu dikarî lîstikê qebûl bikî. Parzûnên din hîn jî dixebitin."
   },
   "ky": {
     "free_games.title": "Акысыз оюндар",
@@ -701,7 +1142,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Мөөнөтү",
     "free_games.rules": "Кошулган сөздөрдүн бирөө дал келсе жетиштүү. Четтетилген сөздөргө артыкчылык берилет.",
-    "free_games.price": "Эң төмөнкү кадимки баа"
+    "free_games.price": "Эң төмөнкү кадимки баа",
+    "free_games.stores": "Дүкөндөр",
+    "free_games.positive": "Оң пикирлер",
+    "free_games.reviews": "Пикирлердин саны",
+    "free_games.unknown": "Толук эмес болсо да кабыл ал",
+    "free_games.filters": "Чыпкалар",
+    "free_games.minimum": "Эң аз",
+    "free_games.missing_rule": "Баасы же рейтинги жок оюндарга уруксат берсеңиз болот. Башка чыпкалар иштей берет."
   },
   "lv": {
     "free_games.title": "Bezmaksas spēles",
@@ -712,7 +1160,14 @@
     "free_games.term": "Teksts",
     "free_games.until": "Līdz",
     "free_games.rules": "Pietiek ar viena iekļautā vārda sakritību. Izņēmumiem ir priekšroka.",
-    "free_games.price": "Minimālā parastā cena"
+    "free_games.price": "Minimālā parastā cena",
+    "free_games.stores": "Veikali",
+    "free_games.positive": "Pozitīvas atsauksmes",
+    "free_games.reviews": "Atsauksmju skaits",
+    "free_games.unknown": "Atļaut nepilnīgus datus",
+    "free_games.filters": "Filtri",
+    "free_games.minimum": "Minimums",
+    "free_games.missing_rule": "Vari atļaut spēles bez norādītas cenas vai vērtējuma. Pārējie filtri joprojām darbojas."
   },
   "li": {
     "free_games.title": "Graotis spelle",
@@ -723,7 +1178,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Tot",
     "free_games.rules": "Ein euvereinkóms mit ein opgenome woord is genóg. Oetsloetinge gaon veur.",
-    "free_games.price": "Laagste gewone pries"
+    "free_games.price": "Laagste gewone pries",
+    "free_games.stores": "Winkels",
+    "free_games.positive": "Positieve recensies",
+    "free_games.reviews": "Aantal recensies",
+    "free_games.unknown": "Ónvolledige data toelaote",
+    "free_games.filters": "Filters",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Doe kins spelle zónger pries of beoordeiling toelaote. De anger filters blieve gelde."
   },
   "lt": {
     "free_games.title": "Nemokami žaidimai",
@@ -734,7 +1196,14 @@
     "free_games.term": "Tekstas",
     "free_games.until": "Iki",
     "free_games.rules": "Pakanka vieno įtraukto žodžio atitikties. Pirmenybė teikiama išimtims.",
-    "free_games.price": "Mažiausia įprasta kaina"
+    "free_games.price": "Mažiausia įprasta kaina",
+    "free_games.stores": "Parduotuvės",
+    "free_games.positive": "Teigiami atsiliepimai",
+    "free_games.reviews": "Atsiliepimų skaičius",
+    "free_games.unknown": "Leisti nepilnus duomenis",
+    "free_games.filters": "Filtrai",
+    "free_games.minimum": "Mažiausiai",
+    "free_games.missing_rule": "Gali leisti žaidimus be kainos arba įvertinimo. Kiti filtrai tebegalioja."
   },
   "lg": {
     "free_games.title": "Emizannyo egy’obwereere",
@@ -745,7 +1214,14 @@
     "free_games.term": "Ekiwandiiko",
     "free_games.until": "Okutuusa",
     "free_games.rules": "Kimala ekigambo kimu ku byagattibwamu okukwatagana. Ebyalekebwamu bye bisooka.",
-    "free_games.price": "Omuwendo ogwa bulijjo ogusinga obutono"
+    "free_games.price": "Bbeeyi eya bulijjo entono",
+    "free_games.stores": "Amaduuka",
+    "free_games.positive": "Endowooza ennungi",
+    "free_games.reviews": "Omuwendo gw’endowooza",
+    "free_games.unknown": "Kkiriza ebibulamu",
+    "free_games.filters": "Ensengeka",
+    "free_games.minimum": "Ekitono",
+    "free_games.missing_rule": "Osobola okukkiriza omuzannyo ogutalina bbeeyi oba bubonero. Ensengeka endala zisigala zikola."
   },
   "lb": {
     "free_games.title": "Gratis Spiller",
@@ -756,7 +1232,14 @@
     "free_games.term": "Text",
     "free_games.until": "Bis",
     "free_games.rules": "Et geet duer, wann een abegraffene Begrëff passt. Ausschlëss hu Virrang.",
-    "free_games.price": "Niddregsten normale Präis"
+    "free_games.price": "Niddregsten normale Präis",
+    "free_games.stores": "Butteker",
+    "free_games.positive": "Positiv Bewäertungen",
+    "free_games.reviews": "Zuel vu Bewäertungen",
+    "free_games.unknown": "Onkomplett Donnéeën erlaben",
+    "free_games.filters": "Filteren",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Du kanns Spiller ouni Präis oder Bewäertung erlaben. Déi aner Filtere gëlle weider."
   },
   "mk": {
     "free_games.title": "Бесплатни игри",
@@ -767,7 +1250,14 @@
     "free_games.term": "Текст",
     "free_games.until": "До",
     "free_games.rules": "Доволно е совпаѓање со еден вклучен поим. Исклучувањата имаат предност.",
-    "free_games.price": "Најниска редовна цена"
+    "free_games.price": "Најниска редовна цена",
+    "free_games.stores": "Продавници",
+    "free_games.positive": "Позитивни рецензии",
+    "free_games.reviews": "Број на рецензии",
+    "free_games.unknown": "Дозволи нецелосни податоци",
+    "free_games.filters": "Филтри",
+    "free_games.minimum": "Минимум",
+    "free_games.missing_rule": "Можеш да прифатиш игри без цена или оцена. Другите филтри сè уште важат."
   },
   "ms": {
     "free_games.title": "Permainan percuma",
@@ -778,7 +1268,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Sehingga",
     "free_games.rules": "Satu padanan istilah yang disertakan sudah memadai. Pengecualian diutamakan.",
-    "free_games.price": "Harga biasa minimum"
+    "free_games.price": "Harga biasa minimum",
+    "free_games.stores": "Kedai",
+    "free_games.positive": "Ulasan positif",
+    "free_games.reviews": "Bilangan ulasan",
+    "free_games.unknown": "Benarkan data tidak lengkap",
+    "free_games.filters": "Penapis",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Anda boleh membenarkan permainan tanpa harga atau penilaian. Penapis lain masih digunakan."
   },
   "ml": {
     "free_games.title": "സൗജന്യ ഗെയിമുകൾ",
@@ -789,7 +1286,14 @@
     "free_games.term": "ടെക്സ്റ്റ്",
     "free_games.until": "അവസാന സമയം",
     "free_games.rules": "ഉൾപ്പെടുത്തിയ വാക്കുകളിൽ ഒന്ന് പൊരുത്തപ്പെട്ടാൽ മതി. ഒഴിവാക്കിയ വാക്കുകൾക്കാണ് മുൻഗണന.",
-    "free_games.price": "കുറഞ്ഞ സാധാരണ വില"
+    "free_games.price": "കുറഞ്ഞ സാധാരണ വില",
+    "free_games.stores": "സ്റ്റോറുകൾ",
+    "free_games.positive": "നല്ല അവലോകനങ്ങൾ",
+    "free_games.reviews": "അവലോകനങ്ങളുടെ എണ്ണം",
+    "free_games.unknown": "അപൂർണ വിവരങ്ങൾ അനുവദിക്കുക",
+    "free_games.filters": "ഫിൽട്ടറുകൾ",
+    "free_games.minimum": "കുറഞ്ഞത്",
+    "free_games.missing_rule": "വിലയോ റേറ്റിങ്ങോ ഇല്ലാത്ത ഗെയിമുകൾ അനുവദിക്കാം. മറ്റ് ഫിൽട്ടറുകൾ തുടർന്നും ബാധകമാണ്."
   },
   "mi": {
     "free_games.title": "Kēmu kore utu",
@@ -800,7 +1304,14 @@
     "free_games.term": "Kuputuhi",
     "free_games.until": "Tae noa ki",
     "free_games.rules": "Kia ōrite tētahi o ngā kupu kua whakaurua, ka ea. Ko ngā kupu i kapea te mea matua.",
-    "free_games.price": "Utu ritenga iti rawa"
+    "free_games.price": "Utu ritenga iti rawa",
+    "free_games.stores": "Toa",
+    "free_games.positive": "Arotake pai",
+    "free_games.reviews": "Te maha o ngā arotake",
+    "free_games.unknown": "Whakaaetia ngā raraunga kore",
+    "free_games.filters": "Tātari",
+    "free_games.minimum": "Iti rawa",
+    "free_games.missing_rule": "Ka taea te whakaae ki te kēmu ki te kore he utu, he whakatauranga rānei i tuhia. Ka mahi tonu ērā atu tātari."
   },
   "mr": {
     "free_games.title": "मोफत गेम",
@@ -811,7 +1322,14 @@
     "free_games.term": "मजकूर",
     "free_games.until": "अंतिम वेळ",
     "free_games.rules": "समाविष्ट केलेला एक शब्द जुळला तरी पुरेसे आहे. वगळलेल्या शब्दांना प्राधान्य मिळते.",
-    "free_games.price": "किमान नेहमीची किंमत"
+    "free_games.price": "किमान नेहमीची किंमत",
+    "free_games.stores": "स्टोअर",
+    "free_games.positive": "सकारात्मक परीक्षणे",
+    "free_games.reviews": "परीक्षणांची संख्या",
+    "free_games.unknown": "अपूर्ण माहिती स्वीकारा",
+    "free_games.filters": "फिल्टर",
+    "free_games.minimum": "किमान",
+    "free_games.missing_rule": "किंमत किंवा रेटिंग दिले नसले तरी गेम स्वीकारू शकता. इतर फिल्टर लागू राहतील."
   },
   "mfe": {
     "free_games.title": "Bann zwe gratis",
@@ -822,7 +1340,14 @@
     "free_games.term": "Tex",
     "free_games.until": "Ziska",
     "free_games.rules": "Si enn sel mo ki finn inklir koresponn, sa ase. Bann mo ki finn exklir gagn priorite.",
-    "free_games.price": "Pri normal minimum"
+    "free_games.price": "Pri normal minimum",
+    "free_games.stores": "Boutik",
+    "free_games.positive": "Avi pozitif",
+    "free_games.reviews": "Kantite avi",
+    "free_games.unknown": "Aksepte done ki manke",
+    "free_games.filters": "Filt",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "To kapav aksepte enn zwe san pri ouswa not. Bann lezot filt res aktif."
   },
   "chm": {
     "free_games.title": "Акыдыме модмаш-влак",
@@ -833,7 +1358,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Мучаш",
     "free_games.rules": "Пуртымо мут-влак гыч икте келша гын, сита. Ойырымо мут-влак икымше верыште.",
-    "free_games.price": "Эн изи чылтсе ак"
+    "free_games.price": "Эн изи чылтсе ак",
+    "free_games.stores": "Кевыт-влак",
+    "free_games.positive": "Сай шонымаш-влак",
+    "free_games.reviews": "Шонымаш-влак чот",
+    "free_games.unknown": "Тичмаш огыл данныйым налаш",
+    "free_games.filters": "Фильтр-влак",
+    "free_games.minimum": "Эн изи",
+    "free_games.missing_rule": "Ак але аклымаш уке гынат, модмашым налаш лиеш. Вес фильтр-влак пашам ыштат."
   },
   "mn": {
     "free_games.title": "Үнэгүй тоглоом",
@@ -844,7 +1376,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Дуусах хугацаа",
     "free_games.rules": "Оруулсан үгсээс нэг нь таарахад хангалттай. Хассан үгсийг түрүүнд харгалзана.",
-    "free_games.price": "Ердийн үнийн доод хэмжээ"
+    "free_games.price": "Ердийн үнийн доод хэмжээ",
+    "free_games.stores": "Дэлгүүр",
+    "free_games.positive": "Эерэг сэтгэгдэл",
+    "free_games.reviews": "Сэтгэгдлийн тоо",
+    "free_games.unknown": "Дутуу мэдээллийг зөвшөөрөх",
+    "free_games.filters": "Шүүлтүүр",
+    "free_games.minimum": "Доод хэмжээ",
+    "free_games.missing_rule": "Үнэ эсвэл үнэлгээгүй тоглоомыг зөвшөөрч болно. Бусад шүүлтүүр үйлчилсэн хэвээр байна."
   },
   "nr": {
     "free_games.title": "Imidlalo yasimahla",
@@ -855,7 +1394,14 @@
     "free_games.term": "Umtlolo",
     "free_games.until": "Bekube",
     "free_games.rules": "Kwanele bona kufane igama linye elifakiweko. Amagama angakafakwa eza qangi.",
-    "free_games.price": "Intengo evamileko ephasi khulu"
+    "free_games.price": "Intengo ephasi evamileko",
+    "free_games.stores": "Iintolo",
+    "free_games.positive": "Imibono emihle",
+    "free_games.reviews": "Inani lemibono",
+    "free_games.unknown": "Vumela ilwazi elitlhayelako",
+    "free_games.filters": "Iinhlungi",
+    "free_games.minimum": "Okuncani",
+    "free_games.missing_rule": "Ungavumela umdlalo nanyana kunganantengo namkha isilinganiso. Ezinye iinhlungi zisasebenza."
   },
   "ne": {
     "free_games.title": "निःशुल्क गेमहरू",
@@ -866,7 +1412,14 @@
     "free_games.term": "पाठ",
     "free_games.until": "अन्तिम समय",
     "free_games.rules": "समावेश गरेका शब्दमध्ये एउटा मिले पुग्छ। बाहिर राखेका शब्दले प्राथमिकता पाउँछन्।",
-    "free_games.price": "न्यूनतम नियमित मूल्य"
+    "free_games.price": "न्यूनतम नियमित मूल्य",
+    "free_games.stores": "स्टोरहरू",
+    "free_games.positive": "सकारात्मक समीक्षा",
+    "free_games.reviews": "समीक्षाको सङ्ख्या",
+    "free_games.unknown": "अधुरो जानकारी स्वीकार्नुहोस्",
+    "free_games.filters": "फिल्टरहरू",
+    "free_games.minimum": "न्यूनतम",
+    "free_games.missing_rule": "मूल्य वा रेटिङ नभएको गेमलाई पनि स्वीकार्न सक्नुहुन्छ। अरू फिल्टर लागू रहन्छन्।"
   },
   "no": {
     "free_games.title": "Gratis spill",
@@ -877,7 +1430,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Til",
     "free_games.rules": "Ett treff blant ordene som er tatt med, er nok. Unntak har forrang.",
-    "free_games.price": "Laveste ordinære pris"
+    "free_games.price": "Laveste ordinære pris",
+    "free_games.stores": "Butikker",
+    "free_games.positive": "Positive anmeldelser",
+    "free_games.reviews": "Antall anmeldelser",
+    "free_games.unknown": "Tillat manglende data",
+    "free_games.filters": "Filtre",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Du kan tillate spill uten pris eller vurdering. De andre filtrene gjelder fortsatt."
   },
   "os": {
     "free_games.title": "Æнæаргъ хъæзтытæ",
@@ -888,7 +1448,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Уæнг",
     "free_games.rules": "Бахаст ныхæстæй иу куы бафæлгъау уа, уæд уый фаг у. Рахаст ныхæстæ фыццаг сты.",
-    "free_games.price": "Рæстæгонд аргъы дæлдæр арæн"
+    "free_games.price": "Рæстæгонд аргъы дæлдæр арæн",
+    "free_games.stores": "Дукæнтæ",
+    "free_games.positive": "Хорз фиппаинæгтæ",
+    "free_games.reviews": "Фиппаинæгты нымæц",
+    "free_games.unknown": "Æнæххæст бæрæггæнæнтæ рауадз",
+    "free_games.filters": "Фильтртæ",
+    "free_games.minimum": "Къаддæр",
+    "free_games.missing_rule": "Аргъ кæнæ аккаст куы нæ уа, уæд дæ бон у хъазт рауадзын. Æндæр фильтртæ куыст кæнынц."
   },
   "pap": {
     "free_games.title": "Wega grátis",
@@ -899,7 +1466,14 @@
     "free_games.term": "Teksto",
     "free_games.until": "Te ku",
     "free_games.rules": "Ta basta si un di e palabranan inkluí ta kuadra. Eksklushon tin prioridat.",
-    "free_games.price": "Preis regular mínimo"
+    "free_games.price": "Preis regular mínimo",
+    "free_games.stores": "Tienda",
+    "free_games.positive": "Reseña positivo",
+    "free_games.reviews": "Kantidat di reseña",
+    "free_games.unknown": "Aseptá dato inkompleto",
+    "free_games.filters": "Filtro",
+    "free_games.minimum": "Mínimo",
+    "free_games.missing_rule": "Bo por aseptá un wega sin preis òf balorashon. E otro filtronan ta sigui na vigor."
   },
   "ps": {
     "free_games.title": "وړیا لوبې",
@@ -910,7 +1484,14 @@
     "free_games.term": "متن",
     "free_games.until": "تر",
     "free_games.rules": "له شاملو کلمو څخه د یوې کلمې سمون بس دی. مستثنا شوې کلمې لومړیتوب لري.",
-    "free_games.price": "لږ تر لږه عادي بیه"
+    "free_games.price": "لږ تر لږه عادي بیه",
+    "free_games.stores": "پلورنځي",
+    "free_games.positive": "مثبتې بیاکتنې",
+    "free_games.reviews": "د بیاکتنو شمېر",
+    "free_games.unknown": "نیمګړي معلومات ومنئ",
+    "free_games.filters": "چاڼګرونه",
+    "free_games.minimum": "لږ تر لږه",
+    "free_games.missing_rule": "که بیه یا درجه نه وي، لوبه منلی شئ. نور چاڼګرونه لا هم پلي کېږي."
   },
   "fa": {
     "free_games.title": "بازی‌های رایگان",
@@ -921,7 +1502,14 @@
     "free_games.term": "متن",
     "free_games.until": "تا",
     "free_games.rules": "تطابق با یکی از عبارت‌های انتخابی کافی است. عبارت‌های مستثنا اولویت دارند.",
-    "free_games.price": "حداقل قیمت معمول"
+    "free_games.price": "حداقل قیمت معمول",
+    "free_games.stores": "فروشگاه‌ها",
+    "free_games.positive": "نقدهای مثبت",
+    "free_games.reviews": "تعداد نقدها",
+    "free_games.unknown": "پذیرش اطلاعات ناقص",
+    "free_games.filters": "فیلترها",
+    "free_games.minimum": "حداقل",
+    "free_games.missing_rule": "اگر قیمت یا امتیاز مشخص نیست، می‌توانید بازی را بپذیرید. فیلترهای دیگر همچنان اعمال می‌شوند."
   },
   "pa": {
     "free_games.title": "ਮੁਫ਼ਤ ਗੇਮਾਂ",
@@ -932,7 +1520,14 @@
     "free_games.term": "ਲਿਖਤ",
     "free_games.until": "ਆਖ਼ਰੀ ਸਮਾਂ",
     "free_games.rules": "ਸ਼ਾਮਲ ਕੀਤੇ ਸ਼ਬਦਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦਾ ਮੇਲ ਕਾਫ਼ੀ ਹੈ। ਬਾਹਰ ਰੱਖੇ ਸ਼ਬਦਾਂ ਨੂੰ ਪਹਿਲ ਮਿਲਦੀ ਹੈ।",
-    "free_games.price": "ਘੱਟੋ-ਘੱਟ ਆਮ ਕੀਮਤ"
+    "free_games.price": "ਘੱਟੋ-ਘੱਟ ਆਮ ਕੀਮਤ",
+    "free_games.stores": "ਸਟੋਰ",
+    "free_games.positive": "ਸਕਾਰਾਤਮਕ ਸਮੀਖਿਆਵਾਂ",
+    "free_games.reviews": "ਸਮੀਖਿਆਵਾਂ ਦੀ ਗਿਣਤੀ",
+    "free_games.unknown": "ਅਧੂਰੀ ਜਾਣਕਾਰੀ ਸਵੀਕਾਰ ਕਰੋ",
+    "free_games.filters": "ਫਿਲਟਰ",
+    "free_games.minimum": "ਘੱਟੋ-ਘੱਟ",
+    "free_games.missing_rule": "ਜੇ ਕੀਮਤ ਜਾਂ ਰੇਟਿੰਗ ਨਹੀਂ ਹੈ ਤਾਂ ਵੀ ਤੁਸੀਂ ਗੇਮ ਸਵੀਕਾਰ ਕਰ ਸਕਦੇ ਹੋ। ਬਾਕੀ ਫਿਲਟਰ ਲਾਗੂ ਰਹਿਣਗੇ।"
   },
   "rom": {
     "free_games.title": "Khelimata bipokinde",
@@ -943,7 +1538,14 @@
     "free_games.term": "Tèksto",
     "free_games.until": "Ʒi ka",
     "free_games.rules": "Dosta si te avel jekh alav andar e thode andre. E mukhle avri aven angle.",
-    "free_games.price": "Maj tikno kosto de sakodives"
+    "free_games.price": "Maj tikno kosto de sakodives",
+    "free_games.stores": "Dukjàna",
+    "free_games.positive": "Laćhe gîndurǎ",
+    "free_games.reviews": "Gindo e gîndurenqo",
+    "free_games.unknown": "Le biperde dàta",
+    "free_games.filters": "Filtrurǎ",
+    "free_games.minimum": "Maj tikno",
+    "free_games.missing_rule": "Te na si o kosto vaj o molipe, šaj les o khelipen. E aver filtrurǎ keren buti dureder."
   },
   "ro": {
     "free_games.title": "Jocuri gratuite",
@@ -954,7 +1556,14 @@
     "free_games.term": "Text",
     "free_games.until": "Până la",
     "free_games.rules": "E suficient să se potrivească un singur termen inclus. Excluderile au prioritate.",
-    "free_games.price": "Preț obișnuit minim"
+    "free_games.price": "Preț obișnuit minim",
+    "free_games.stores": "Magazine",
+    "free_games.positive": "Recenzii pozitive",
+    "free_games.reviews": "Număr de recenzii",
+    "free_games.unknown": "Acceptă date lipsă",
+    "free_games.filters": "Filtre",
+    "free_games.minimum": "Minim",
+    "free_games.missing_rule": "Poți accepta jocuri fără preț sau evaluare. Celelalte filtre se aplică în continuare."
   },
   "sm": {
     "free_games.title": "Taʻaloga e maua fua",
@@ -965,7 +1574,14 @@
     "free_games.term": "Tusitusiga",
     "free_games.until": "Seʻia oʻo i le",
     "free_games.rules": "Ua lava pe a fetaui se upu e tasi o loo aofia ai. E faamuamua upu ua lē aofia ai.",
-    "free_games.price": "Tau masani aupito maualalo"
+    "free_games.price": "Tau masani aupito maualalo",
+    "free_games.stores": "Faleoloa",
+    "free_games.positive": "Iloiloga lelei",
+    "free_games.reviews": "Aofaʻi o iloiloga",
+    "free_games.unknown": "Talia faamatalaga e lē atoa",
+    "free_games.filters": "Faamama",
+    "free_games.minimum": "Aupito maualalo",
+    "free_games.missing_rule": "E mafai ona e talia se taaloga pe a leai se tau po o se togi. E aogā pea isi faamama."
   },
   "sa": {
     "free_games.title": "निःशुल्कक्रीडाः",
@@ -976,7 +1592,14 @@
     "free_games.term": "पाठः",
     "free_games.until": "अन्तिमसमयः",
     "free_games.rules": "समाविष्टपदेषु एकस्य मेलनं पर्याप्तम्। वर्जितपदानां प्राधान्यम् अस्ति।",
-    "free_games.price": "न्यूनतमं सामान्यमूल्यम्"
+    "free_games.price": "न्यूनतमं सामान्यमूल्यम्",
+    "free_games.stores": "आपणाः",
+    "free_games.positive": "अनुकूलसमीक्षाः",
+    "free_games.reviews": "समीक्षाणां सङ्ख्या",
+    "free_games.unknown": "अपूर्णसूचनाः स्वीकरोतु",
+    "free_games.filters": "चयननियमाः",
+    "free_games.minimum": "न्यूनतमम्",
+    "free_games.missing_rule": "मूल्यस्य वा मूल्याङ्कनस्य अभावेऽपि क्रीडां स्वीकर्तुं शक्नोषि। अन्ये चयननियमाः प्रवर्तन्ते।"
   },
   "st": {
     "free_games.title": "Lipapali tsa mahala",
@@ -987,7 +1610,14 @@
     "free_games.term": "Mongolo",
     "free_games.until": "Ho fihlela",
     "free_games.rules": "Ho lekane hore lentsoe le le leng le kenyellelitsoeng le lumellane. A qheletsoeng ka thōko a tla pele.",
-    "free_games.price": "Theko e tlase ka ho fetisisa e tloaelehileng"
+    "free_games.price": "Theko e tlaase e tloaelehileng",
+    "free_games.stores": "Mabenkele",
+    "free_games.positive": "Maikutlo a matle",
+    "free_games.reviews": "Palo ea maikutlo",
+    "free_games.unknown": "Amohela lintlha tse sieo",
+    "free_games.filters": "Lisefe",
+    "free_games.minimum": "Bonyane",
+    "free_games.missing_rule": "U ka amohela papali e se nang theko kapa lintlha tsa boleng. Lisefe tse ling li ntse li sebetsa."
   },
   "si": {
     "free_games.title": "නොමිලේ ක්‍රීඩා",
@@ -998,7 +1628,14 @@
     "free_games.term": "පෙළ",
     "free_games.until": "අවසන් වේලාව",
     "free_games.rules": "ඇතුළත් කළ වචනවලින් එකක් ගැළපීම ප්‍රමාණවත්. බැහැර කළ වචනවලට ප්‍රමුඛත්වය හිමි වේ.",
-    "free_games.price": "අවම සාමාන්‍ය මිල"
+    "free_games.price": "අවම සාමාන්‍ය මිල",
+    "free_games.stores": "වෙළඳසැල්",
+    "free_games.positive": "හොඳ සමාලෝචන",
+    "free_games.reviews": "සමාලෝචන ගණන",
+    "free_games.unknown": "අසම්පූර්ණ දත්ත පිළිගන්න",
+    "free_games.filters": "පෙරහන්",
+    "free_games.minimum": "අවමය",
+    "free_games.missing_rule": "මිලක් හෝ ශ්‍රේණිගත කිරීමක් නැති ක්‍රීඩා පිළිගත හැකිය. අනෙක් පෙරහන් දිගටම ක්‍රියාත්මකයි."
   },
   "sk": {
     "free_games.title": "Hry zadarmo",
@@ -1009,7 +1646,14 @@
     "free_games.term": "Text",
     "free_games.until": "Do",
     "free_games.rules": "Stačí zhoda s jedným zahrnutým výrazom. Vylúčené výrazy majú prednosť.",
-    "free_games.price": "Minimálna bežná cena"
+    "free_games.price": "Minimálna bežná cena",
+    "free_games.stores": "Obchody",
+    "free_games.positive": "Kladné recenzie",
+    "free_games.reviews": "Počet recenzií",
+    "free_games.unknown": "Povoliť neúplné údaje",
+    "free_games.filters": "Filtre",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Môžeš povoliť hry bez ceny alebo hodnotenia. Ostatné filtre zostávajú aktívne."
   },
   "sl": {
     "free_games.title": "Brezplačne igre",
@@ -1020,7 +1664,14 @@
     "free_games.term": "Besedilo",
     "free_games.until": "Do",
     "free_games.rules": "Zadošča ujemanje z enim vključenim izrazom. Izključeni izrazi imajo prednost.",
-    "free_games.price": "Najnižja redna cena"
+    "free_games.price": "Najnižja redna cena",
+    "free_games.stores": "Trgovine",
+    "free_games.positive": "Pozitivne ocene",
+    "free_games.reviews": "Število ocen",
+    "free_games.unknown": "Dovoli nepopolne podatke",
+    "free_games.filters": "Filtri",
+    "free_games.minimum": "Najmanj",
+    "free_games.missing_rule": "Dovoliš lahko igre brez cene ali ocene. Drugi filtri še vedno veljajo."
   },
   "so": {
     "free_games.title": "Ciyaaro bilaash ah",
@@ -1031,7 +1682,14 @@
     "free_games.term": "Qoraal",
     "free_games.until": "Ilaa",
     "free_games.rules": "Hal eray oo ku jira kuwa la doortay ayaa ku filan. Erayada laga reebay ayaa mudnaan leh.",
-    "free_games.price": "Qiimaha caadiga ah ee ugu yar"
+    "free_games.price": "Qiimaha caadiga ugu hooseeya",
+    "free_games.stores": "Dukaamada",
+    "free_games.positive": "Faallooyinka wanaagsan",
+    "free_games.reviews": "Tirada faallooyinka",
+    "free_games.unknown": "Aqbal xog aan buuxin",
+    "free_games.filters": "Shaandhooyinka",
+    "free_games.minimum": "Ugu yaraan",
+    "free_games.missing_rule": "Waad oggolaan kartaa ciyaar aan lahayn qiime ama darajo. Shaandhooyinka kale way sii shaqaynayaan."
   },
   "su": {
     "free_games.title": "Kaulinan haratis",
@@ -1042,7 +1700,14 @@
     "free_games.term": "Téks",
     "free_games.until": "Nepi ka",
     "free_games.rules": "Cukup aya hiji kecap anu diasupkeun cocog. Kecap anu diiwalkeun diutamakeun.",
-    "free_games.price": "Harga biasa panghandapna"
+    "free_games.price": "Harga biasa panghandapna",
+    "free_games.stores": "Toko",
+    "free_games.positive": "Ulasan hadé",
+    "free_games.reviews": "Jumlah ulasan",
+    "free_games.unknown": "Tarima data teu lengkep",
+    "free_games.filters": "Saringan",
+    "free_games.minimum": "Pangsaeutikna",
+    "free_games.missing_rule": "Lamun harga atawa peunteun teu aya, kaulinan bisa ditarima. Saringan séjén tetep lumaku."
   },
   "sw": {
     "free_games.title": "Michezo ya bure",
@@ -1053,7 +1718,14 @@
     "free_games.term": "Maandishi",
     "free_games.until": "Hadi",
     "free_games.rules": "Inatosha kulinganisha neno moja lililojumuishwa. Maneno yaliyotengwa yanapewa kipaumbele.",
-    "free_games.price": "Bei ya kawaida ya chini zaidi"
+    "free_games.price": "Bei ya kawaida ya chini",
+    "free_games.stores": "Maduka",
+    "free_games.positive": "Maoni mazuri",
+    "free_games.reviews": "Idadi ya maoni",
+    "free_games.unknown": "Kubali data pungufu",
+    "free_games.filters": "Vichujio",
+    "free_games.minimum": "Kiwango cha chini",
+    "free_games.missing_rule": "Unaweza kuruhusu michezo isiyo na bei au ukadiriaji. Vichujio vingine bado vinatumika."
   },
   "sv": {
     "free_games.title": "Gratisspel",
@@ -1064,7 +1736,14 @@
     "free_games.term": "Text",
     "free_games.until": "Till",
     "free_games.rules": "Det räcker med en träff bland de ord som ska tas med. Undantag har företräde.",
-    "free_games.price": "Lägsta ordinarie pris"
+    "free_games.price": "Lägsta ordinarie pris",
+    "free_games.stores": "Butiker",
+    "free_games.positive": "Positiva recensioner",
+    "free_games.reviews": "Antal recensioner",
+    "free_games.unknown": "Tillåt saknade uppgifter",
+    "free_games.filters": "Filter",
+    "free_games.minimum": "Minst",
+    "free_games.missing_rule": "Du kan tillåta spel utan pris eller betyg. Övriga filter gäller fortfarande."
   },
   "tg": {
     "free_games.title": "Бозиҳои ройгон",
@@ -1075,7 +1754,14 @@
     "free_games.term": "Матн",
     "free_games.until": "То",
     "free_games.rules": "Мувофиқати яке аз калимаҳои дохилшуда кофист. Калимаҳои истисношуда бартарӣ доранд.",
-    "free_games.price": "Ҳадди поёнии нархи маъмулӣ"
+    "free_games.price": "Ҳадди поёнии нархи маъмулӣ",
+    "free_games.stores": "Мағозаҳо",
+    "free_games.positive": "Шарҳҳои мусбат",
+    "free_games.reviews": "Шумораи шарҳҳо",
+    "free_games.unknown": "Қабули маълумоти нопурра",
+    "free_games.filters": "Полойишҳо",
+    "free_games.minimum": "Ҳадди ақал",
+    "free_games.missing_rule": "Агар нарх ё баҳо набошад, метавонед бозиро қабул кунед. Полойишҳои дигар амал мекунанд."
   },
   "ta": {
     "free_games.title": "இலவச விளையாட்டுகள்",
@@ -1086,7 +1772,14 @@
     "free_games.term": "உரை",
     "free_games.until": "முடிவு நேரம்",
     "free_games.rules": "சேர்த்த சொற்களில் ஒன்று பொருந்தினால் போதும். விலக்கிய சொற்களுக்கு முன்னுரிமை உண்டு.",
-    "free_games.price": "குறைந்தபட்ச வழக்கமான விலை"
+    "free_games.price": "குறைந்தபட்ச வழக்கமான விலை",
+    "free_games.stores": "கடைகள்",
+    "free_games.positive": "நேர்மறை மதிப்புரைகள்",
+    "free_games.reviews": "மதிப்புரைகளின் எண்ணிக்கை",
+    "free_games.unknown": "முழுமையற்ற தரவை ஏற்கவும்",
+    "free_games.filters": "வடிகட்டிகள்",
+    "free_games.minimum": "குறைந்தபட்சம்",
+    "free_games.missing_rule": "விலை அல்லது மதிப்பீடு இல்லாத விளையாட்டுகளையும் ஏற்கலாம். மற்ற வடிகட்டிகள் தொடர்ந்து செயல்படும்."
   },
   "tet": {
     "free_games.title": "Jogu grátis",
@@ -1097,7 +1790,14 @@
     "free_games.term": "Testu",
     "free_games.until": "To’o",
     "free_games.rules": "Basta liafuan ida ne’ebé inklui mak hanesan. Liafuan ne’ebé esklui iha prioridade.",
-    "free_games.price": "Presu normál mínimu"
+    "free_games.price": "Presu normál mínimu",
+    "free_games.stores": "Loja sira",
+    "free_games.positive": "Revizaun pozitiva",
+    "free_games.reviews": "Númeru revizaun",
+    "free_games.unknown": "Simu dadus la kompletu",
+    "free_games.filters": "Filtru sira",
+    "free_games.minimum": "Mínimu",
+    "free_games.missing_rule": "Bele simu jogu ne’ebé laiha presu ka avaliasaun. Filtru seluk kontinua aplika."
   },
   "th": {
     "free_games.title": "เกมฟรี",
@@ -1108,7 +1808,14 @@
     "free_games.term": "ข้อความ",
     "free_games.until": "ถึง",
     "free_games.rules": "ตรงกับคำที่ให้รวมเพียงคำเดียวก็พอ คำที่ยกเว้นจะมีผลก่อน",
-    "free_games.price": "ราคาปกติขั้นต่ำ"
+    "free_games.price": "ราคาปกติขั้นต่ำ",
+    "free_games.stores": "ร้านค้า",
+    "free_games.positive": "บทวิจารณ์เชิงบวก",
+    "free_games.reviews": "จำนวนบทวิจารณ์",
+    "free_games.unknown": "ยอมรับข้อมูลไม่ครบ",
+    "free_games.filters": "ตัวกรอง",
+    "free_games.minimum": "ขั้นต่ำ",
+    "free_games.missing_rule": "คุณอนุญาตให้แสดงเกมที่ไม่มีราคาหรือคะแนนได้ ตัวกรองอื่นยังคงทำงาน"
   },
   "ti": {
     "free_games.title": "ነጻ ጸወታታት",
@@ -1119,7 +1826,14 @@
     "free_games.term": "ጽሑፍ",
     "free_games.until": "ክሳብ",
     "free_games.rules": "ካብቶም ዝተኻተቱ ቃላት ሓደ እንተሰማሚዑ ይኣክል። ዝተገለሉ ቃላት ቀዳምነት ኣለዎም።",
-    "free_games.price": "ዝተሓተ ልሙድ ዋጋ"
+    "free_games.price": "ዝተሓተ ልሙድ ዋጋ",
+    "free_games.stores": "ድኳናት",
+    "free_games.positive": "ኣወንታዊ ገምጋማት",
+    "free_games.reviews": "ብዝሒ ገምጋማት",
+    "free_games.unknown": "ዘይተማልአ ሓበሬታ ተቐበል",
+    "free_games.filters": "መጻረዪታት",
+    "free_games.minimum": "ዝተሓተ",
+    "free_games.missing_rule": "ዋጋ ወይ ደረጃ እንተዘይተገሊጹ ነቲ ጸወታ ክትቅበሎ ትኽእል። ካልኦት መጻረዪታት ይሰርሑ እዮም።"
   },
   "tr": {
     "free_games.title": "Ücretsiz oyunlar",
@@ -1130,7 +1844,14 @@
     "free_games.term": "Metin",
     "free_games.until": "Bitiş",
     "free_games.rules": "Dahil edilen terimlerden birinin eşleşmesi yeterlidir. Hariç tutulanlar önceliklidir.",
-    "free_games.price": "En düşük normal fiyat"
+    "free_games.price": "En düşük normal fiyat",
+    "free_games.stores": "Mağazalar",
+    "free_games.positive": "Olumlu incelemeler",
+    "free_games.reviews": "İnceleme sayısı",
+    "free_games.unknown": "Eksik verilere izin ver",
+    "free_games.filters": "Filtreler",
+    "free_games.minimum": "En az",
+    "free_games.missing_rule": "Fiyatı veya puanı belirtilmeyen oyunlara izin verebilirsin. Diğer filtreler geçerli kalır."
   },
   "tyv": {
     "free_games.title": "Төлевири чок оюннар",
@@ -1141,7 +1862,14 @@
     "free_games.term": "Сөзүглел",
     "free_games.until": "Чедир",
     "free_games.rules": "Киирген сөстерниң бирээзи дүгжүр болза четчир. Үндүрген сөстер баштай.",
-    "free_games.price": "Эң эвээш чаңгыс үнелге"
+    "free_games.price": "Эң эвээш чаңгыс үнелге",
+    "free_games.stores": "Магазиннер",
+    "free_games.positive": "Эки үнелелдер",
+    "free_games.reviews": "Үнелелдер саны",
+    "free_games.unknown": "Долду эвес медээни алыр",
+    "free_games.filters": "Шүүрлер",
+    "free_games.minimum": "Эң эвээш",
+    "free_games.missing_rule": "Өртек азы үнелел чок болза-даа, оюнну алыр болур. Өске шүүрлер ажылдаар."
   },
   "udm": {
     "free_games.title": "Дунтэк шудонъёс",
@@ -1152,7 +1880,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Пум",
     "free_games.rules": "Пыртэм кылъёслэн одӥгез ик тура ке, тырме. Поттэм кылъёс нырысь.",
-    "free_games.price": "Туж пичи яланъя дун"
+    "free_games.price": "Туж пичи яланъя дун",
+    "free_games.stores": "Лавкаос",
+    "free_games.positive": "Ӟеч малпанъёс",
+    "free_games.reviews": "Малпанъёслэн лыдзы",
+    "free_games.unknown": "Тырмымтэ ивортӥзэ басьтыны",
+    "free_games.filters": "Фильтръёс",
+    "free_games.minimum": "Туж пичи",
+    "free_games.missing_rule": "Дунэз яке дунъямез ӧвӧл ке но, шудонэз басьтыны луэ. Мукет фильтръёс ужало."
   },
   "uk": {
     "free_games.title": "Безкоштовні ігри",
@@ -1163,7 +1898,14 @@
     "free_games.term": "Текст",
     "free_games.until": "До",
     "free_games.rules": "Достатньо збігу з одним із включених виразів. Винятки мають пріоритет.",
-    "free_games.price": "Мінімальна звичайна ціна"
+    "free_games.price": "Мінімальна звичайна ціна",
+    "free_games.stores": "Магазини",
+    "free_games.positive": "Схвальні відгуки",
+    "free_games.reviews": "Кількість відгуків",
+    "free_games.unknown": "Дозволити неповні дані",
+    "free_games.filters": "Фільтри",
+    "free_games.minimum": "Мінімум",
+    "free_games.missing_rule": "Можна дозволити ігри без ціни або оцінки. Решта фільтрів діятиме й надалі."
   },
   "vi": {
     "free_games.title": "Trò chơi miễn phí",
@@ -1174,7 +1916,14 @@
     "free_games.term": "Văn bản",
     "free_games.until": "Đến",
     "free_games.rules": "Chỉ cần khớp một từ khóa đã thêm. Từ khóa loại trừ được ưu tiên.",
-    "free_games.price": "Giá thông thường tối thiểu"
+    "free_games.price": "Giá thông thường tối thiểu",
+    "free_games.stores": "Cửa hàng",
+    "free_games.positive": "Đánh giá tích cực",
+    "free_games.reviews": "Số lượt đánh giá",
+    "free_games.unknown": "Chấp nhận thiếu dữ liệu",
+    "free_games.filters": "Bộ lọc",
+    "free_games.minimum": "Tối thiểu",
+    "free_games.missing_rule": "Bạn có thể cho phép trò chơi thiếu giá hoặc điểm đánh giá. Các bộ lọc khác vẫn áp dụng."
   },
   "cy": {
     "free_games.title": "Gemau am ddim",
@@ -1185,7 +1934,14 @@
     "free_games.term": "Testun",
     "free_games.until": "Tan",
     "free_games.rules": "Mae cyfateb i un term sydd wedi’i gynnwys yn ddigon. Eithriadau sy’n cael blaenoriaeth.",
-    "free_games.price": "Isafswm y pris arferol"
+    "free_games.price": "Isafswm y pris arferol",
+    "free_games.stores": "Siopau",
+    "free_games.positive": "Adolygiadau cadarnhaol",
+    "free_games.reviews": "Nifer yr adolygiadau",
+    "free_games.unknown": "Caniatáu data anghyflawn",
+    "free_games.filters": "Hidlwyr",
+    "free_games.minimum": "Isafswm",
+    "free_games.missing_rule": "Gelli di ganiatáu gemau heb bris neu sgôr. Mae’r hidlwyr eraill yn dal yn weithredol."
   },
   "xh": {
     "free_games.title": "Imidlalo yasimahla",
@@ -1196,7 +1952,14 @@
     "free_games.term": "Umbhalo",
     "free_games.until": "De kube",
     "free_games.rules": "Kwanele ukuba igama elinye kwaqukiweyo lihambelane. Amagama angaqukwanga abaluleke kuqala.",
-    "free_games.price": "Elona xabiso liphantsi liqhelekileyo"
+    "free_games.price": "Ixabiso eliphantsi lesiqhelo",
+    "free_games.stores": "Iivenkile",
+    "free_games.positive": "Uphononongo oluhle",
+    "free_games.reviews": "Inani lophononongo",
+    "free_games.unknown": "Vumela inkcazelo engekhoyo",
+    "free_games.filters": "Izihluzi",
+    "free_games.minimum": "Ubuncinane",
+    "free_games.missing_rule": "Ungavumela imidlalo engenaxabiso okanye engenamanqaku. Ezinye izihluzi zisasebenza."
   },
   "sah": {
     "free_games.title": "Босхо оонньуулар",
@@ -1207,7 +1970,14 @@
     "free_games.term": "Тиэкис",
     "free_games.until": "Диэри",
     "free_games.rules": "Киллэриллибит тыллартан биирдэрэ сөп түбэстэҕинэ, наада. Таһаарыллыбыт тыллар бастакы уочараттаахтар.",
-    "free_games.price": "Көннөрү сыанатын намыһаҕа"
+    "free_games.price": "Көннөрү сыанатын намыһаҕа",
+    "free_games.stores": "Маҕаһыыннар",
+    "free_games.positive": "Үтүө санаалар",
+    "free_games.reviews": "Санаалар ахсааннара",
+    "free_games.unknown": "Толорута суох дааннайдары ыл",
+    "free_games.filters": "Сиидэлэр",
+    "free_games.minimum": "Саамай аҕыйах",
+    "free_games.missing_rule": "Сыаната эбэтэр сыанабыла суох буоллаҕына да оонньууну ылыаххын сөп. Атын сиидэлэр үлэлииллэр."
   },
   "yo": {
     "free_games.title": "Àwọn eré ọ̀fẹ́",
@@ -1218,7 +1988,14 @@
     "free_games.term": "Ọ̀rọ̀",
     "free_games.until": "Títí dé",
     "free_games.rules": "Tí ọ̀kan lára àwọn ọ̀rọ̀ tí a fi kún un bá bára mu, ó tó. Àwọn ọ̀rọ̀ tí a yọ sọ́tọ̀ ló kọ́kọ́ ṣe pàtàkì.",
-    "free_games.price": "Iye owó déédéé tó kéré jù"
+    "free_games.price": "Iye owó déédéé tó kéré jù",
+    "free_games.stores": "Àwọn ilé ìtajà",
+    "free_games.positive": "Àwọn àyẹ̀wò rere",
+    "free_games.reviews": "Iye àyẹ̀wò",
+    "free_games.unknown": "Gba ìsọfúnni tí kò pé",
+    "free_games.filters": "Àwọn àsẹ́",
+    "free_games.minimum": "Ó kéré tán",
+    "free_games.missing_rule": "O lè gba eré tí kò ní iye owó tàbí òṣùwọ̀n. Àwọn àsẹ́ tó kù ṣì ń ṣiṣẹ́."
   },
   "zu": {
     "free_games.title": "Imidlalo yamahhala",
@@ -1229,7 +2006,14 @@
     "free_games.term": "Umbhalo",
     "free_games.until": "Kuze kube",
     "free_games.rules": "Kwanele uma kufana igama elilodwa kwafakiwe. Amagama akhishiwe eza kuqala.",
-    "free_games.price": "Intengo evamile ephansi kakhulu"
+    "free_games.price": "Intengo evamile ephansi",
+    "free_games.stores": "Izitolo",
+    "free_games.positive": "Izibuyekezo ezinhle",
+    "free_games.reviews": "Inani lezibuyekezo",
+    "free_games.unknown": "Vumela ulwazi olungaphelele",
+    "free_games.filters": "Izihlungi",
+    "free_games.minimum": "Okungenani",
+    "free_games.missing_rule": "Ungavumela imidlalo engenantengo noma isilinganiso. Ezinye izihlungi zisasebenza."
   },
   "ko": {
     "free_games.title": "무료 게임",
@@ -1240,7 +2024,14 @@
     "free_games.term": "검색어",
     "free_games.until": "종료",
     "free_games.rules": "포함할 문구 중 하나만 일치해도 됩니다. 제외 조건이 우선합니다.",
-    "free_games.price": "최소 정가"
+    "free_games.price": "최소 정가",
+    "free_games.stores": "스토어",
+    "free_games.positive": "긍정적 평가",
+    "free_games.reviews": "평가 수",
+    "free_games.unknown": "정보가 부족해도 허용",
+    "free_games.filters": "필터",
+    "free_games.minimum": "최소",
+    "free_games.missing_rule": "가격이나 평가 정보가 없는 게임도 허용할 수 있습니다. 다른 필터는 그대로 적용됩니다."
   },
   "aa": {
     "free_games.title": "Mekla sinni digiritte",
@@ -1251,7 +2042,14 @@
     "free_games.term": "Kutbe",
     "free_games.until": "Fanah",
     "free_games.rules": "Osiseen kutbek inki numma yekke wayta. Ibaak reeben kutbe naharsi.",
-    "free_games.price": "Qaada qarkaytuuk dagah"
+    "free_games.price": "Qaada qarkaytuuk dagah",
+    "free_games.stores": "Dukaakini",
+    "free_games.positive": "Meqe mablooli",
+    "free_games.reviews": "Mabloolih ixxima",
+    "free_games.unknown": "Dudda sinni oyti oggol",
+    "free_games.filters": "Doorit madqooqi",
+    "free_games.minimum": "Dagah",
+    "free_games.missing_rule": "Qarkaytu akkek miica maliiniki digir oggolam duuddah. Gersi doorit madqooqi taamita."
   },
   "ab": {
     "free_games.title": "Ахәыда ахәмаррақәа",
@@ -1262,7 +2060,14 @@
     "free_games.term": "Атекст",
     "free_games.until": "Анҵәамҭа",
     "free_games.rules": "Иацҵоу аҵакықәа руаӡәк иааиур азхоит. Иаԥыху аҵакықәа раԥхьатәиқәа роуп.",
-    "free_games.price": "Ацқьа ахә еиҵоу"
+    "free_games.price": "Ацқьа ахә еиҵоу",
+    "free_games.stores": "Адәқьанқәа",
+    "free_games.positive": "Агәаанагарақәа бзиақәа",
+    "free_games.reviews": "Агәаанагарақәа рызшәага",
+    "free_games.unknown": "Инагӡам адыррақәа рыдкылара",
+    "free_games.filters": "Афильтрқәа",
+    "free_games.minimum": "Еиҵамзар",
+    "free_games.missing_rule": "Ахәы ма ахәшьара ыҟазарым, ахәмара адкылара шәылшоит. Егьырҭ афильтрқәа аус руеит."
   },
   "as": {
     "free_games.title": "বিনামূলীয়া গেম",
@@ -1273,7 +2078,14 @@
     "free_games.term": "লিখনী",
     "free_games.until": "শেষ সময়",
     "free_games.rules": "অন্তৰ্ভুক্ত কৰা যিকোনো এটা লিখনী মিলিলেই হয়। বাদ দিয়াৰ নিয়মে অগ্ৰাধিকাৰ পায়।",
-    "free_games.price": "সৰ্বনিম্ন নিয়মীয়া মূল্য"
+    "free_games.price": "সৰ্বনিম্ন নিয়মীয়া মূল্য",
+    "free_games.stores": "ষ্ট’ৰসমূহ",
+    "free_games.positive": "ইতিবাচক পৰ্যালোচনা",
+    "free_games.reviews": "পৰ্যালোচনাৰ সংখ্যা",
+    "free_games.unknown": "তথ্য নাথাকিলেও গ্ৰহণ কৰক",
+    "free_games.filters": "ফিল্টাৰসমূহ",
+    "free_games.minimum": "ন্যূনতম",
+    "free_games.missing_rule": "মূল্য বা ৰেটিং নাথাকিলেও আপুনি গেমটো গ্ৰহণ কৰিব পাৰে। আন ফিল্টাৰসমূহ আগৰ দৰেই প্ৰযোজ্য হ’ব।"
   },
   "bm-Nkoo": {
     "free_games.title": "ߕߏߟߏ߲ ߜߊ߲ߛߊ߲ ߠߎ߬",
@@ -1284,7 +2096,14 @@
     "free_games.term": "ߞߟߏߜߍ",
     "free_games.until": "ߝߏ߫",
     "free_games.rules": "ߣߌ߫ ߞߎߡߊ ߝߙߊߣߍ߲ ߞߋߟߋ߲߫ ߦߋߣߍ߲߫ ߊ߬ ߞߣߐ߫߸ ߏ߬ ߓߍ߫. ߞߎߡߊ ߓߐߣߍ߲ ߠߎ߬ ߦߋ߫ ߝߟߐ ߦߋ߫.",
-    "free_games.price": "ߛߐ߲ߞߐ ߞߐ߬ߙߐ ߘߐ߯ߡߊ߲"
+    "free_games.price": "ߛߐ߲ߞߐ ߞߐ߬ߙߐ ߘߐ߯ߡߊ߲",
+    "free_games.stores": "ߝߌ߬ߙߌ߬ߥߊ߬ߟߋ ߟߎ߬",
+    "free_games.positive": "ߡߌ߬ߙߌ߲߬ߦߊ ߢߌߡߊ ߟߎ߬",
+    "free_games.reviews": "ߡߌ߬ߙߌ߲߬ߦߊ ߟߎ߬ ߤߊߞߍ",
+    "free_games.unknown": "ߛߐ߲߬ ߞߎ߲߬ߠߊ߬ߘߏ߲ ߘߊߝߊߓߊߟߌ ߡߊ߬",
+    "free_games.filters": "ߛߍ߬ߜߍ߬ߟߌ ߛߊߙߌߦߊ ߟߎ߬",
+    "free_games.minimum": "ߘߐ߯ߡߊ߲",
+    "free_games.missing_rule": "ߣߌ߫ ߛߐ߲ߞߐ ߥߟߊ߫ ߡߊ߬ߖߊ߬ߕߋ߬ߟߌ ߕߍ߫ ߦߋ߲߬߸ ߌ ߛߋ߫ ߘߌ߫ ߛߐ߲߬ ߕߏߟߏ߲ ߡߊ߬. ߛߊߙߌߦߊ ߕߐ߭ ߟߎ߬ ߦߋ߫ ߓߊ߯ߙߊ ߟߊ߫ ߤߊߟߌ߬ ߓߌ߬."
   },
   "br": {
     "free_games.title": "C'hoarioù digoust",
@@ -1295,7 +2114,14 @@
     "free_games.term": "Testenn",
     "free_games.until": "Betek",
     "free_games.rules": "A-walc'h eo ma klot unan eus an termenoù enlakaet. Ar renk kentañ a vez roet d'an termenoù ezcludet.",
-    "free_games.price": "Priz boas izelañ"
+    "free_games.price": "Priz boas izelañ",
+    "free_games.stores": "Stalioù",
+    "free_games.positive": "Priziadennoù mat",
+    "free_games.reviews": "Niver a briziadennoù",
+    "free_games.unknown": "Degemer roadennoù diglok",
+    "free_games.filters": "Siloù",
+    "free_games.minimum": "Izek",
+    "free_games.missing_rule": "Ma vank ar priz pe an notenn e c’hallit degemer ar c’hoari memes tra. Ar siloù all a chom e talvoud."
   },
   "ckb": {
     "free_games.title": "یارییە بەخۆڕاییەکان",
@@ -1306,7 +2132,14 @@
     "free_games.term": "دەق",
     "free_games.until": "تا",
     "free_games.rules": "ئەگەر یەکێک لە دەقە دیاریکراوەکان بگونجێت، بەسە. مەرجەکانی بەدەرکردن پێشینەیان هەیە.",
-    "free_games.price": "کەمترین نرخی ئاسایی"
+    "free_games.price": "کەمترین نرخی ئاسایی",
+    "free_games.stores": "فرۆشگاکان",
+    "free_games.positive": "هەڵسەنگاندنی ئەرێنی",
+    "free_games.reviews": "ژمارەی هەڵسەنگاندنەکان",
+    "free_games.unknown": "قبوڵکردنی زانیاریی ناتەواو",
+    "free_games.filters": "فلتەرەکان",
+    "free_games.minimum": "کەمترین",
+    "free_games.missing_rule": "ئەگەر نرخ یان هەڵسەنگاندن بەردەست نەبێت، دەتوانیت یارییەکە قبوڵ بکەیت. فلتەرەکانی تر هەر جێبەجێ دەکرێن."
   },
   "crs": {
     "free_games.title": "Zwe gratwit",
@@ -1317,7 +2150,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Ziska",
     "free_games.rules": "I ase si enn bann term ki ou'n enkli i koresponn. Bann term ki ou'n ekskli i ganny priyorite.",
-    "free_games.price": "Pri normal minimum"
+    "free_games.price": "Pri normal minimum",
+    "free_games.stores": "Boutik",
+    "free_games.positive": "Lopinyon pozitif",
+    "free_games.reviews": "Kantite lopinyon",
+    "free_games.unknown": "Aksepte lenfo enkonplet",
+    "free_games.filters": "Filt",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Si pri ouswa not i manke, ou kapab les sa zwe pase. Lezot filt i kontinyen aplikab."
   },
   "fa-AF": {
     "free_games.title": "بازی‌های رایگان",
@@ -1328,7 +2168,14 @@
     "free_games.term": "متن",
     "free_games.until": "تا",
     "free_games.rules": "مطابقت با یکی از عبارت‌های شامل‌شده کافی است. عبارت‌های مستثنا اولویت دارند.",
-    "free_games.price": "حداقل قیمت عادی"
+    "free_games.price": "حداقل قیمت عادی",
+    "free_games.stores": "فروشگاه‌ها",
+    "free_games.positive": "نقدهای مثبت",
+    "free_games.reviews": "تعداد نقدها",
+    "free_games.unknown": "پذیرش اطلاعات ناقص",
+    "free_games.filters": "فیلترها",
+    "free_games.minimum": "حداقل",
+    "free_games.missing_rule": "اگر قیمت یا امتیاز بازی مشخص نباشد، باز هم می‌توانید آن را بپذیرید. سایر فیلترها همچنان اعمال می‌شوند."
   },
   "fr-CA": {
     "free_games.title": "Jeux gratuits",
@@ -1339,7 +2186,14 @@
     "free_games.term": "Texte",
     "free_games.until": "Fin de l’offre",
     "free_games.rules": "Un seul des termes inclus suffit. Les exclusions ont priorité.",
-    "free_games.price": "Prix courant minimal"
+    "free_games.price": "Prix courant minimal",
+    "free_games.stores": "Boutiques",
+    "free_games.positive": "Avis positifs",
+    "free_games.reviews": "Nombre d’avis",
+    "free_games.unknown": "Accepter les données partielles",
+    "free_games.filters": "Filtres",
+    "free_games.minimum": "Minimum",
+    "free_games.missing_rule": "Si le prix ou la note manque, vous pouvez quand même accepter le jeu. Les autres filtres s’appliquent toujours."
   },
   "gv": {
     "free_games.title": "Gammanyn nastee",
@@ -1350,7 +2204,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Gys",
     "free_games.rules": "S'liooar eh my ta un ghoan ass ny goan currit stiagh ry-gheddyn. Ta toshiaght ec ny goan faagit magh.",
-    "free_games.price": "Y phrix chadjin s'inshley"
+    "free_games.price": "Y phrix chadjin s'inshley",
+    "free_games.stores": "Shappyn",
+    "free_games.positive": "Briwnyssyn mie",
+    "free_games.reviews": "Earroo ny briwnyssyn",
+    "free_games.unknown": "Gow rish fysseree faillit",
+    "free_games.filters": "Shollaghyn",
+    "free_games.minimum": "Y chooid sloo",
+    "free_games.missing_rule": "My ta’n price ny’n keim er laccal, foddee oo lhiggey da’n ghamman goll shaghey. Ta ny shollaghyn elley foast ayns bree."
   },
   "kri": {
     "free_games.title": "Fri gem dɛn",
@@ -1361,7 +2222,14 @@
     "free_games.term": "Teks",
     "free_games.until": "Te",
     "free_games.rules": "If wan pan di wɔd dɛn we yu put insay mach, dat inɔf. Di wɔd dɛn we yu lɛf na do kam fɔs.",
-    "free_games.price": "Di smɔlɛst nɔmal prɛs"
+    "free_games.price": "Di smɔlɛst nɔmal prɛs",
+    "free_games.stores": "Stɔ dɛn",
+    "free_games.positive": "Gud rivyu dɛn",
+    "free_games.reviews": "Nɔmba ɔf rivyu dɛn",
+    "free_games.unknown": "Alaw infɔmeshɔn we mis",
+    "free_games.filters": "Filta dɛn",
+    "free_games.minimum": "Di smɔlɛst",
+    "free_games.missing_rule": "If di prɛs ɔ di retin nɔ de, yu kin lɛ di gem pas. Di ɔda filta dɛn stil de wok."
   },
   "ms-Arab": {
     "free_games.title": "ڤرماءينن ڤرچوما",
@@ -1372,7 +2240,14 @@
     "free_games.term": "تيکس",
     "free_games.until": "هيڠݢ",
     "free_games.rules": "چوکوڤ جيک ساله ساتو ايستيله يڠ دماسوقکن سڤادن. ڤڠچوالين دبري کأوتاماءن.",
-    "free_games.price": "هرݢ بياس مينيموم"
+    "free_games.price": "هرݢ بياس مينيموم",
+    "free_games.stores": "کداي",
+    "free_games.positive": "اولسن ڤوسيتيف",
+    "free_games.reviews": "بيلڠن اولسن",
+    "free_games.unknown": "تريما داتا يڠ تيدق لڠکڤ",
+    "free_games.filters": "ڤناڤيس",
+    "free_games.minimum": "مينيموم",
+    "free_games.missing_rule": "جيک هرݢ اتاو ڤنيلاين تياد، اندا بوليه ممبنرکن ڤرماءينن ايت. ڤناڤيس لاءين تتڤ دݢوناکن."
   },
   "my": {
     "free_games.title": "အခမဲ့ဂိမ်းများ",
@@ -1383,7 +2258,14 @@
     "free_games.term": "စာသား",
     "free_games.until": "နောက်ဆုံးအချိန်",
     "free_games.rules": "ထည့်ထားသော စာသားတစ်ခုနှင့် ကိုက်ညီလျှင် လုံလောက်ပါသည်။ ချန်လှပ်ရန် သတ်မှတ်ချက်များကို ဦးစားပေးပါသည်။",
-    "free_games.price": "အနည်းဆုံး ပုံမှန်ဈေးနှုန်း"
+    "free_games.price": "အနည်းဆုံး ပုံမှန်ဈေးနှုန်း",
+    "free_games.stores": "စတိုးဆိုင်များ",
+    "free_games.positive": "အကောင်းမြင် သုံးသပ်ချက်များ",
+    "free_games.reviews": "သုံးသပ်ချက် အရေအတွက်",
+    "free_games.unknown": "အချက်အလက်မစုံလည်း လက်ခံရန်",
+    "free_games.filters": "စစ်ထုတ်မှုများ",
+    "free_games.minimum": "အနည်းဆုံး",
+    "free_games.missing_rule": "ဈေးနှုန်း သို့မဟုတ် အဆင့်သတ်မှတ်ချက် မရှိလည်း ဂိမ်းကို လက်ခံနိုင်ပါတယ်။ အခြားစစ်ထုတ်မှုများကို ဆက်လက်အသုံးပြုပါမယ်။"
   },
   "ndc-ZW": {
     "free_games.title": "Mitambo yepachena",
@@ -1394,7 +2276,14 @@
     "free_games.term": "Chinyorwa",
     "free_games.until": "Kuguma",
     "free_games.rules": "Zvinokwana kana rimwe remazwi akabatanidzwa richienderana. Mazwi akasiiwa kunze anotanga kutariswa.",
-    "free_games.price": "Mutengo wenguva dzose wakaderera"
+    "free_games.price": "Mutengo wepasi wenguva dzose",
+    "free_games.stores": "Zvitoro",
+    "free_games.positive": "Maonero akanaka",
+    "free_games.reviews": "Huwandu hwemaonero",
+    "free_games.unknown": "Tendera mashoko asina kukwana",
+    "free_games.filters": "Masefa",
+    "free_games.minimum": "Zvishoma",
+    "free_games.missing_rule": "Kana mutengo kana ongororo isipo, unogona kutendera mutambo. Mamwe masefa anoramba achishanda."
   },
   "or": {
     "free_games.title": "ମାଗଣା ଖେଳ",
@@ -1405,7 +2294,14 @@
     "free_games.term": "ପାଠ୍ୟ",
     "free_games.until": "ଶେଷ ସମୟ",
     "free_games.rules": "ଅନ୍ତର୍ଭୁକ୍ତ ଶବ୍ଦଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ ମେଳ ଖାଇଲେ ଯଥେଷ୍ଟ। ବାଦ ଦେବା ନିୟମକୁ ଅଗ୍ରାଧିକାର ମିଳେ।",
-    "free_games.price": "ସର୍ବନିମ୍ନ ନିୟମିତ ମୂଲ୍ୟ"
+    "free_games.price": "ସର୍ବନିମ୍ନ ନିୟମିତ ମୂଲ୍ୟ",
+    "free_games.stores": "ଷ୍ଟୋର୍‌ଗୁଡ଼ିକ",
+    "free_games.positive": "ସକାରାତ୍ମକ ସମୀକ୍ଷା",
+    "free_games.reviews": "ସମୀକ୍ଷା ସଂଖ୍ୟା",
+    "free_games.unknown": "ତଥ୍ୟ ନଥିଲେ ମଧ୍ୟ ଗ୍ରହଣ କରନ୍ତୁ",
+    "free_games.filters": "ଫିଲ୍ଟର୍",
+    "free_games.minimum": "ସର୍ବନିମ୍ନ",
+    "free_games.missing_rule": "ମୂଲ୍ୟ କିମ୍ବା ରେଟିଂ ନଥିଲେ ମଧ୍ୟ ଆପଣ ଖେଳଟିକୁ ଗ୍ରହଣ କରିପାରିବେ। ଅନ୍ୟ ଫିଲ୍ଟର୍‌ଗୁଡ଼ିକ ପୂର୍ବ ପରି ଲାଗୁ ହେବ।"
   },
   "pa-Arab": {
     "free_games.title": "مفت کھیڈاں",
@@ -1416,7 +2312,14 @@
     "free_games.term": "متن",
     "free_games.until": "آخری ویلا",
     "free_games.rules": "شامل کیتے لفظاں وچوں اک وی رل جاوے تے کافی اے۔ باہر رکھے لفظاں نوں پہل ملدی اے۔",
-    "free_games.price": "گھٹ توں گھٹ عام قیمت"
+    "free_games.price": "گھٹ توں گھٹ عام قیمت",
+    "free_games.stores": "سٹور",
+    "free_games.positive": "چنگے تبصرے",
+    "free_games.reviews": "تبصریاں دی گنتی",
+    "free_games.unknown": "ادھوری جانکاری قبول کرو",
+    "free_games.filters": "فلٹر",
+    "free_games.minimum": "گھٹ توں گھٹ",
+    "free_games.missing_rule": "جے قیمت یا ریٹنگ نہ ہووے، تاں وی تسی کھیڈ نوں قبول کر سکدے او۔ باقی فلٹر لاگو رہن گے۔"
   },
   "sat": {
     "free_games.title": "ᱵᱤᱱᱟᱹ ᱯᱚᱭᱥᱟ ᱠᱷᱮᱞᱠᱚ",
@@ -1427,7 +2330,14 @@
     "free_games.term": "ᱚᱞ",
     "free_games.until": "ᱢᱩᱪᱟᱹᱫ ᱚᱠᱛᱚ",
     "free_games.rules": "ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱ ᱟᱹᱲᱟᱹ ᱠᱚ ᱠᱷᱚᱱ ᱢᱤᱫ ᱢᱤᱞᱟᱹᱣ ᱞᱮᱱᱠᱷᱟᱱ ᱜᱮ ᱦᱩᱭᱩᱜᱼᱟ ᱾ ᱵᱟᱫᱽ ᱟᱠᱟᱱ ᱟᱹᱲᱟᱹ ᱠᱚ ᱯᱟᱹᱦᱤᱞ ᱧᱮᱞᱚᱜᱼᱟ ᱾",
-    "free_games.price": "ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱠᱚᱢ ᱥᱟᱫᱷᱟᱨᱚᱱ ᱜᱚᱱᱚᱝ"
+    "free_games.price": "ᱠᱚᱢ ᱥᱟᱫᱷᱟᱨᱚᱱ ᱜᱚᱱᱚᱝ",
+    "free_games.stores": "ᱫᱩᱠᱟᱱᱠᱚ",
+    "free_games.positive": "ᱵᱷᱟᱹᱞᱮ ᱢᱚᱛᱠᱚ",
+    "free_games.reviews": "ᱢᱚᱛ ᱨᱮᱭᱟᱜ ᱮᱞ",
+    "free_games.unknown": "ᱵᱟᱝ ᱯᱩᱨᱟᱹ ᱵᱟᱰᱟᱭ ᱛᱮᱞᱟ ᱢᱮ",
+    "free_games.filters": "ᱯᱷᱤᱞᱴᱚᱨᱠᱚ",
+    "free_games.minimum": "ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱠᱚᱢ",
+    "free_games.missing_rule": "ᱜᱚᱱᱚᱝ ᱥᱮ ᱨᱮᱴᱤᱝ ᱵᱟᱹᱱᱩᱜ ᱠᱷᱟᱱ ᱦᱚᱸ ᱟᱢ ᱠᱷᱮᱞ ᱛᱮᱞᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ ᱾ ᱮᱴᱟᱜ ᱯᱷᱤᱞᱴᱚᱨᱠᱚ ᱠᱟᱹᱢᱤ ᱜᱮᱭᱟᱠᱚ ᱾"
   },
   "sd": {
     "free_games.title": "مفت رانديون",
@@ -1438,7 +2348,14 @@
     "free_games.term": "متن",
     "free_games.until": "آخري وقت",
     "free_games.rules": "شامل ڪيل لفظن مان هڪ لفظ ملڻ ڪافي آهي. خارج ڪرڻ وارن شرطن کي اوليت آهي.",
-    "free_games.price": "گهٽ ۾ گهٽ عام قيمت"
+    "free_games.price": "گهٽ ۾ گهٽ عام قيمت",
+    "free_games.stores": "اسٽور",
+    "free_games.positive": "هاڪاري رايا",
+    "free_games.reviews": "راين جو تعداد",
+    "free_games.unknown": "اڻپوري ڄاڻ قبول ڪريو",
+    "free_games.filters": "فلٽر",
+    "free_games.minimum": "گهٽ ۾ گهٽ",
+    "free_games.missing_rule": "جيڪڏهن قيمت يا ريٽنگ موجود نه هجي ته به توهان راند قبول ڪري سگهو ٿا. ٻيا فلٽر لاڳو رهندا."
   },
   "se": {
     "free_games.title": "Nuvttá spealut",
@@ -1449,7 +2366,14 @@
     "free_games.term": "Teaksta",
     "free_games.until": "Loahppa",
     "free_games.rules": "Lea doarvái ahte okta mielde váldojuvvon sátni heive. Eret guđđojuvvon sánit bohtet vuosttažin.",
-    "free_games.price": "Vuolimus dábálaš haddi"
+    "free_games.price": "Vuolimus dábálaš haddi",
+    "free_games.stores": "Gávppit",
+    "free_games.positive": "Positiivvalaš árvvoštallamat",
+    "free_games.reviews": "Árvvoštallamiid lohku",
+    "free_games.unknown": "Dohkket váilevaš dieđuid",
+    "free_games.filters": "Sillit",
+    "free_games.minimum": "Unnimusat",
+    "free_games.missing_rule": "Jos haddi dahje árvvoštallan váilu, sáhtát liikká dohkkehit spealu. Eará sillit leat ain fámus."
   },
   "sr": {
     "free_games.title": "Бесплатне игре",
@@ -1460,7 +2384,14 @@
     "free_games.term": "Текст",
     "free_games.until": "До",
     "free_games.rules": "Довољно је да се поклопи један од укључених израза. Искључења имају предност.",
-    "free_games.price": "Најнижа редовна цена"
+    "free_games.price": "Најнижа редовна цена",
+    "free_games.stores": "Продавнице",
+    "free_games.positive": "Позитивне рецензије",
+    "free_games.reviews": "Број рецензија",
+    "free_games.unknown": "Прихвати непотпуне податке",
+    "free_games.filters": "Филтери",
+    "free_games.minimum": "Минимум",
+    "free_games.missing_rule": "Ако недостаје цена или оцена, ипак можете да прихватите игру. Остали филтери и даље важе."
   },
   "szl": {
     "free_games.title": "Gry za darmo",
@@ -1471,7 +2402,14 @@
     "free_games.term": "Tekst",
     "free_games.until": "Do",
     "free_games.rules": "Styknie, jak pasuje jedyn z przidanych wyrazōw. Wykluczynia majōm piyrszyństwo.",
-    "free_games.price": "Nojniższo zwykło cyna"
+    "free_games.price": "Nojniższo zwykło cyna",
+    "free_games.stores": "Sklepy",
+    "free_games.positive": "Pozytywne ôpinije",
+    "free_games.reviews": "Liczba ôpinijōw",
+    "free_games.unknown": "Przijmuj niykompletne dane",
+    "free_games.filters": "Filtry",
+    "free_games.minimum": "Nojmynij",
+    "free_games.missing_rule": "Jak chybiō cyny abo ôcyny, możesz przepuścić gra. Inksze filtry durch działajōm."
   },
   "tcy": {
     "free_games.title": "ಉಚಿತ ಆಟೊಲು",
@@ -1482,7 +2420,14 @@
     "free_games.term": "ಪಠ್ಯ",
     "free_games.until": "ಮುಗಿಯುನ ಸಮಯ",
     "free_games.rules": "ಸೇರಾಯಿನ ಪದೊಲೆಡ್ ಒಂಜಿ ಹೊಂದಿದ್ ಬತ್ತ್ಂಡ ಆಪುಂಡು. ಹೊರಗ್ ದೀಯಿನ ಪದೊಲೆಗ್ ಸುರುತ ಆದ್ಯತೆ.",
-    "free_games.price": "ಕನಿಷ್ಠ ಸಾಮಾನ್ಯ ಬೆಲೆ"
+    "free_games.price": "ಕನಿಷ್ಠ ಸಾಮಾನ್ಯ ಬೆಲೆ",
+    "free_games.stores": "ಅಂಗಡಿಲು",
+    "free_games.positive": "ಒಳ್ಳೆ ವಿಮರ್ಶೆಲು",
+    "free_games.reviews": "ವಿಮರ್ಶೆಲೆನ ಸಂಖ್ಯೆ",
+    "free_games.unknown": "ಮಾಹಿತಿ ಕಮ್ಮಿಯಾಂಡಲಾ ಒಪ್ಪುಲೆ",
+    "free_games.filters": "ಫಿಲ್ಟರ್‌ಲು",
+    "free_games.minimum": "ಕನಿಷ್ಠ",
+    "free_games.missing_rule": "ಬೆಲೆ ಅತ್ತಂದೆ ರೇಟಿಂಗ್ ಇಜ್ಜಿಂಡಲಾ ಆಟೊನು ಒಪ್ಪೊಲಿ. ಬೇತೆ ಫಿಲ್ಟರ್‌ಲು ಬೇಲೆ ಮಲ್ಪುಂಡು."
   },
   "te": {
     "free_games.title": "ఉచిత ఆటలు",
@@ -1493,7 +2438,14 @@
     "free_games.term": "వచనం",
     "free_games.until": "చివరి గడువు",
     "free_games.rules": "చేర్చిన పదాల్లో ఒక్కటి సరిపోలినా చాలు. మినహాయింపులకు ప్రాధాన్యం ఉంటుంది.",
-    "free_games.price": "కనీస సాధారణ ధర"
+    "free_games.price": "కనీస సాధారణ ధర",
+    "free_games.stores": "స్టోర్‌లు",
+    "free_games.positive": "సానుకూల సమీక్షలు",
+    "free_games.reviews": "సమీక్షల సంఖ్య",
+    "free_games.unknown": "అసంపూర్ణ వివరాలు అనుమతించండి",
+    "free_games.filters": "ఫిల్టర్‌లు",
+    "free_games.minimum": "కనీసం",
+    "free_games.missing_rule": "ధర లేదా రేటింగ్ లేకపోయినా మీరు ఆటను అనుమతించవచ్చు. మిగతా ఫిల్టర్‌లు యథావిధిగా వర్తిస్తాయి."
   },
   "tt": {
     "free_games.title": "Бушлай уеннар",
@@ -1504,7 +2456,14 @@
     "free_games.term": "Текст",
     "free_games.until": "Ахыргы вакыт",
     "free_games.rules": "Кертелгән сүзләрнең берсе туры килсә, җитә. Искәрмәләргә өстенлек бирелә.",
-    "free_games.price": "Иң түбән гадәти бәя"
+    "free_games.price": "Иң түбән гадәти бәя",
+    "free_games.stores": "Кибетләр",
+    "free_games.positive": "Уңай бәяләмәләр",
+    "free_games.reviews": "Бәяләмәләр саны",
+    "free_games.unknown": "Тулы булмаса да кабул итү",
+    "free_games.filters": "Фильтрлар",
+    "free_games.minimum": "Кимендә",
+    "free_games.missing_rule": "Бәясе яки рейтингы күрсәтелмәсә дә, уенны кабул итә аласыз. Башка фильтрлар гамәлдә кала."
   },
   "ur": {
     "free_games.title": "مفت گیمز",
@@ -1515,7 +2474,14 @@
     "free_games.term": "متن",
     "free_games.until": "آخری وقت",
     "free_games.rules": "شامل کی گئی عبارتوں میں سے ایک کا ملنا کافی ہے۔ خارج کرنے کے اصولوں کو ترجیح دی جاتی ہے۔",
-    "free_games.price": "کم از کم عام قیمت"
+    "free_games.price": "کم از کم عام قیمت",
+    "free_games.stores": "اسٹورز",
+    "free_games.positive": "مثبت جائزے",
+    "free_games.reviews": "جائزوں کی تعداد",
+    "free_games.unknown": "نامکمل معلومات قبول کریں",
+    "free_games.filters": "فلٹرز",
+    "free_games.minimum": "کم از کم",
+    "free_games.missing_rule": "اگر قیمت یا ریٹنگ موجود نہ ہو تب بھی آپ گیم کو قبول کر سکتے ہیں۔ باقی فلٹرز لاگو رہیں گے۔"
   },
   "yi": {
     "free_games.title": "אומזיסטע שפּילן",
@@ -1526,6 +2492,13 @@
     "free_games.term": "טעקסט",
     "free_games.until": "ביז",
     "free_games.rules": "ס׳איז גענוג אַז איינער פֿון די אַרײַנגענומענע באַגריפֿן שטימט. אויסשליסונגען האָבן אַ פֿאָרראַנג.",
-    "free_games.price": "נידעריקסטער געוויינטלעכער פּרײַז"
+    "free_games.price": "מינימום רעגולערער פּרײַז",
+    "free_games.stores": "קראָמען",
+    "free_games.positive": "פּאָזיטיווע אָפּשאַצונגען",
+    "free_games.reviews": "צאָל אָפּשאַצונגען",
+    "free_games.unknown": "צולאָזן אומפֿולע דאַטן",
+    "free_games.filters": "פֿילטערס",
+    "free_games.minimum": "מינימום",
+    "free_games.missing_rule": "אויב דער פּרײַז אָדער די אָפּשאַצונג פֿעלט, קענט איר פֿאָרט צולאָזן דאָס שפּיל. די אַנדערע פֿילטערס בלײַבן אין קראַפֿט."
   }
 }
