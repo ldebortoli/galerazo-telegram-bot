@@ -6,6 +6,14 @@ cubre y debe pasar de `borrador` a `aprobado` antes de publicar una imagen. Una 
 vacía con estado `omitido` registra una excepción explícitamente solicitada por el usuario:
 el runtime avanza el cursor sin enviar un broadcast ni acumularla para otro release.
 
+## [0.86] desde=[0.84.3] estado=borrador
+
+Novedades de Galerazo Bot v0.86
+
+Si administrás un grupo, en /config podés activar los avisos de juegos gratis de Steam, Epic Games Store y GOG. El bot revisa las ofertas cada hora y te avisa hasta cuándo podés sumar cada juego a tu biblioteca. La disponibilidad puede variar según tu país.
+
+En /juegosgratis podés elegir tiendas, filtrar por texto o precio y decidir qué hacer cuando faltan datos. Con /juegosgratis 70% 100 pedís que haya al menos 100 reseñas en Steam y que el 70 % o más sean positivas. Podés cambiar los dos números.
+
 ## [0.85] desde=[0.84.3] estado=borrador
 
 Novedades de Galerazo Bot v0.85

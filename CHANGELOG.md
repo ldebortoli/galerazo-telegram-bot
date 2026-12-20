@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.86] - 2026-12-20
+
+- En `/juegosgratis`, cada grupo puede elegir las tiendas, el porcentaje mínimo de reseñas positivas de Steam, la cantidad mínima de reseñas y si acepta juegos con datos faltantes. Los ajustes de precio y texto se conservan.
+- La opción de 70 % y 100 reseñas se aplica con un botón o escribiendo `/juegosgratis 70% 100`. Se pueden cambiar ambos valores sin activar los avisos.
+- El bot comparte las consultas a Steam y completa precios faltantes de Epic con GamerPower cuando identifica la misma promoción.
+
 ## [0.85] - 2026-12-20
 
 - Los administradores pueden activar los avisos de juegos gratis desde `/config` o `/juegosgratis`. Cada grupo empieza con los avisos apagados y puede incluir o excluir frases y elegir un precio habitual mínimo en dólares.

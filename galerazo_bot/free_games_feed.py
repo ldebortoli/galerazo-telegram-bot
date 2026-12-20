@@ -30,6 +30,11 @@ class Offer:
     start: datetime
     end: datetime
     price_cents: int | None = None
+    positive_reviews: int | None = None
+    total_reviews: int | None = None
+    reviews_unavailable: bool = False
+    price_from_gamerpower: bool = False
+    price_unavailable: bool = False
 
 
 class FeedError(Exception):
