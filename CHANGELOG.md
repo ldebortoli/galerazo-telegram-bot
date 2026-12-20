@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.86.1] - 2026-12-20
+
+- Correcciones y mejoras. Cambiar los permisos del bot o convertir el grupo en supergrupo conserva el acceso de quien lo agregó. Si el bot sale, al volver a entrar el acceso pasa a quien lo agregó en esa ocasión.
+
 ## [0.86] - 2026-12-20
 
 - En `/juegosgratis`, cada grupo puede elegir las tiendas, el porcentaje mínimo de reseñas positivas de Steam, la cantidad mínima de reseñas y si acepta juegos con datos faltantes. Los ajustes de precio y texto se conservan.

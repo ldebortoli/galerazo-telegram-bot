@@ -1166,7 +1166,10 @@ class Database:
         chat_type: str,
         title: str | None = None,
         added_by_user_id: str | None = None,
+        *,
+        bot_joined: bool = False,
     ) -> None:
+        """Only a new membership can replace the current group's inviter."""
         chat_id = self.resolve_chat_id(chat_id)
         with self._connect() as conn:
             conn.execute(
@@ -1176,12 +1179,13 @@ class Database:
                 ON CONFLICT(chat_id) DO UPDATE SET
                     chat_type = excluded.chat_type,
                     title = COALESCE(excluded.title, chats.title),
-                    added_by_user_id = COALESCE(excluded.added_by_user_id, chats.added_by_user_id),
+                    added_by_user_id = CASE WHEN ? THEN excluded.added_by_user_id
+                        ELSE COALESCE(chats.added_by_user_id, excluded.added_by_user_id) END,
                     status = 'active',
                     status_reason = NULL,
                     updated_at = CURRENT_TIMESTAMP
                 """,
-                (chat_id, chat_type, title, added_by_user_id),
+                (chat_id, chat_type, title, added_by_user_id, bot_joined),
             )
 
     def migrate_chat_id(self, old_chat_id: str, new_chat_id: str) -> bool:
@@ -1219,7 +1223,7 @@ class Database:
                     UPDATE chats
                     SET
                         title = COALESCE(title, ?),
-                        added_by_user_id = COALESCE(added_by_user_id, ?),
+                        added_by_user_id = COALESCE(?, added_by_user_id),
                         status = ?,
                         status_reason = ?,
                         updated_at = CURRENT_TIMESTAMP

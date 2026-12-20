@@ -709,10 +709,12 @@ Si se usa sin responder, el bot explica el uso correcto. Si lo usa alguien que n
 ## Niveles de usuario
 
 - `common`: cualquier usuario.
-- `admin`: admin del grupo/supergrupo o la persona que agrego el bot a ese chat.
+- `admin`: administrador del grupo o supergrupo, o la persona que agregó el bot en su ingreso más reciente.
 - `dev`: usuarios definidos en `TELEGRAM_DEV_USER_IDS`.
 
-El comando `nivel` muestra que nivel detecta el bot para el usuario actual.
+Cambiar los permisos del bot o convertir el grupo en supergrupo conserva ese acceso. Si el bot sale y otra persona lo vuelve a agregar, el acceso pasa a esa persona. Quien lo había agregado antes conserva sus permisos si sigue siendo administrador del grupo o tiene nivel `dev`.
+
+El comando `nivel` muestra qué nivel detecta el bot para el usuario actual.
 
 ## Lista negra
 

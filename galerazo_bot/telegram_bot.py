@@ -2364,6 +2364,18 @@ async def _config_callback_entrypoint(update: Update, context: ContextTypes.DEFA
         await callback_query.answer(text=popup_text)
 
 
+def _membership_present(member: ChatMember | None) -> bool | None:
+    if member is None:
+        return None
+    if member.status == ChatMember.RESTRICTED:
+        return member.is_member
+    if member.status in {ChatMember.LEFT, ChatMember.BANNED}:
+        return False
+    if member.status in {ChatMember.MEMBER, ChatMember.ADMINISTRATOR, ChatMember.OWNER}:
+        return True
+    return None
+
+
 async def _my_chat_member_entrypoint(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     state = _state(context)
     chat_member_update = update.my_chat_member
@@ -2378,14 +2390,19 @@ async def _my_chat_member_entrypoint(update: Update, context: ContextTypes.DEFAU
     if str(user.id) != state.bot_user_id:
         return
 
+    # Telegram reports an actor on every status change, including promotions and kicks.
+    previous = _membership_present(getattr(chat_member_update, "old_chat_member", None))
+    present = _membership_present(new_chat_member)
+    joined = chat.type in {"group", "supergroup"} and previous is False and present is True
     state.db.register_chat(
         chat_id=str(chat.id),
         chat_type=chat.type,
         title=chat.title,
-        added_by_user_id=str(from_user.id) if from_user is not None else None,
+        added_by_user_id=str(from_user.id) if joined and from_user is not None else None,
+        bot_joined=joined,
     )
 
-    if new_chat_member.status in {ChatMember.LEFT, ChatMember.BANNED}:
+    if present is False:
         state.db.mark_chat_inactive(str(chat.id), new_chat_member.status)
 
 
@@ -3095,7 +3112,7 @@ def _handle_chat_migration(message: Message, db: Database) -> bool:
 def _register_bot_added_event(message: Message, db: Database, bot_user_id: str) -> None:
     chat = message.chat
     from_user = message.from_user
-    if chat is None or from_user is None:
+    if chat is None or chat.type not in {"group", "supergroup"} or from_user is None:
         return
 
     was_bot_added = any(str(member.id) == bot_user_id for member in (message.new_chat_members or []))
@@ -3108,6 +3125,7 @@ def _register_bot_added_event(message: Message, db: Database, bot_user_id: str) 
         chat_type=chat.type,
         title=chat.title,
         added_by_user_id=str(from_user.id),
+        bot_joined=True,
     )
 
 
@@ -3131,12 +3149,11 @@ async def _resolve_user_level(
     if user_id in dev_user_ids:
         return UserLevel.DEV
 
-    added_by_user_id = db.get_chat_added_by_user_id(str(chat.id))
-    if added_by_user_id == user_id:
-        return UserLevel.ADMIN
-
-    if chat.type in {"group", "supergroup"} and await _is_chat_admin(chat.id, user_id, bot):
-        return UserLevel.ADMIN
+    if chat.type in {"group", "supergroup"}:
+        if db.get_chat_added_by_user_id(str(chat.id)) == user_id:
+            return UserLevel.ADMIN
+        if await _is_chat_admin(chat.id, user_id, bot):
+            return UserLevel.ADMIN
 
     return UserLevel.COMMON
 
