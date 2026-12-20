@@ -393,13 +393,15 @@ _DEV_PRIVATE_HINTS = {
 for _language, _hint in _DEV_PRIVATE_HINTS.items():
     TRANSLATIONS[_language]["help.dev_private_hint"] = _hint
 
-from .language_catalogs import CATALOGS, SOCIAL_LOCALES
+from .language_catalogs import CATALOGS, FREE_GAMES_LOCALES, SOCIAL_LOCALES
 
 for _language, _navigation in CATALOGS["navigation"].items():
     TRANSLATIONS[_language].update(_navigation)
 TRANSLATIONS.update(CATALOGS["translations"])
 for _language, _messages in SOCIAL_LOCALES.items():
     TRANSLATIONS[_language].update({f"social.{key}": text for key, text in _messages.items()})
+for _language, _messages in FREE_GAMES_LOCALES.items():
+    TRANSLATIONS[_language].update(_messages)
 
 
 def t(language: str | None, key: str, **kwargs) -> str:

@@ -128,6 +128,7 @@ def handle_command(
     can_run_russian_roulette=None,
     resolve_russian_roulette_hit=None,
     language: str | None = None,
+    send_free_games_menu=None,
 ) -> str | None:
     return asyncio.run(
         handle_command_async(
@@ -154,6 +155,7 @@ def handle_command(
             send_hisopo_collection=send_hisopo_collection,
             send_donation_menu=send_donation_menu,
             send_config_menu=send_config_menu,
+            send_free_games_menu=send_free_games_menu,
             create_restart_confirmation=create_restart_confirmation,
             create_shutdown_confirmation=create_shutdown_confirmation,
             leave_chat=leave_chat,
@@ -194,6 +196,7 @@ async def handle_command_async(
     can_run_russian_roulette=None,
     resolve_russian_roulette_hit=None,
     language: str | None = None,
+    send_free_games_menu=None,
 ) -> str | None:
     context = CommandContext(
         sender_id=sender_id,
@@ -216,6 +219,7 @@ async def handle_command_async(
         send_hisopo_collection=send_hisopo_collection,
         send_donation_menu=send_donation_menu,
         send_config_menu=send_config_menu,
+        send_free_games_menu=send_free_games_menu,
         create_restart_confirmation=create_restart_confirmation,
         create_shutdown_confirmation=create_shutdown_confirmation,
         leave_chat=leave_chat,
@@ -245,6 +249,9 @@ async def _handle_with_context(context: CommandContext, db: Database) -> str | N
         if command.permission_error:
             return command.permission_error
         return context.t(DEFAULT_PERMISSION_ERROR_KEY)
+
+    if command.group_only and context.chat_type not in {"group", "supergroup"}:
+        return context.t("config.group_only_popup")
 
     result = command.handler(context, db)
     if inspect.isawaitable(result):

@@ -32,6 +32,7 @@ Base para un bot de Telegram con una version estable y reproducible de Python, `
 - `debug`: responde con el objeto update que Telegram entregó para ese mensaje.
 - `chats`: muestra estadisticas de chats por estado y tipo.
 - `config`: abre el tablero de configuracion del grupo. Solo admines del chat, quien agrego el bot o devs.
+- `juegosgratis` abre los avisos y filtros de juegos gratis. Tiene los mismos permisos que `/config` en grupos y supergrupos.
 - `galerazas`: muestra el ranking de La Galeraza en grupos/supergrupos.
 - `hisopos`: muestra la tabla del Recolector de Hisopos en grupos/supergrupos, si el juego está habilitado.
 - `coleccionhisopos`: muestra la colección histórica del chat y el inventario cosmético global; al responder a otra persona, muestra los de ese usuario.
@@ -545,6 +546,7 @@ release autorizado del bot ni el ensayo real dentro de Telegram.
 Menu principal:
 
 - `Idioma`: ofrece 139 opciones en un selector bilingüe paginado. El idioma elegido permanece marcado; consultar el inventario vigente en la documentación de idiomas privados.
+- `Juegos gratis` permite elegir los avisos de ofertas para el grupo.
 - `Comandos`: muestra los conjuntos de comandos configurables por grupo.
 
 Todos los submenús tienen un botón `Volver`. El menu principal no tiene boton de volver.
@@ -577,6 +579,25 @@ La segunda fila de botones tiene:
 - X roja: elimina el mensaje y borra la metadata de esa botonera. Solo pueden usarla el usuario que ejecuto `/galerazas` o un dev.
 
 Mientras el candado esta cerrado, solo pueden cambiar paginas el usuario que ejecuto `/galerazas` y los devs.
+
+## Juegos gratis
+
+En `/config`, elegí **Juegos gratis** y tocá **Sí**. También podés abrir el menú con `/juegosgratis`. Los avisos empiezan apagados en cada grupo. Podés preparar los filtros antes de activarlos y conservarlos al apagar los avisos.
+
+El bot consulta una vez por hora [FreeSteamGames.now](https://www.freesteamgames.now/feeds/) para todos los grupos juntos. Si nadie activó los avisos, omite la consulta. Incluye juegos de PC de Steam, Epic Games Store y GOG que pasan de pagos a gratis por tiempo limitado y que podés conservar. Descarta pruebas, fines de semana gratis y DLC. La fuente [verifica las tiendas de EE. UU.](https://www.freesteamgames.now/how-we-verify/). Revisá la disponibilidad y el precio en tu país antes de reclamar el juego.
+
+Cada comando agrega una frase. Podés guardar hasta 12 de 64 caracteres cada una.
+
+| Comando | Efecto |
+| --- | --- |
+| `/juegosgratis + Steam` | Incluye títulos o tiendas que contengan Steam. |
+| `/juegosgratis + Epic Games` | También incluye los que contengan Epic Games. |
+| `/juegosgratis - Simulator` | Excluye cualquier coincidencia con Simulator, incluso en esas tiendas. |
+| `/juegosgratis` | Muestra los filtros. Para quitar uno, tocá la cruz con su número. |
+
+Si no agregás inclusiones, pasan todas las ofertas que cumplan los demás filtros. El bot busca texto literal en el título o la tienda, sin distinguir mayúsculas y minúsculas. Si elegís un precio habitual mínimo, deja afuera los juegos de menor precio y los que no tienen precio informado. Elegí cero para desactivar ese filtro.
+
+El primer control corre un minuto después de iniciar el bot. El grupo recibe sólo promociones que empezaron desde su última activación y siguen vigentes. Cada mensaje reúne hasta cinco juegos con enlace a la tienda y vencimiento en UTC. Si Telegram rechaza el mensaje, el bot puede volver a intentarlo en la próxima revisión. Si se pierde la confirmación de entrega, evita repetir el envío. Los filtros y los registros de entrega se guardan en SQLite y se trasladan al convertir el grupo en supergrupo.
 
 ## Listas paginadas
 

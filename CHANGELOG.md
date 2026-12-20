@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.85] - 2026-12-20
+
+- Los administradores pueden activar los avisos de juegos gratis desde `/config` o `/juegosgratis`. Cada grupo empieza con los avisos apagados y puede incluir o excluir frases y elegir un precio habitual mínimo en dólares.
+- El bot consulta una vez por hora las promociones de Steam, Epic Games Store y GOG en FreeSteamGames.now y reúne los juegos nuevos de cada grupo con sus enlaces y vencimientos.
+
 ## [0.84.4] - 2026-12-13
 
 - Separar los registros y las copias de Galerazo Bot de los avisos de Bot Control Center en los temas de Telegram del equipo.

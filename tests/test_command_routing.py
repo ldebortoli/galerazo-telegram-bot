@@ -81,6 +81,7 @@ class CommandRoutingTests(unittest.TestCase):
             frozenset({f"{prefix}galerazas" for prefix in ("!", ".", ">", "$")})
             | frozenset({f"{prefix}galeraza" for prefix in ("!", ".", ">", "$")})
             | frozenset({f"{prefix}reglashisopo" for prefix in ("!", ".", ">", "$")})
+            | frozenset({f"{prefix}juegosgratis" for prefix in ("!", ".", ">", "$")})
             <= prefix_handlers[0].commands,
         )
         payment_message_handlers = [
@@ -124,6 +125,16 @@ class CommandRoutingTests(unittest.TestCase):
         slash_message.set_bot(type("Bot", (), {"username": "bot"})())
         slash_update = Update(2, message=slash_message)
         self.assertEqual(sum(bool(handler.check_update(slash_update)) for handler in command_handlers), 1)
+        for target, expected in (("bot", 1), ("other_bot", 0)):
+            invocation = f"/juegosgratis@{target}"
+            games = Message(
+                message_id=3, date=message.date, chat=message.chat, from_user=message.from_user,
+                text=f"{invocation} + Epic Games",
+                entities=(MessageEntity(type="bot_command", offset=0, length=len(invocation)),),
+            )
+            games.set_bot(slash_message.get_bot())
+            games_update = Update(3, message=games)
+            self.assertEqual(sum(bool(handler.check_update(games_update)) for handler in command_handlers), expected)
         object.__setattr__(message, "text", "!galerazas")
         self.assertTrue(prefix_handlers[0].check_update(bare_update))
 

@@ -4,13 +4,44 @@ import asyncio
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock
 
-from galerazo_bot.commands import handle_command_async
+from galerazo_bot.commands import get_command, handle_command, handle_command_async
 from galerazo_bot.database import Database
+from galerazo_bot.i18n import t
 from galerazo_bot.roles import UserLevel
 
 
 class PermissionsAndHelpTests(unittest.TestCase):
+    def test_free_games_is_a_group_admin_command_even_before_activation(self) -> None:
+        command = get_command("/juegosgratis@galerazo_bot + Epic Games")
+        self.assertEqual(command.min_level, UserLevel.ADMIN)
+        self.assertTrue(command.group_only)
+        self.assertIsNone(command.configurable_group)
+        self.assertIs(get_command("!juegosgratis - DLC"), command)
+        self.assertIsNone(get_command("juegosgratis"))
+        db = MagicMock()
+        menu = AsyncMock(return_value=True)
+        for level, chat_type, expected in (
+            (UserLevel.COMMON, "group", "permission_denied"),
+            (UserLevel.COMMON, "supergroup", "permission_denied"),
+            (UserLevel.ADMIN, "private", "config.group_only_popup"),
+            (UserLevel.DEV, "channel", "config.group_only_popup"),
+            (UserLevel.DEV, None, "config.group_only_popup"),
+        ):
+            with self.subTest(level=level, chat_type=chat_type):
+                result = handle_command(
+                    "/juegosgratis + Epic Games", "1", db, chat_id="-1", chat_type=chat_type,
+                    user_level=level, language="en", send_free_games_menu=menu,
+                )
+                self.assertEqual(result, t("en", expected))
+                menu.assert_not_awaited()
+        self.assertIsNone(handle_command(
+            "/juegosgratis", "2", db, chat_id="-1", chat_type="supergroup",
+            user_level=UserLevel.ADMIN, language="en", send_free_games_menu=menu,
+        ))
+        menu.assert_awaited_once_with()
+
     def test_common_user_can_use_debug(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             db = Database(Path(directory) / "test.sqlite3")
@@ -122,6 +153,12 @@ class PermissionsAndHelpTests(unittest.TestCase):
             self.assertNotIn("Comandos de desarrollo:", common_help)
             self.assertIn("/debug:", common_help)
             self.assertNotIn("enviame /help por privado", common_help)
+            self.assertNotIn("/juegosgratis:", common_help)
+            self.assertNotIn("/juegosgratis:", dev_private_help)
+            for response in (admin_help, dev_group_help):
+                self.assertIn(f"/juegosgratis: {t('es', 'help.juegosgratis')}", response)
+                self.assertLess(response.index(t("es", "help.group.chat_admin")), response.index("/juegosgratis:"))
+                self.assertLess(response.index("/juegosgratis:"), response.index(t("es", "help.group.galeraza")))
             self.assertNotIn("enviame /help por privado", admin_help)
             self.assertIn("Comandos de desarrollo:", dev_private_help)
             self.assertIn("/debug:", dev_private_help)
