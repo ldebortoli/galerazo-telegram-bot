@@ -73,6 +73,9 @@ from .commands import (
 from .config import Settings, load_settings
 from .database import Database, HisopoMessageCleanup, HisopoSchedule, HisopoSpawn, Trigger
 from .command_handlers.config import handle_social_menu
+from .command_handlers.free_games import handle_free_games_menu, send_free_games_menu
+from .free_games import FreeGamesStore, announcement as free_games_announcement
+from .free_games_feed import FeedError, fetch_offers
 from .command_handlers.galerazas import (
     ARGENTINA_TIMEZONE as _ARGENTINA_TIMEZONE,
     galeraza_game_date as _galeraza_game_date,
@@ -137,7 +140,7 @@ from .telegram_payments import (
     process_successful_payment,
     send_donation_menu as _send_donation_menu,
 )
-from .telegram_retry import build_retrying_ext_bot
+from .telegram_retry import NO_TIMEOUT_RETRY, build_retrying_ext_bot
 from .update_processor import PerChatUpdateProcessor
 from .social_telegram import SocialDownloads
 from .social_heavy_upload import HeavySocialUpload
@@ -339,6 +342,7 @@ async def _post_init(application: Application) -> None:
     await _cleanup_old_paginated_messages(db, application.bot)
     _restore_hisopo_jobs(application)
     _schedule_club_rewards(application)
+    application.job_queue.run_repeating(_free_games_job, interval=3600, first=60, name="free-games")
     await _send_log_event(application.bot, settings.telegram_log_chat_id, "Galerazo Bot iniciado.")
 
 
@@ -349,6 +353,37 @@ def _schedule_club_rewards(application: Application) -> None:
 
 async def _club_rewards_job(context: ContextTypes.DEFAULT_TYPE) -> None:
     context.application.bot_data["db"].reconcile_club_rewards()
+
+
+async def _free_games_job(context: ContextTypes.DEFAULT_TYPE) -> None:
+    db = context.application.bot_data["db"]
+    store = FreeGamesStore(db)
+    subscribers = store.subscribers()
+    if not subscribers:
+        return
+    try:
+        offers = await fetch_offers()
+    except FeedError as exc:
+        logger.warning("No pude consultar los juegos gratis: %s", exc)
+        return
+    for chat_id in subscribers:
+        while games := store.claim(chat_id, offers):
+            try:
+                await context.bot.send_message(
+                    chat_id=int(chat_id), **_log_topic(chat_id),
+                    text=free_games_announcement(_chat_language(db, chat_id), games),
+                    parse_mode="HTML", link_preview_options=DISABLED_LINK_PREVIEW_OPTIONS,
+                    rate_limit_args=NO_TIMEOUT_RETRY,
+                )
+            except TelegramError as exc:
+                # A lost response may mean the message was delivered. Keep the claim in that case.
+                if not isinstance(exc, NetworkError) or isinstance(exc, BadRequest):
+                    store.finish(chat_id, games, rejected=True)
+                if _is_bot_removed_error(exc) and db.resolve_chat_id(chat_id) == chat_id:
+                    db.mark_chat_inactive(chat_id, "free_games_send_failed")
+                logger.warning("Envío de juegos gratis sin confirmar en %s: %s", chat_id, type(exc).__name__)
+                break
+            store.finish(chat_id, games)
 
 
 async def _post_shutdown(application: Application) -> None:
@@ -502,6 +537,8 @@ def _suggested_bot_commands(
     commands = []
     for command in COMMANDS.values():
         if command.min_level > max_level or command.hidden:
+            continue
+        if command.group_only and not include_group_commands:
             continue
         if command.name == "config" and include_group_commands and max_level < UserLevel.ADMIN:
             continue
@@ -2074,6 +2111,7 @@ async def _handle_command_update(update: Update, context: ContextTypes.DEFAULT_T
             db=state.db,
         ),
         send_config_menu=lambda: _send_config_menu(state.db, message),
+        send_free_games_menu=lambda: send_free_games_menu(state.db, message),
         create_restart_confirmation=lambda: _create_restart_confirmation(
             state.db,
             message,
@@ -2620,6 +2658,8 @@ async def _handle_config_callback(db: Database, message: Message, parsed: tuple[
     action = parsed[0]
     if action == "social":
         return await handle_social_menu(db, message, parsed[1:])
+    if action == "freegames":
+        return await handle_free_games_menu(db, message, parsed[1:])
     chat_id = str(message.chat.id)
     language = _chat_language(db, message.chat.id)
 

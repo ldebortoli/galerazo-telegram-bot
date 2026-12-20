@@ -8,7 +8,7 @@ from ..roles import CommandContext, UserLevel
 HELP_GROUPS = (
     ("general", {"help", "ayuda", "start", "hola", "lil", "nivel", "version", "chats", "debug", "reportar", "donar", "donantes", "paysupport", "terminos"}),
     ("blocking", {"bloquear", "desbloquear", "desloquear", "listanegra", "bloqueados"}),
-    ("chat_admin", {"config", "restringir", "habilitar", "restringidos", "salir"}),
+    ("chat_admin", {"config", "juegosgratis", "restringir", "habilitar", "restringidos", "salir"}),
     ("galeraza", {"galeraza", "galerazas"}),
     ("triggers", {"agregartrigger", "agrtrigger", "borrartrigger", "eliminartrigger", "eltrigger", "triggers"}),
     ("games", {"hisopos", "coleccionhisopos", "reglashisopo", "ruletarusa"}),
@@ -22,6 +22,8 @@ def handle(context: CommandContext, _db: Database) -> str:
     available = []
     for command in iter_commands():
         if command.hidden or context.user_level < command.min_level:
+            continue
+        if command.group_only and context.chat_type not in {"group", "supergroup"}:
             continue
         if command.min_level == UserLevel.DEV and context.chat_type != "private":
             continue

@@ -4,7 +4,7 @@ import sqlite3
 
 from telegram import Message
 
-from . import pagination
+from . import free_games, pagination
 from .command_handlers import config, galerazas, hisopos, reiniciarbot, reportar, restrictions, ruletarusa, triggers
 
 
@@ -23,6 +23,7 @@ def migrate_command_data(conn: sqlite3.Connection, old_chat_id: str, new_chat_id
     """Move command-owned rows as part of Database.migrate_chat_id's transaction."""
     for migrate_data in (
         config.migrate_chat_data,
+        free_games.migrate_chat_data,
         reportar.migrate_chat_data,
         restrictions.migrate_chat_data,
         galerazas.migrate_chat_data,

@@ -9,6 +9,7 @@ from .chats import COMMANDS as CHATS_COMMANDS
 from .config import COMMANDS as CONFIG_COMMANDS
 from .debug import COMMANDS as DEBUG_COMMANDS
 from .donar import COMMANDS as DONAR_COMMANDS
+from .free_games import COMMANDS as FREE_GAMES_COMMANDS
 from .galerazas import COMMANDS as GALERAZAS_COMMANDS
 from .help import COMMANDS as HELP_COMMANDS
 from .hola import COMMANDS as HOLA_COMMANDS
@@ -47,6 +48,7 @@ COMMANDS: dict[str, Command] = {
     **DONAR_COMMANDS,
     **CHATS_COMMANDS,
     **CONFIG_COMMANDS,
+    **FREE_GAMES_COMMANDS,
     **GALERAZAS_COMMANDS,
     **HISOPOS_COMMANDS,
     **TRIGGERS_COMMANDS,

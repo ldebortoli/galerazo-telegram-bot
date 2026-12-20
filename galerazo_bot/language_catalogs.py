@@ -6,3 +6,4 @@ CATALOGS = json.loads(Path(__file__).with_name("language-catalogs.json").read_te
 LANGUAGE_OPTIONS = CATALOGS["options"]
 LANGUAGE_NAMES = CATALOGS["names"]
 SOCIAL_LOCALES = json.loads(Path(__file__).with_name("social-locales.json").read_text(encoding="utf-8"))
+FREE_GAMES_LOCALES = json.loads(Path(__file__).with_name("free-games-locales.json").read_text(encoding="utf-8"))

@@ -14,6 +14,8 @@ logger = logging.getLogger(__name__)
 TELEGRAM_REQUEST_MAX_ATTEMPTS = 3
 TELEGRAM_REQUEST_RETRY_DELAYS_SECONDS = (1.0, 2.0)
 TELEGRAM_RATE_LIMIT_MAX_RETRIES = 2
+# ExtBot drops zero before forwarding rate_limit_args to the limiter.
+NO_TIMEOUT_RETRY = -1
 T = TypeVar("T")
 
 
@@ -68,11 +70,12 @@ class RetryingAIORateLimiter(AIORateLimiter):
                 kwargs=kwargs,
                 endpoint=endpoint,
                 data=data,
-                rate_limit_args=rate_limit_args,
+                # RetryAfter confirms rejection, so the normal flood limits still apply.
+                rate_limit_args=None if rate_limit_args == NO_TIMEOUT_RETRY else rate_limit_args,
             )
 
-        if rate_limit_args == 0:
-            # A timeout while sending an album leaves its delivery status unknown.
+        if rate_limit_args in (0, NO_TIMEOUT_RETRY):
+            # A timeout leaves delivery unconfirmed. Preserve zero for direct callers.
             return await request()
         return await retry_timed_out(request, endpoint)
 

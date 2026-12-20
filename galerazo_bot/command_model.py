@@ -27,6 +27,7 @@ class Command:
     command_key: str | None = None
     list_response: bool = False
     response_parse_mode: str | None = None
+    group_only: bool = False
 
     def __post_init__(self) -> None:
         if self.command_key is None:

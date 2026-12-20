@@ -249,8 +249,10 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertIn("ruletarusa", group_names)
         self.assertIn("debug", group_names)
-        self.assertFalse({"config", "backup", "gasto"} & group_names)
-        self.assertTrue({"config", "restringir", "habilitar", "restringidos", "reglashisopo"} <= admin_names)
+        self.assertFalse({"config", "juegosgratis", "backup", "gasto"} & group_names)
+        self.assertTrue({
+            "config", "juegosgratis", "restringir", "habilitar", "restringidos", "reglashisopo"
+        } <= admin_names)
         self.assertIn("debug", admin_names)
         self.assertFalse({"backup", "gasto", "estadogastos"} & admin_names)
         self.assertIn("shows this help", {command.description for command in english_commands})
@@ -519,6 +521,62 @@ class PreprocessAndTriggerTests(unittest.IsolatedAsyncioTestCase):
 
 
 class CommandAndCallbackEntrypointTests(unittest.IsolatedAsyncioTestCase):
+    async def test_free_games_command_routes_to_the_menu_only_for_group_admins(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            db = Database(Path(directory) / "commands.sqlite3")
+            db.register_chat("-1", "group", "Group")
+            user = SimpleNamespace(id=2, full_name="User", username=None)
+            message = message_stub(text="/juegosgratis@galerazo_bot + Epic Games")
+            update = SimpleNamespace(effective_message=message, effective_user=user, effective_chat=message.chat)
+            bot = SimpleNamespace(get_chat_administrators=AsyncMock(return_value=[]))
+            context = context_for(state(db), bot)
+            store = tb.FreeGamesStore(db)
+            with patch.object(tb, "_send_text_response", AsyncMock()) as respond:
+                await tb._handle_command_update(update, context)
+                message.reply_text.assert_not_awaited()
+                self.assertFalse(store.preferences("-1").filters)
+                self.assertEqual(respond.await_args.kwargs["text"], tb.t("es", "permission_denied"))
+
+                bot.get_chat_administrators.return_value = [SimpleNamespace(user=user)]
+                await tb._handle_command_update(update, context)
+                message.reply_text.assert_awaited_once()
+                self.assertIn("+ Epic Games", message.reply_text.await_args.args[0])
+                prefs = store.preferences("-1")
+                self.assertEqual([(rule.sign, rule.term) for rule in prefs.filters], [("+", "Epic Games")])
+                self.assertIsNone(prefs.enabled_since)
+                respond.assert_awaited_once()
+
+    async def test_free_games_config_rechecks_admin_and_chat_scope_on_each_click(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            db = Database(Path(directory) / "config.sqlite3")
+            db.register_chat("-1", "supergroup", "Group")
+            db.set_chat_language("-1", "en")
+            user = SimpleNamespace(id=2, full_name="User", username=None)
+            bot = SimpleNamespace(get_chat_administrators=AsyncMock(return_value=[SimpleNamespace(user=user)]))
+            context = context_for(state(db), bot)
+            group = message_stub(chat=SimpleNamespace(id=-1, type="supergroup"))
+            private = message_stub(chat=SimpleNamespace(id=2, type="private"))
+            for message in (private, group):
+                self.assertTrue(await tb._send_config_menu(db, message))
+                keyboard = message.reply_text.await_args.kwargs["reply_markup"].inline_keyboard
+                matches = [btn.text for row in keyboard for btn in row if btn.callback_data == "config:freegames"]
+                self.assertEqual(matches, [] if message is private else [tb.t("en", "free_games.title")])
+
+            callback = SimpleNamespace(data="config:freegames", message=group, answer=AsyncMock())
+            update = SimpleNamespace(callback_query=callback, effective_user=user)
+            await tb._config_callback_entrypoint(update, context)
+            group.edit_text.assert_awaited_once()
+            self.assertIn("/juegosgratis", group.edit_text.await_args.args[0])
+
+            bot.get_chat_administrators.return_value = []
+            await tb._config_callback_entrypoint(update, context)
+            group.edit_text.assert_awaited_once()
+            self.assertEqual(callback.answer.await_args.args[0], tb.t("en", "config.permission_popup"))
+
+            callback.message = private
+            await tb._config_callback_entrypoint(update, context)
+            private.edit_text.assert_not_awaited()
+
     async def test_media_triggers_save_and_replay_without_downloading_or_scanning(self) -> None:
         from galerazo_bot.config import load_settings
 

@@ -203,7 +203,7 @@ async def test_startup_wires_heavy_transport_only_when_environment_enables_it(tm
     monkeypatch.setenv('TELEGRAM_API_HASH', 'test-only')
     monkeypatch.setenv('DATABASE_PATH', str(tmp_path / 'enabled.db'))
     loaded = config.load_settings()
-    app = SimpleNamespace(bot_data={'settings': loaded, 'db': Mock()},
+    app = SimpleNamespace(bot_data={'settings': loaded, 'db': Mock()}, job_queue=Mock(),
                           bot=SimpleNamespace(get_me=AsyncMock(return_value=SimpleNamespace(id=123))))
     for name in ('_sync_botfather_commands', '_configure_mini_app', '_announce_current_release',
                  '_cleanup_old_paginated_messages', '_send_log_event'):
@@ -211,4 +211,6 @@ async def test_startup_wires_heavy_transport_only_when_environment_enables_it(tm
     for name in ('_restore_hisopo_jobs', '_schedule_club_rewards'):
         monkeypatch.setattr(telegram_bot, name, Mock())
     await telegram_bot._post_init(app)
+    app.job_queue.run_repeating.assert_called_once_with(
+        telegram_bot._free_games_job, interval=3600, first=60, name='free-games')
     assert app.bot_data['state'].social_downloads._heavy.spool == tmp_path / '.social-media-spool'

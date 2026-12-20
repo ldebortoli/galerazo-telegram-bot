@@ -801,8 +801,10 @@ class Database:
                 )
             self._apply_schema_migrations(conn)
             from .final_boss import initialize_schema as initialize_final_boss_schema
+            from .free_games import initialize_schema as initialize_free_games_schema
 
             initialize_final_boss_schema(conn)
+            initialize_free_games_schema(conn)
             cosmetic_inventory.initialize(conn)
 
     @staticmethod

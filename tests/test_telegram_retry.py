@@ -3,9 +3,11 @@ from __future__ import annotations
 import unittest
 from unittest.mock import AsyncMock, patch
 
+from telegram import Bot
 from telegram.error import RetryAfter, TimedOut
 
 from galerazo_bot.telegram_retry import (
+    NO_TIMEOUT_RETRY,
     TELEGRAM_REQUEST_RETRY_DELAYS_SECONDS,
     TELEGRAM_RATE_LIMIT_MAX_RETRIES,
     RetryingAIORateLimiter,
@@ -16,6 +18,25 @@ from galerazo_bot.telegram_retry import (
 
 
 class TelegramRetryTests(unittest.IsolatedAsyncioTestCase):
+    async def test_extbot_does_not_repeat_an_unconfirmed_announcement(self) -> None:
+        bot = build_retrying_ext_bot("123456:TEST_TOKEN", 30)
+        with patch.object(Bot, "_do_post", side_effect=TimedOut()) as post, patch(
+            "galerazo_bot.telegram_retry.asyncio.sleep", new=AsyncMock()
+        ) as sleep, self.assertRaises(TimedOut):
+            await bot.send_message(chat_id=-1, text="Games", rate_limit_args=NO_TIMEOUT_RETRY)
+        post.assert_awaited_once()
+        self.assertEqual(post.await_args.args, ("sendMessage", {"chat_id": -1, "text": "Games"}))
+        sleep.assert_not_awaited()
+
+    async def test_extbot_still_honors_explicit_rate_limit_rejections(self) -> None:
+        bot = build_retrying_ext_bot("123456:TEST_TOKEN", 30)
+        with patch.object(Bot, "_do_post", side_effect=[RetryAfter(1), TimedOut()]) as post, patch(
+            "telegram.ext._aioratelimiter.asyncio.sleep", new=AsyncMock()
+        ) as sleep, self.assertRaises(TimedOut):
+            await bot.send_message(chat_id=-1, text="Games", rate_limit_args=NO_TIMEOUT_RETRY)
+        self.assertEqual(post.await_count, 2)
+        sleep.assert_awaited_once_with(1.1)
+
     async def test_ambiguous_album_timeout_does_not_resend(self) -> None:
         limiter = RetryingAIORateLimiter(max_retries=2)
         send = AsyncMock(side_effect=TimedOut())

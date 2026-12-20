@@ -44,6 +44,7 @@ def build_main_menu(language: str, include_command_groups: bool = True) -> Inlin
     rows.append([InlineKeyboardButton(t(language, "config.announcements"), callback_data=f"{CONFIG_PREFIX}:announcements")])
     rows.append([InlineKeyboardButton(t(language, "social.title"), callback_data=f"{CONFIG_PREFIX}:social")])
     if include_command_groups:
+        rows.append([InlineKeyboardButton(t(language, "free_games.title"), callback_data=f"{CONFIG_PREFIX}:freegames")])
         rows.append([InlineKeyboardButton(t(language, "config.commands"), callback_data=f"{CONFIG_PREFIX}:commands")])
     rows.append([_close_button()])
     return InlineKeyboardMarkup(rows)
