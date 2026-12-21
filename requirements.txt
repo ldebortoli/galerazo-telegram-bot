@@ -3,7 +3,7 @@ aiohttp==3.14.5
 aiolimiter==1.2.1
 aiosignal==1.4.0
 anyio==4.16.0
-APScheduler==3.11.3
+APScheduler==3.11.4
 attrs==26.1.0
 brotli==1.2.1
 certifi==2026.11.20
@@ -17,7 +17,7 @@ httpcore==1.0.9
 httpx==0.28.1
 idna==3.22
 iniconfig==2.3.1
-multidict==7.2.1
+multidict==7.3.0
 mutagen==1.48.1
 packaging==26.4
 pillow==13.0.0
@@ -36,7 +36,7 @@ rsa==4.9.1
 Telethon==1.46.0
 tzdata==2026.6
 tzlocal==5.4.5
-urllib3==2.8.0
+urllib3==2.8.1
 websockets==17.4
 yarl==1.25.1
 yt-dlp==2026.12.12
