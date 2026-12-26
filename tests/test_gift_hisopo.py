@@ -78,6 +78,19 @@ class GiftHisopoTests(unittest.TestCase):
         self.assertIn("chat privado", response)
         self.assertEqual(self.db.get_paid_hisopo_ownership("267832653"), [])
 
+    def test_dengue_gift_and_collection_share_existing_inventory(self) -> None:
+        self.db.grant_paid_hisopo(
+            gifted_by_user_id="2", recipient_user_id="1", hisopo_key="dengue"
+        )
+        self.db = Database(Path(self.directory.name) / "test.sqlite3")
+        self.assertIn("Hisopo Dengue: 1", self.run_command("/coleccionhisopos"))
+        self.assertIn("Hisopo Dengue", self.run_command("/regalarhisopo dengue 1"))
+        self.assertIn("Hisopo Dengue: 2", self.run_command("/coleccionhisopos"))
+        self.assertEqual(
+            [(item.hisopo_key, item.quantity) for item in self.db.get_paid_hisopo_ownership("1")],
+            [("dengue", 2)],
+        )
+
     def test_gifts_increment_global_ownership_and_leave_an_audit_trail(self) -> None:
         first = self.run_command("/regalarhisopo big-bang 267832653")
         second = self.run_command("/regalarhisopo hisopo_big_bang 267832653")

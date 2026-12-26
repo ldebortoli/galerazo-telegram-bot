@@ -12,6 +12,26 @@ from tests.test_mini_app import request_stub, signed_init_data
 
 
 class CommerceLanguageTests(unittest.IsolatedAsyncioTestCase):
+    def test_dengue_name_and_price_match_across_all_payment_languages(self):
+        from galerazo_bot.commerce_i18n import COMMERCE, COMMERCE_ALIASES, cosmetic_name, localized_invoice_spec
+        from galerazo_bot.monetization import PAID_HISOPO_BY_KEY
+
+        product = PAID_HISOPO_BY_KEY["dengue"]
+        self.assertEqual(product.public_name, "Hisopo Dengue")
+        self.assertEqual(cosmetic_name(product, "en"), "Dengue Swab")
+        self.assertEqual(set(COMMERCE_ALIASES.values()), set(COMMERCE))
+        for language, locale in COMMERCE_ALIASES.items():
+            with self.subTest(language=language):
+                name = COMMERCE[locale]["products"]["special-67"][0]
+                self.assertEqual(name.count("Dengue"), 1)
+                self.assertEqual(cosmetic_name(product, language), name)
+                spec = localized_invoice_spec("product", "dengue", language)
+                self.assertEqual(spec.reward_hisopo_key, "dengue")
+                self.assertEqual(spec.amount_stars, 5000)
+                self.assertEqual(spec.title if len(name) <= 32 else spec.description.split(". ")[0], name)
+                self.assertLessEqual(len(spec.title), 32)
+                self.assertLessEqual(len(spec.description), 255)
+
     async def test_invoice_language_is_validated_persisted_and_cannot_change_identity_or_price(self):
         with tempfile.TemporaryDirectory() as directory:
             db=Database(Path(directory)/'db.sqlite3')

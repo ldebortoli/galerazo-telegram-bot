@@ -15,8 +15,8 @@ permisos, ayuda ni BotFather.
 - `POST /api/gift` exige el proxy privado y una firma Telegram vigente. El único
   cuerpo permitido contiene `item_key`, `recipient` y `request_id`. La identidad
   del remitente siempre proviene de Telegram; no se aceptan precio ni cantidad.
-- El gateway traduce únicamente el alias editorial Mosquito a la clave de inventario
-  existente. No modifica la firma, los usuarios ni los saldos.
+- Para el Hisopo Dengue, el gateway traduce `special-67` a la clave de inventario
+  `dengue`. No modifica la firma, los usuarios ni los saldos.
 - Cada intento utiliza una clave aleatoria persistida con el remitente. Repetir el
   mismo destinatario/artículo devuelve el resultado confirmado; reutilizar esa clave
   con otra operación falla. Un timeout conserva la clave para reintentar sin duplicar.

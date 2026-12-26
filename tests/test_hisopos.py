@@ -512,8 +512,8 @@ class HisopoRulesTests(unittest.TestCase):
         self.assertIn("✅ Hisopo Mini: 10", cosmetics)
         self.assertIn("❓ Hisopo Pico: 0", cosmetics)
         self.assertIn("✅ Hisopo Estelar: 2", cosmetics)
-        self.assertIn("❓ Hisopo Mosquito: 0", cosmetics)
-        self.assertNotIn("Hisopo Dengue", cosmetics)
+        self.assertIn("❓ Hisopo Dengue: 0", cosmetics)
+        self.assertNotIn("mosquito", cosmetics.casefold())
         self.assertNotIn("Capturas:", cosmetics)
 
 

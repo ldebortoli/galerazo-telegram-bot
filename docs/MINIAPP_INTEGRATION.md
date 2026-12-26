@@ -67,11 +67,10 @@ regalos. Crear una factura no acredita inventario ni registra un cobro.
 Telegram confirma el pago por polling; se verifican firma, comprador, moneda
 e importe y se aplica una vez por `telegram_payment_charge_id`.
 
-La identidad editorial `Hisopo mosquito` usa `special-67` en la web y su SKU historico
-en el gateway/ledger. No migrar claves, posesiones, precios ni cantidades. Las
-facturas y confirmaciones del bot muestran tambien ese nombre editorial.
-El bootstrap interno conserva el catalogo historico; el Worker filtra su
-presentacion antes de enviarlo al navegador.
+El **Hisopo Dengue** conserva la clave `dengue` en el bot y en el inventario.
+El Worker muestra `special-67` en la web y lo convierte a `dengue` al comprar
+o regalar. La colección, las facturas y las confirmaciones usan el mismo nombre
+en cada idioma. El precio sigue en 5000 Stars y las unidades previas se conservan.
 
 ## Preparacion de activacion
 
