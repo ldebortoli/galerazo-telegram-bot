@@ -6,6 +6,18 @@ cubre y debe pasar de `borrador` a `aprobado` antes de publicar una imagen. Una 
 vacía con estado `omitido` registra una excepción explícitamente solicitada por el usuario:
 el runtime avanza el cursor sin enviar un broadcast ni acumularla para otro release.
 
+## [0.86.2] desde=[0.84.3] estado=borrador
+
+Novedades de Galerazo Bot v0.86.2
+
+En /config podés activar los avisos de juegos gratis de Steam, Epic Games Store y GOG. El bot revisa las ofertas cada hora y te avisa hasta cuándo podés sumar cada juego a tu biblioteca. La disponibilidad puede variar según tu país.
+
+En /juegosgratis podés elegir tiendas, filtrar por texto o precio y decidir qué hacer cuando faltan datos. Con /juegosgratis 70% 100 pedís que haya al menos 100 reseñas en Steam y que el 70 % o más sean positivas. Podés cambiar los dos números.
+
+Quien agregó el bot al grupo mantiene el acceso a la configuración aunque cambien los permisos del bot. Si el bot sale, ese acceso pasa a quien lo vuelva a agregar.
+
+El Hisopo Dengue recuperó su nombre en la colección, la tienda y los comprobantes. Conservás todas tus unidades.
+
 ## [0.86.1] desde=[0.84.3] estado=borrador
 
 Novedades de Galerazo Bot v0.86.1

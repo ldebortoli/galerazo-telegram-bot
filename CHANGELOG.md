@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.86.2] - 2026-12-25
+
+- Correcciones y mejoras. El Hisopo Dengue recupera su nombre en la colección, la tienda, los regalos y los comprobantes. Conservás todas tus unidades.
+
 ## [0.86.1] - 2026-12-20
 
 - Correcciones y mejoras. Cambiar los permisos del bot o convertir el grupo en supergrupo conserva el acceso de quien lo agregó. Si el bot sale, al volver a entrar el acceso pasa a quien lo agregó en esa ocasión.

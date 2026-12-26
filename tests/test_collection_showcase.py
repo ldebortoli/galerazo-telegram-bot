@@ -57,11 +57,11 @@ async def test_bot_showcase_command_and_shared_album_never_write_inventory(tmp_p
         db.register_chat(chat_id, "supergroup", f"Group {chat_id}")
         context = CommandContext(sender_id="1", chat_id=chat_id, chat_type="supergroup", user_level=UserLevel.COMMON,
                                  raw_text="/coleccionhisopos", args="", bot_user_id="99", reply_to_user_id="99", reply_to_display_name="Galerazo Bot")
-        assert f"Hisopo Mosquito: {MAX_HISOPO_QUANTITY}" in handle_collection(context, db)
+        assert f"Hisopo Dengue: {MAX_HISOPO_QUANTITY}" in handle_collection(context, db)
         message = SimpleNamespace(chat=SimpleNamespace(id=int(chat_id), type="supergroup"), reply_text=AsyncMock())
         assert await _send_hisopo_collection(db=db, message=message, requester=requester, target_user=bot,
                                             settings=settings(), bot_username="galerazo_bot", bot_user_id="99")
-        assert f"Hisopo Mosquito: {MAX_HISOPO_QUANTITY}" in message.reply_text.await_args.args[0]
+        assert f"Hisopo Dengue: {MAX_HISOPO_QUANTITY}" in message.reply_text.await_args.args[0]
         headers = {"X-Telegram-Init-Data": signed_init_data(token, start_param=create_shared_album_context(token, chat_id=chat_id, user_id="99"))}
         payload = json.loads((await api.bootstrap(request_stub(headers=headers))).text)
         assert payload["view"] == "shared"
@@ -69,7 +69,7 @@ async def test_bot_showcase_command_and_shared_album_never_write_inventory(tmp_p
         assert payload["user"]["id"] == "1"
         assert all(item["quantity"] == str(MAX_HISOPO_QUANTITY) for item in payload["natural_hisopos"] + payload["paid_hisopos"])
         assert payload["albums"] == [{"chat_id": chat_id, "title": f"Group {chat_id}", "title_fallback": False, "discovered": len(COLLECTIBLE_HISOPO_KEYS), "captures": str(MAX_HISOPO_QUANTITY * len(COLLECTIBLE_HISOPO_KEYS))}]
-        assert next(item for item in payload["paid_hisopos"] if item["key"] == "dengue")["name"] == "Hisopo Mosquito"
+        assert next(item for item in payload["paid_hisopos"] if item["key"] == "dengue")["name"] == "Hisopo Dengue"
         with pytest.raises(web.HTTPForbidden):
             await api.bootstrap(request_stub(headers=headers, query={"chat_id": "all"}))
         own = json.loads((await api.bootstrap(request_stub(headers=headers, query={"view": "mine"}))).text)
