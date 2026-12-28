@@ -9,9 +9,9 @@ brotli==1.2.1
 certifi==2026.11.20
 charset-normalizer==3.5.3
 colorama==0.4.6
-coverage==7.18.0
+coverage==7.18.1
 frozenlist==1.8.0
-gallery_dl==1.32.22
+gallery_dl==1.32.23
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
@@ -26,10 +26,10 @@ propcache==0.5.4
 pyaes==1.6.1
 pyasn1==0.6.5
 pycryptodomex==3.24.2
-Pygments==2.21.0
+Pygments==2.21.1
 pytest==9.2.0
 pytest-asyncio==1.5.0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 python-telegram-bot==22.8
 requests==2.34.2
 rsa==4.9.1
