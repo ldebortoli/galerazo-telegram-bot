@@ -1,4 +1,8 @@
+import os
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 
@@ -6,6 +10,32 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 class RuntimeUpdateWorkflowTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "win32", "Windows release scripts")
+    def test_release_worktree_uses_main_environment_and_checks_patch(self) -> None:
+        script = PROJECT_ROOT / "scripts/deploy/Get-ReleasePython.ps1"
+        with tempfile.TemporaryDirectory() as temporary:
+            main = Path(temporary) / "main checkout"
+            snapshot = Path(temporary) / "snapshot"
+            # Windows drops empty Git config values after environment patching
+            # in other tests. Isolate only this disposable, offline repository.
+            environment = {**os.environ, "GIT_CONFIG_COUNT": "0"}
+            subprocess.run(["git", "init", "--quiet", main], check=True, env=environment)
+            subprocess.run([sys.executable, "-m", "venv", "--without-pip", main / ".venv"], check=True)
+            snapshot.mkdir()
+            (snapshot / ".git").write_text(f"gitdir: {(main / '.git').as_posix()}\n", encoding="utf-8")
+            pin = snapshot / ".python-version"
+            pin.write_bytes((PROJECT_ROOT / ".python-version").read_bytes())
+            command = [
+                "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-File", script, "-ProjectRoot", snapshot,
+            ]
+            selected = subprocess.check_output(command, text=True, env=environment).strip()
+            self.assertEqual(Path(selected), main / ".venv/Scripts/python.exe")
+            pin.write_text("3.15.999\n", encoding="ascii")
+            mismatch = subprocess.run(command, capture_output=True, text=True, env=environment)
+            self.assertNotEqual(mismatch.returncode, 0)
+            self.assertIn("Python requerido: 3.15.999", mismatch.stderr)
+
     def test_monthly_dependency_updater_is_isolated_and_fully_validated(self) -> None:
         script = (
             PROJECT_ROOT / "scripts" / "deploy" / "Update-Dependencies.ps1"
