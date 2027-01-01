@@ -106,10 +106,17 @@ Its source must be clean, on `main`, and from the expected remote; publication
 uses an immutable worktree and verifies served metadata, assets and closed
 anonymous API access. Never publish unrelated edits from another active task.
 
-The existing monthly Windows release remains on day 1 at 03:00 Argentina, with
-12 hourly retries, a three-hour limit and `IgnoreNew`. It uses this same manager,
-configuration and lock; do not create a second scheduler. It requires the PC and
-the Windows user session. The daily server backup is independent of that PC.
+The local Codex task runs on day 1 at 03:00 Argentina time. Keep the Windows
+release task disabled and `releaseSchedule.enabled` false. Check both before
+starting a release. The task uses the same deployment manager and operation lock
+without opening the dashboard. Verify active images, frontend metadata and the
+announcement cursor before retrying a failed step. The daily server backup runs
+independently of the PC.
+
+Run `scripts/deploy/Update-Dependencies.ps1` from the validated checkout.
+The updater and VPS commands check the exact Python patch in `.python-version`.
+A linked worktree without a local `.venv` uses the main checkout's environment.
+If neither exists, the Windows launcher must provide the pinned interpreter.
 
 ## Health and installed files
 

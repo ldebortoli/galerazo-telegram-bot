@@ -7,7 +7,6 @@ Set-StrictMode -Version Latest
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $requirementsInput = Join-Path $projectRoot "requirements.in"
 $requirementsLock = Join-Path $projectRoot "requirements.txt"
-$pythonVersionFile = Join-Path $projectRoot ".python-version"
 $buildScript = Join-Path $PSScriptRoot "Build-DockerImage.ps1"
 $temporaryRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("galerazo-dependency-update-" + [Guid]::NewGuid().ToString("N"))
 $updateEnvironment = Join-Path $temporaryRoot "venv"
@@ -30,24 +29,13 @@ function Invoke-Native {
     }
 }
 
-Assert-Command -Name "py"
 Assert-Command -Name "git"
-
-$pythonVersion = (Get-Content -LiteralPath $pythonVersionFile -Raw).Trim()
-if ($pythonVersion -notmatch '^(\d+)\.(\d+)\.(\d+)$') {
-    throw "Version invalida en .python-version: $pythonVersion"
-}
-$pythonSelector = "-$($Matches[1]).$($Matches[2])"
+$python = & (Join-Path $PSScriptRoot "Get-ReleasePython.ps1") -ProjectRoot $projectRoot
 
 New-Item -ItemType Directory -Path $temporaryRoot | Out-Null
 Push-Location $projectRoot
 try {
-    $detectedVersion = (& py $pythonSelector -c "import sys; print('.'.join(map(str, sys.version_info[:3])))").Trim()
-    if ($LASTEXITCODE -ne 0 -or $detectedVersion -ne $pythonVersion) {
-        throw "Python requerido: $pythonVersion; detectado: $detectedVersion"
-    }
-
-    Invoke-Native -Command "py" -Arguments @($pythonSelector, "-m", "venv", $updateEnvironment)
+    Invoke-Native -Command $python -Arguments @("-m", "venv", $updateEnvironment)
     $environmentPython = Join-Path $updateEnvironment "Scripts\python.exe"
     Invoke-Native -Command $environmentPython -Arguments @("-m", "pip", "install", "--upgrade", "pip")
     Invoke-Native -Command $environmentPython -Arguments @(

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.86.3] - 2027-01-01
+
+- Correcciones y mejoras. El actualizador de dependencias y los comandos del VPS usan el Python del proyecto y verifican la versión exacta también en los directorios temporales de Git. Actualizadas las dependencias del bot.
+
 ## [0.86.2] - 2026-12-25
 
 - Correcciones y mejoras. El Hisopo Dengue recupera su nombre en la colección, la tienda, los regalos y los comprobantes. Conservás todas tus unidades.
