@@ -1,4 +1,4 @@
-"""Group preferences and delivery receipts for limited-time PC giveaways."""
+"""Per-chat preferences and delivery receipts for limited-time PC giveaways."""
 
 from __future__ import annotations
 
@@ -27,6 +27,16 @@ _OPTIONS = {
     "unknown": ("allow_unknown", (0, 1)),
 }
 MAX_GAMES_PER_MESSAGE = 5
+
+# Use the same eligibility rule for discovery, enrichment and the final send check.
+_SUBSCRIBERS = """
+    SELECT chat_id FROM free_game_settings JOIN chats USING(chat_id)
+    WHERE enabled_since IS NOT NULL AND stores != '' AND status = 'active'
+      AND (chat_type IN ('group', 'supergroup') OR
+           (chat_type = 'private' AND NOT EXISTS (
+               SELECT 1 FROM blocked_users WHERE user_id = chats.chat_id
+           )))
+"""
 
 
 def initialize_schema(conn: sqlite3.Connection) -> None:
@@ -207,11 +217,7 @@ class FreeGamesStore:
     def subscribers(self) -> list[str]:
         with self.db._connect() as conn:
             conn.execute("DELETE FROM free_game_deliveries WHERE expires < ?", (time() - 7 * 86400,))
-            return [row[0] for row in conn.execute(
-                """SELECT chat_id FROM free_game_settings JOIN chats USING(chat_id)
-                   WHERE enabled_since IS NOT NULL AND stores != '' AND status = 'active'
-                     AND chat_type IN ('group','supergroup') ORDER BY chat_id"""
-            )]
+            return [row[0] for row in conn.execute(_SUBSCRIBERS + " ORDER BY chat_id")]
 
     def lookup_needs(self, offers: list[Offer]) -> tuple[set[str], set[str]]:
         """Union of the still undecided offers that need each external source."""
@@ -219,10 +225,7 @@ class FreeGamesStore:
         now = time()
         with self.db._connect() as conn:
             for (chat_id,) in conn.execute(
-                """SELECT chat_id FROM free_game_settings JOIN chats USING(chat_id)
-                   WHERE enabled_since IS NOT NULL AND status = 'active'
-                     AND chat_type IN ('group','supergroup')
-                     AND (min_price > 0 OR min_reviews > 0 OR min_positive > 0)"""
+                _SUBSCRIBERS + " AND (min_price > 0 OR min_reviews > 0 OR min_positive > 0)"
             ):
                 prefs = _preferences(conn, chat_id)
                 seen = {row[0] for row in conn.execute(
@@ -248,12 +251,9 @@ class FreeGamesStore:
         selected = []
         with self.db._connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            prefs = _preferences(conn, chat_id)
-            if prefs.enabled_since is None or not conn.execute(
-                "SELECT 1 FROM chats WHERE chat_id = ? AND status = 'active' AND chat_type IN ('group','supergroup')",
-                (chat_id,),
-            ).fetchone():
+            if not conn.execute(_SUBSCRIBERS + " AND chat_id = ?", (chat_id,)).fetchone():
                 return []
+            prefs = _preferences(conn, chat_id)
             now = time()
             for offer in offers:
                 if not prefs.enabled_since <= offer.start.timestamp() <= now < offer.end.timestamp():

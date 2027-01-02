@@ -32,6 +32,10 @@ def _usage(language: str) -> str:
 
 
 async def handle(context: CommandContext, db: Database) -> str | None:
+    if context.chat_type not in {"private", "group", "supergroup"}:
+        return context.t("config.unsupported_chat")
+    if context.chat_type == "private" and context.sender_id != context.chat_id:
+        return context.t("permission_denied")
     if context.send_free_games_menu is None or context.chat_id is None:
         return context.t("config.not_configured")
     if context.args:
@@ -145,7 +149,7 @@ async def send_free_games_menu(db: Database, message: Message) -> bool:
 
 
 async def handle_free_games_menu(db: Database, message: Message, selection: tuple[str, ...]) -> str | None:
-    if message.chat.type not in {"group", "supergroup"}:
+    if message.chat.type not in {"private", "group", "supergroup"}:
         return None
     settings = db.get_chat_settings(str(message.chat.id))
     store = FreeGamesStore(db)
@@ -176,7 +180,7 @@ async def handle_free_games_menu(db: Database, message: Message, selection: tupl
 
 COMMANDS = {
     "juegosgratis": Command(
-        "juegosgratis", "configura los avisos de juegos gratis del grupo", handle,
-        min_level=UserLevel.ADMIN, group_only=True,
+        "juegosgratis", "configura los avisos de juegos gratis", handle,
+        min_level=UserLevel.ADMIN, private_min_level=UserLevel.COMMON,
     ),
 }

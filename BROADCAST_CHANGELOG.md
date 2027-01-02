@@ -6,9 +6,11 @@ cubre y debe pasar de `borrador` a `aprobado` antes de publicar una imagen. Una 
 vacía con estado `omitido` registra una excepción explícitamente solicitada por el usuario:
 el runtime avanza el cursor sin enviar un broadcast ni acumularla para otro release.
 
-## [0.87] desde=[0.86.3] estado=borrador
+## [0.88] desde=[0.86.3] estado=borrador
 
-Novedades de Galerazo Bot v0.87
+Novedades de Galerazo Bot v0.88
+
+¿Querés que te avise por privado cuando Steam, Epic Games Store o GOG regalen juegos? Mandame /juegosgratis y tocá Sí. Vas a recibir las ofertas que empiecen desde ese momento. Podés elegir tus propios filtros sin cambiar los de tus grupos.
 
 El bot dejó de descargar videos de YouTube. Podés seguir compartiendo publicaciones de Instagram, TikTok, Facebook y X. Cada chat conserva las redes que eligió en /config.
 

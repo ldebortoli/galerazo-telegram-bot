@@ -1,4 +1,4 @@
-"""One public FreeSteamGames.now snapshot shared by all subscribed groups."""
+"""One public FreeSteamGames.now snapshot shared by all subscribed chats."""
 
 from __future__ import annotations
 

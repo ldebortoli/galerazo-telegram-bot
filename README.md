@@ -31,8 +31,8 @@ Base para un bot de Telegram con una version estable y reproducible de Python, `
 - `backup`: responde con un backup de SQLite. Solo devs.
 - `debug`: responde con el objeto update que Telegram entregó para ese mensaje.
 - `chats`: muestra estadisticas de chats por estado y tipo.
-- `config`: abre el tablero de configuracion del grupo. Solo admines del chat, quien agrego el bot o devs.
-- `juegosgratis` abre los avisos y filtros de juegos gratis. Tiene los mismos permisos que `/config` en grupos y supergrupos.
+- `config` abre la configuración del chat. En privado la manejás vos. En grupos y supergrupos tienen acceso los administradores, quien agregó el bot y los desarrolladores.
+- `juegosgratis` abre los avisos de juegos gratis y sus filtros. Tiene los mismos permisos que `/config`.
 - `galerazas`: muestra el ranking de La Galeraza en grupos/supergrupos.
 - `hisopos`: muestra la tabla del Recolector de Hisopos en grupos/supergrupos, si el juego está habilitado.
 - `coleccionhisopos`: muestra la colección histórica del chat y el inventario cosmético global; al responder a otra persona, muestra los de ese usuario.
@@ -539,19 +539,21 @@ Ver [contrato y activacion](docs/MINIAPP_INTEGRATION.md) para BotFather, túnel
 Cloudflare, secrets, verificacion y rollback. La publicacion web no sustituye un
 release autorizado del bot ni el ensayo real dentro de Telegram.
 
-## Configuracion por grupo
+## Configuración por chat
 
-`/config` abre un tablero con opciones del grupo o supergrupo. Solo pueden usarlo admines del chat, quien agrego el bot o devs. Los botones del tablero tambien validan ese nivel de permisos cada vez que se tocan.
+En privado, `/config` abre tus preferencias personales. En grupos y supergrupos, solo pueden usarlo los administradores, quien agregó el bot y los desarrolladores. El bot comprueba los permisos cada vez que alguien toca un botón.
 
-Menu principal:
+### Menú principal
 
 - `Idioma`: ofrece 139 opciones en un selector bilingüe paginado. El idioma elegido permanece marcado; consultar el inventario vigente en la documentación de idiomas privados.
-- `Juegos gratis` permite elegir los avisos de ofertas para el grupo.
-- `Comandos`: muestra los conjuntos de comandos configurables por grupo.
+- `Anuncios` permite elegir si querés recibir las novedades del bot.
+- `Descargas de redes sociales` permite elegir qué redes querés habilitar.
+- `Juegos gratis` permite elegir los avisos de ofertas para ese chat.
+- `Comandos` aparece solo en grupos y supergrupos. Muestra los conjuntos de comandos que podés configurar.
 
 Todos los submenús tienen un botón `Volver`. El menu principal no tiene boton de volver.
 
-Todos los niveles del menu incluyen una X roja para cerrar y eliminar el mensaje de configuracion. Igual que el resto del tablero, solo pueden usarla admines del chat, quien agrego el bot o devs.
+La X roja cierra el menú y elimina el mensaje de configuración. Tiene los mismos permisos que los demás botones.
 
 El idioma por defecto siempre es español de Argentina. Si un grupo cambia de idioma, los textos que el bot muestra o envia en ese grupo se localizan: respuestas de comandos, menús, popups de botoneras, backups/debug captions y mensajes de La Galeraza. Los nombres de los comandos se mantienen sin traducir.
 
@@ -582,11 +584,13 @@ Mientras el candado esta cerrado, solo pueden cambiar paginas el usuario que eje
 
 ## Juegos gratis
 
-En `/config`, elegí **Juegos gratis** y tocá **Sí**. También podés abrir el menú con `/juegosgratis`. Los avisos empiezan apagados en cada grupo. Podés preparar los filtros antes de activarlos y conservarlos al apagar los avisos.
+Para recibir avisos por privado, mandale `/juegosgratis` al bot y tocá **Sí**. También podés entrar por `/config` → **Juegos gratis**. Para dejar de recibirlos, tocá **No**.
 
-El bot consulta una vez por hora [FreeSteamGames.now](https://www.freesteamgames.now/feeds/) para todos los grupos juntos. Si nadie activó los avisos, omite la consulta. Incluye juegos de PC de Steam, Epic Games Store y GOG que pasan de pagos a gratis por tiempo limitado y que podés conservar. Descarta pruebas, fines de semana gratis y DLC. La fuente [verifica las tiendas de EE. UU.](https://www.freesteamgames.now/how-we-verify/). Revisá la disponibilidad y el precio en tu país antes de reclamar el juego.
+Los avisos empiezan apagados en cada chat. Podés preparar tus filtros antes de activarlos y conservarlos al apagarlos. Lo que elijas en privado no cambia los avisos de tus grupos ni los de otras personas.
 
-En **Filtros** podés elegir Steam, Epic Games Store y GOG por separado, fijar un precio habitual mínimo en dólares y elegir los mínimos de reseñas de Steam. Al principio están seleccionadas las tres tiendas y los mínimos son cero. Si desmarcás todas las tiendas, no llega ningún juego. Los cambios se guardan para ese grupo sin activar los avisos.
+El bot consulta una vez por hora [FreeSteamGames.now](https://www.freesteamgames.now/feeds/) para todos los chats suscriptos. Si nadie activó los avisos, omite la consulta. Incluye juegos de PC de Steam, Epic Games Store y GOG que pasan de pagos a gratis por tiempo limitado y que podés conservar. Descarta pruebas, fines de semana gratis y DLC. La fuente [verifica las tiendas de EE. UU.](https://www.freesteamgames.now/how-we-verify/). Revisá la disponibilidad y el precio en tu país antes de reclamar el juego.
+
+En **Filtros** podés elegir Steam, Epic Games Store y GOG por separado, fijar un precio habitual mínimo en dólares y elegir los mínimos de reseñas de Steam. Al principio están seleccionadas las tres tiendas y los mínimos son cero. Si desmarcás todas las tiendas, no llega ningún juego. Los cambios se guardan para ese chat sin activar los avisos.
 
 Podés usar los botones o escribir los dos mínimos de reseñas en un mismo mensaje. Para incluir o excluir texto, agregá una frase por mensaje. Hay lugar para 12 frases de hasta 64 caracteres cada una.
 
@@ -602,11 +606,11 @@ Podés usar los botones o escribir los dos mínimos de reseñas en un mismo mens
 
 Si no agregás inclusiones, pasan todas las ofertas que cumplan los demás filtros. El bot busca texto literal en el título o la tienda, sin distinguir mayúsculas y minúsculas. Podés indicar del 0 al 100 % y de 0 a 999999 reseñas. Un cero desactiva ese mínimo.
 
-Las [reseñas de Steam](https://partner.steamgames.com/doc/webapi/IUserReviewsService) incluyen todos los idiomas y tipos de compra. Para juegos de Epic o GOG se usa la referencia de Steam sólo si la búsqueda devuelve una única coincidencia exacta con el título. Si a una promoción de Epic le falta el precio y un grupo lo necesita, el bot busca la misma oferta en [GamerPower](https://www.gamerpower.com/). Las consultas adicionales se comparten entre grupos.
+Las [reseñas de Steam](https://partner.steamgames.com/doc/webapi/IUserReviewsService) incluyen todos los idiomas y tipos de compra. Para juegos de Epic o GOG se usa la referencia de Steam sólo si la búsqueda devuelve una única coincidencia exacta con el título. Si a una promoción de Epic le falta el precio y algún filtro lo necesita, el bot busca la misma oferta en [GamerPower](https://www.gamerpower.com/). Las consultas adicionales se comparten entre chats.
 
-Si falta un dato necesario para un mínimo, el juego queda afuera salvo que elijas **Aceptar datos faltantes**. Un precio o puntaje conocido inferior al mínimo siempre descarta el juego. Por ejemplo, cero reseñas confirmadas no alcanza para un mínimo de 100. Si falla una consulta y el grupo exige ese dato, se vuelve a intentar en la próxima revisión mientras la oferta siga vigente.
+Si falta un dato necesario para un mínimo, el juego queda afuera salvo que elijas **Aceptar datos faltantes**. Un precio o puntaje conocido inferior al mínimo siempre descarta el juego. Por ejemplo, cero reseñas confirmadas no alcanza para un mínimo de 100. Si falla una consulta y un filtro exige ese dato, se vuelve a intentar en la próxima revisión mientras la oferta siga vigente.
 
-El primer control corre un minuto después de iniciar el bot. El grupo recibe sólo promociones que empezaron desde su última activación y siguen vigentes. Cada mensaje reúne hasta cinco juegos con enlace a la tienda y vencimiento en UTC. Si Telegram rechaza el mensaje, el bot puede volver a intentarlo en la próxima revisión. Si se pierde la confirmación de entrega, evita repetir el envío. Los filtros y los registros de entrega se guardan en SQLite y se trasladan al convertir el grupo en supergrupo.
+El primer control corre un minuto después de iniciar el bot. Cada chat recibe solo promociones que empezaron desde su última activación y siguen vigentes. Cada mensaje reúne hasta cinco juegos con enlace a la tienda y vencimiento en UTC. Si Telegram rechaza el mensaje, el bot puede volver a intentarlo en la próxima revisión. Si se pierde la confirmación de entrega, evita repetir el envío. Los filtros y los registros de entrega se guardan en SQLite y se trasladan al convertir el grupo en supergrupo.
 
 ## Listas paginadas
 

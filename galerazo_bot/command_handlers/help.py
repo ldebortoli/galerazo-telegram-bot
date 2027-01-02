@@ -21,9 +21,7 @@ def handle(context: CommandContext, _db: Database) -> str:
 
     available = []
     for command in iter_commands():
-        if command.hidden or context.user_level < command.min_level:
-            continue
-        if command.group_only and context.chat_type not in {"group", "supergroup"}:
+        if command.hidden or context.user_level < command.required_level(private=context.chat_type == "private"):
             continue
         if command.min_level == UserLevel.DEV and context.chat_type != "private":
             continue

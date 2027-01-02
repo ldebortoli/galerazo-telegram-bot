@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.88] - 2027-01-02
+
+- Ahora podés activar y desactivar los avisos de juegos gratis en tu chat privado con el bot desde `/juegosgratis` o `/config`. Tus filtros de Steam, Epic Games Store y GOG se guardan por separado de los grupos. Solo recibís ofertas que empiecen después de activar los avisos. Los permisos de los grupos se mantienen.
+
 ## [0.87] - 2027-01-02
 
 - Se retiró YouTube de las descargas de redes sociales. El bot conserva la selección de Instagram, TikTok, Facebook y X de cada chat. Si compartís varios enlaces, usa el primero compatible que esté habilitado.

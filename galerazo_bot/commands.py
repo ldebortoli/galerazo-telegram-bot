@@ -243,15 +243,12 @@ async def _handle_with_context(context: CommandContext, db: Database) -> str | N
     if command is None:
         return None
 
-    if context.user_level < command.min_level:
+    if context.user_level < command.required_level(private=context.chat_type == "private"):
         if command.permission_error_key:
             return context.t(command.permission_error_key)
         if command.permission_error:
             return command.permission_error
         return context.t(DEFAULT_PERMISSION_ERROR_KEY)
-
-    if command.group_only and context.chat_type not in {"group", "supergroup"}:
-        return context.t("config.group_only_popup")
 
     result = command.handler(context, db)
     if inspect.isawaitable(result):

@@ -27,7 +27,12 @@ class Command:
     command_key: str | None = None
     list_response: bool = False
     response_parse_mode: str | None = None
-    group_only: bool = False
+    private_min_level: UserLevel | None = None
+
+    def required_level(self, *, private: bool) -> UserLevel:
+        if private and self.private_min_level is not None:
+            return self.private_min_level
+        return self.min_level
 
     def __post_init__(self) -> None:
         if self.command_key is None:
