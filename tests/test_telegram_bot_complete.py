@@ -233,7 +233,7 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             {
                 "help", "ayuda", "start", "hola", "lil", "nivel", "version",
                 "chats", "reportar", "donar", "donantes", "paysupport", "terminos",
-                "config", "debug", "reglashisopo", "coleccionhisopos",
+                "config", "juegosgratis", "debug", "reglashisopo", "coleccionhisopos",
             },
         )
         self.assertTrue(
@@ -521,7 +521,53 @@ class PreprocessAndTriggerTests(unittest.IsolatedAsyncioTestCase):
 
 
 class CommandAndCallbackEntrypointTests(unittest.IsolatedAsyncioTestCase):
-    async def test_free_games_command_routes_to_the_menu_only_for_group_admins(self) -> None:
+    async def test_private_free_games_opt_in_from_config_and_disable_from_command(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            db = Database(Path(directory) / "private.sqlite3")
+            user = User(id=5, first_name="User", is_bot=False)
+            message = message_stub(chat=Chat(5, "private"), text="/config", from_user=user)
+            update = SimpleNamespace(message=message, effective_message=message, effective_user=user,
+                                     effective_chat=message.chat)
+            bot = SimpleNamespace(get_chat_administrators=AsyncMock())
+            context = context_for(state(db), bot)
+            store = tb.FreeGamesStore(db)
+            await tb._preprocess_message(update, context)
+            await tb._command_entrypoint(update, context)
+
+            def buttons(method):
+                rows = method.await_args.kwargs["reply_markup"].inline_keyboard
+                return {b.callback_data: b.text for row in rows for b in row}
+
+            async def click(key, previous):
+                self.assertIn(key, buttons(previous))
+                query = SimpleNamespace(data=key, message=message, answer=AsyncMock())
+                await tb._config_callback_entrypoint(SimpleNamespace(callback_query=query, effective_user=user), context)
+                query.answer.assert_awaited_once()
+
+            self.assertNotIn("config:commands", buttons(message.reply_text))
+            await click("config:freegames", message.reply_text)
+            self.assertEqual(buttons(message.edit_text)["config:freegames:0"], "[ No ]")
+            message.text = "/juegosgratis + Epic Games"
+            await tb._command_entrypoint(update, context)
+            self.assertIn("+ Epic Games", message.reply_text.await_args.args[0])
+            self.assertFalse(store.subscribers())
+            await click("config:freegames:1", message.reply_text)
+            self.assertEqual(buttons(message.edit_text)["config:freegames:1"], "[ Sí ]")
+            self.assertEqual(tb.FreeGamesStore(Database(db.path)).subscribers(), ["5"])
+            await click("config:freegames:show:filters", message.edit_text)
+            await click("config:freegames:preset:70:100", message.edit_text)
+            await click("config:freegames", message.edit_text)
+            await click("config:main", message.edit_text)
+            self.assertIn("config:freegames", buttons(message.edit_text))
+            message.text = "/juegosgratis"
+            await tb._command_entrypoint(update, context)
+            await click("config:freegames:0", message.reply_text)
+            self.assertFalse(store.subscribers())
+            self.assertEqual(store.preferences("5").min_reviews, 100)
+            self.assertEqual(store.preferences("5").filters[0].term, "Epic Games")
+            bot.get_chat_administrators.assert_not_awaited()
+
+    async def test_free_games_command_in_a_group_routes_only_for_admins(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             db = Database(Path(directory) / "commands.sqlite3")
             db.register_chat("-1", "group", "Group")
@@ -560,7 +606,8 @@ class CommandAndCallbackEntrypointTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(await tb._send_config_menu(db, message))
                 keyboard = message.reply_text.await_args.kwargs["reply_markup"].inline_keyboard
                 matches = [btn.text for row in keyboard for btn in row if btn.callback_data == "config:freegames"]
-                self.assertEqual(matches, [] if message is private else [tb.t("en", "free_games.title")])
+                language = "es" if message is private else "en"
+                self.assertEqual(matches, [tb.t(language, "free_games.title")])
 
             callback = SimpleNamespace(data="config:freegames", message=group, answer=AsyncMock())
             update = SimpleNamespace(callback_query=callback, effective_user=user)
@@ -575,7 +622,14 @@ class CommandAndCallbackEntrypointTests(unittest.IsolatedAsyncioTestCase):
 
             callback.message = private
             await tb._config_callback_entrypoint(update, context)
-            private.edit_text.assert_not_awaited()
+            private.edit_text.assert_awaited_once()
+            self.assertIn("/juegosgratis", private.edit_text.await_args.args[0])
+            callback.data = "config:freegames:1"
+            update.effective_user = SimpleNamespace(id=3, full_name="Other", username=None)
+            await tb._config_callback_entrypoint(update, context)
+            self.assertEqual(callback.answer.await_args.args[0], tb.t("es", "config.permission_popup"))
+            private.edit_text.assert_awaited_once()
+            self.assertIsNone(tb.FreeGamesStore(db).preferences("2").enabled_since)
 
     async def test_media_triggers_save_and_replay_without_downloading_or_scanning(self) -> None:
         from galerazo_bot.config import load_settings

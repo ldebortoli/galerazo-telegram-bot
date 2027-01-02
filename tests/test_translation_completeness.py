@@ -257,9 +257,8 @@ class TranslationCompletenessTests(unittest.TestCase):
                             command.name: command
                             for command in iter_commands()
                             if not command.hidden
-                            and level >= command.min_level
+                            and (level >= command.min_level or (chat_type == "private" and command.name == "juegosgratis"))
                             and (chat_type == "private" or command.min_level != UserLevel.DEV)
-                            and (chat_type != "private" or command.name != "juegosgratis")
                         }
                         rendered = set(re.findall(r"^/([^:]+):", response, flags=re.MULTILINE))
                         self.assertEqual(rendered, set(visible))
@@ -271,7 +270,7 @@ class TranslationCompletenessTests(unittest.TestCase):
                         if chat_type == "group" and level >= UserLevel.DEV:
                             self.assertIn(TRANSLATIONS[language]["help.dev_private_hint"], response)
 
-    def test_free_games_menu_is_localized_for_group_administrators_only(self):
+    def test_free_games_menu_is_localized_in_private_and_for_group_administrators(self):
         for option in LANGUAGE_OPTIONS:
             language = option["code"]
             for grouped in (False, True):
@@ -279,7 +278,7 @@ class TranslationCompletenessTests(unittest.TestCase):
                     with self.subTest(language=language, grouped=grouped, level=level):
                         menu = telegram_bot._suggested_bot_commands(language, level, grouped)
                         descriptions = [item.description for item in menu if item.command == "juegosgratis"]
-                        if grouped and level == UserLevel.ADMIN:
+                        if not grouped or level == UserLevel.ADMIN:
                             self.assertEqual(descriptions, [TRANSLATIONS[language]["help.juegosgratis"]])
                             self.assertLessEqual(len(descriptions[0].encode("utf-16-le")) // 2, 256)
                         else:

@@ -128,12 +128,11 @@ async def test_filter_menu_uses_actual_button_payloads_and_idempotent_selections
     message.edit_text.assert_not_awaited()
 
 
-@pytest.mark.parametrize(("chat_id", "kind"), [(-4, "channel"), (5, "private")])
-async def test_no_change_from_an_unsupported_chat(db, chat_id, kind):
-    message = SimpleNamespace(chat=Chat(chat_id, kind), edit_text=AsyncMock())
+async def test_no_change_from_a_channel(db):
+    message = SimpleNamespace(chat=Chat(-4, "channel"), edit_text=AsyncMock())
     assert await handle_free_games_menu(db, message, ("preset", "70", "100")) is None
     message.edit_text.assert_not_awaited()
-    assert games.FreeGamesStore(db).preferences(str(chat_id)) == games.Preferences()
+    assert games.FreeGamesStore(db).preferences("-4") == games.Preferences()
 
 
 async def test_shared_queries_filter_cheap_old_and_unwanted_games_before_steam(db, monkeypatch):

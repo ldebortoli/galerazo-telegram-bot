@@ -363,7 +363,7 @@ async def _complete_free_game_offers(store: FreeGamesStore, offers: list[Offer])
         # Check uniqueness against the entire snapshot, including already priced games.
         offers = await enrich_prices(offers)
         _, reviews = store.lookup_needs(offers)
-    # Keep unrequested data pending if an admin enables a new threshold mid-poll.
+    # Keep unrequested data pending if a threshold changes mid-poll.
     by_key = {
         game.key: replace(
             game,
@@ -562,9 +562,7 @@ def _suggested_bot_commands(
 ) -> tuple[BotCommand, ...]:
     commands = []
     for command in COMMANDS.values():
-        if command.min_level > max_level or command.hidden:
-            continue
-        if command.group_only and not include_group_commands:
+        if command.required_level(private=not include_group_commands) > max_level or command.hidden:
             continue
         if command.name == "config" and include_group_commands and max_level < UserLevel.ADMIN:
             continue
@@ -2347,7 +2345,9 @@ async def _config_callback_entrypoint(update: Update, context: ContextTypes.DEFA
         bot=context.bot,
         dev_user_ids=state.settings.telegram_dev_user_ids,
     )
-    if message.chat.type in {"group", "supergroup"} and user_level < UserLevel.ADMIN:
+    if (message.chat.type in {"group", "supergroup"} and user_level < UserLevel.ADMIN) or (
+        message.chat.type == "private" and message.chat.id != user.id
+    ):
         await callback_query.answer(t(language, "config.permission_popup"))
         return
 

@@ -62,6 +62,7 @@ async def test_activation_only_in_the_selected_group_and_no_http_without_subscri
     for chat_id in ("-3", "-4", "5"):
         store.change(chat_id, ("1",))
     db.mark_chat_inactive("-3", "left")
+    db.block_user("5", "100")
     await bot._free_games_job(ctx)
     request.assert_not_awaited()
     assert not store.change("-1", ("0",))
@@ -73,6 +74,72 @@ async def test_activation_only_in_the_selected_group_and_no_http_without_subscri
     assert store.change("-1", ("0",))
     assert store.subscribers() == []
     ctx.bot.send_message.assert_not_awaited()
+
+
+async def test_personal_filters_lookups_and_receipts_are_independent_of_groups_and_other_users(db, monkeypatch):
+    db.register_chat("6", "private")
+    db.set_chat_language("5", "en")
+    store = games.FreeGamesStore(db)
+    store.change("-1", ("1",))
+    store.change("-1", ("store", "epic", "0"))
+    for user in ("5", "6"):
+        store.change(user, ("1",))
+    store.set_review_limits("5", 70, 100)
+    store.change("5", ("price", "999"))
+    store.add_filter("5", "+", "Epic")
+    store.add_filter("6", "-", "Sky")
+    request = snapshot(monkeypatch, STEAM, EPIC, replace(EPIC, key="prior", start=NOW - timedelta(seconds=1)))
+    priced = replace(EPIC, price_cents=1999)
+    prices = AsyncMock(side_effect=lambda offers: [priced if o == EPIC else o for o in offers])
+    reviews = AsyncMock(return_value=[replace(priced, total_reviews=100, positive_reviews=70)])
+    monkeypatch.setattr(bot, "enrich_prices", prices)
+    monkeypatch.setattr(bot, "enrich_reviews", reviews)
+    ctx = context(db)
+    await bot._free_games_job(ctx)
+    request.assert_awaited_once_with()
+    prices.assert_awaited_once()
+    reviews.assert_awaited_once_with([priced])
+    messages = {c.kwargs["chat_id"]: c.kwargs["text"] for c in ctx.bot.send_message.await_args_list}
+    assert messages.keys() == {-1, 5, 6}
+    assert messages[-1] == messages[6] == games.announcement("es", [STEAM])
+    assert messages[5] == games.announcement("en", reviews.return_value)
+    assert ("5", EPIC.key, "sent") in receipts(db)
+    assert ("6", EPIC.key, "filtered") in receipts(db)
+    assert all(key != "prior" for _, key, _ in receipts(db))
+    restarted = context(Database(db.path))
+    await bot._free_games_job(restarted)
+    restarted.bot.send_message.assert_not_awaited()
+    prices.assert_awaited_once()
+    reviews.assert_awaited_once()
+
+
+@pytest.mark.parametrize("reason", ["disabled", "blocked", "inactive"])
+async def test_private_subscription_is_rechecked_if_access_changes_during_poll(db, monkeypatch, reason):
+    store = games.FreeGamesStore(db)
+    store.change("5", ("1",))
+    store.set_review_limits("5", 70, 100)
+    assert store.subscribers() == ["5"]
+    assert store.lookup_needs([STEAM]) == (set(), {STEAM.key})
+
+    async def revoke():
+        if reason == "disabled":
+            store.change("5", ("0",))
+        elif reason == "blocked":
+            db.block_user("5", "100")
+        else:
+            db.mark_chat_inactive("5", "blocked bot")
+        return [STEAM]
+
+    monkeypatch.setattr(bot, "fetch_offers", revoke)
+    reviews = AsyncMock()
+    monkeypatch.setattr(bot, "enrich_reviews", reviews)
+    ctx = context(db)
+    await bot._free_games_job(ctx)
+    assert not store.subscribers()
+    reviews.assert_not_awaited()
+    ctx.bot.send_message.assert_not_awaited()
+    assert receipts(db) == []
+    assert not store.claim("5", [replace(STEAM, total_reviews=100, positive_reviews=90)])
 
 
 async def test_command_and_menu_filters_survive_restart_remove_only_the_selected_rule(db):

@@ -13,10 +13,10 @@ from galerazo_bot.roles import UserLevel
 
 
 class PermissionsAndHelpTests(unittest.TestCase):
-    def test_free_games_is_a_group_admin_command_even_before_activation(self) -> None:
+    def test_free_games_is_personal_in_private_and_requires_group_admin_elsewhere(self) -> None:
         command = get_command("/juegosgratis@galerazo_bot + Epic Games")
         self.assertEqual(command.min_level, UserLevel.ADMIN)
-        self.assertTrue(command.group_only)
+        self.assertEqual(command.private_min_level, UserLevel.COMMON)
         self.assertIsNone(command.configurable_group)
         self.assertIs(get_command("!juegosgratis - DLC"), command)
         self.assertIsNone(get_command("juegosgratis"))
@@ -25,9 +25,9 @@ class PermissionsAndHelpTests(unittest.TestCase):
         for level, chat_type, expected in (
             (UserLevel.COMMON, "group", "permission_denied"),
             (UserLevel.COMMON, "supergroup", "permission_denied"),
-            (UserLevel.ADMIN, "private", "config.group_only_popup"),
-            (UserLevel.DEV, "channel", "config.group_only_popup"),
-            (UserLevel.DEV, None, "config.group_only_popup"),
+            (UserLevel.COMMON, "private", "permission_denied"),  # someone else's chat
+            (UserLevel.DEV, "channel", "config.unsupported_chat"),
+            (UserLevel.DEV, None, "config.unsupported_chat"),
         ):
             with self.subTest(level=level, chat_type=chat_type):
                 result = handle_command(
@@ -41,6 +41,13 @@ class PermissionsAndHelpTests(unittest.TestCase):
             user_level=UserLevel.ADMIN, language="en", send_free_games_menu=menu,
         ))
         menu.assert_awaited_once_with()
+        for level in UserLevel:
+            menu.reset_mock()
+            self.assertIsNone(handle_command(
+                "/juegosgratis", "2", db, chat_id="2", chat_type="private",
+                user_level=level, language="en", send_free_games_menu=menu,
+            ))
+            menu.assert_awaited_once_with()
 
     def test_common_user_can_use_debug(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -154,8 +161,7 @@ class PermissionsAndHelpTests(unittest.TestCase):
             self.assertIn("/debug:", common_help)
             self.assertNotIn("enviame /help por privado", common_help)
             self.assertNotIn("/juegosgratis:", common_help)
-            self.assertNotIn("/juegosgratis:", dev_private_help)
-            for response in (admin_help, dev_group_help):
+            for response in (admin_help, dev_group_help, dev_private_help):
                 self.assertIn(f"/juegosgratis: {t('es', 'help.juegosgratis')}", response)
                 self.assertLess(response.index(t("es", "help.group.chat_admin")), response.index("/juegosgratis:"))
                 self.assertLess(response.index("/juegosgratis:"), response.index(t("es", "help.group.galeraza")))
