@@ -28,14 +28,12 @@ _DESTINATIONS = {
     'instagram': ('instagram.com', 'cdninstagram.com', 'fbcdn.net'),
     'tiktok': ('tiktok.com', 'tiktokcdn.com', 'tiktokcdn-us.com', 'tiktokv.com', 'byteoversea.com', 'ibyteimg.com'),
     'facebook': ('facebook.com', 'fb.watch', 'fb.com', 'fbcdn.net', 'fbsbx.com'),
-    'youtube': ('youtube.com', 'youtu.be', 'youtube-nocookie.com', 'googlevideo.com', 'ytimg.com', 'youtubei.googleapis.com'),
     'twitter': ('x.com', 'twitter.com', 'twimg.com'),
 }
 _VIDEO_EXTRACTORS = {
     'instagram': ['Instagram'],
     'tiktok': ['TikTok'],
     'facebook': ['facebook', 'facebook:reel'],
-    'youtube': ['youtube'],
 }
 _IMAGE_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp', 'avif'}
 _TEXT_FIELDS = {'instagram': ('description',), 'tiktok': ('desc',), 'facebook': ('caption', 'post_text', 'title'),

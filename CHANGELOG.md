@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.87] - 2027-01-02
+
+- Se retiró YouTube de las descargas de redes sociales. El bot conserva la selección de Instagram, TikTok, Facebook y X de cada chat. Si compartís varios enlaces, usa el primero compatible que esté habilitado.
+
 ## [0.86.3] - 2027-01-01
 
 - Correcciones y mejoras. El actualizador de dependencias y los comandos del VPS usan el Python del proyecto y verifican la versión exacta también en los directorios temporales de Git. Actualizadas las dependencias del bot.

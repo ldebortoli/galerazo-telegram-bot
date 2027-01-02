@@ -25,12 +25,10 @@ _HOSTS = {
     'instagram': {'instagram.com', 'www.instagram.com'},
     'tiktok': {'tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'},
     'facebook': {'facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.watch', 'fb.com', 'www.fb.com'},
-    'youtube': {'youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'},
     'twitter': {'x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com'},
 }
 SOCIAL_NETWORKS = {
     'instagram': 'Instagram',
-    'youtube': 'YouTube',
     'tiktok': 'TikTok',
     'facebook': 'Facebook',
     'twitter': 'X (Twitter)',
@@ -38,7 +36,6 @@ SOCIAL_NETWORKS = {
 ALL_SOCIAL_NETWORKS = frozenset(SOCIAL_NETWORKS)
 _CANONICAL_HOST = {platform: f'www.{platform}.com' for platform in _HOSTS} | {'twitter': 'x.com'}
 _SHORT_ID = r'[\w-]{1,100}'
-_VIDEO_ID = r'[A-Za-z0-9_-]{11}'
 
 
 @dataclass(frozen=True)
@@ -46,19 +43,6 @@ class SocialLink:
     platform: str
     kind: str
     url: str
-
-    @property
-    def cache_urls(self) -> tuple[str, ...]:
-        if self.platform != 'youtube':
-            return (self.url,)
-
-        parts = urlsplit(self.url)
-        video_id = parts.query.removeprefix('v=') if parts.path == '/watch' else parts.path.rsplit('/', 1)[-1]
-        return (
-            f'https://www.youtube.com/watch?v={video_id}',
-            f'https://youtu.be/{video_id}',
-            f'https://www.youtube.com/shorts/{video_id}',
-        )
 
 
 def parse_social_link(value: str) -> SocialLink | None:
@@ -112,21 +96,14 @@ def parse_social_link(value: str) -> SocialLink | None:
             kind, keys = 'gallery', ('set',)
         elif re.fullmatch(rf'/(?:groups/)?[\w.]+/(?:posts|permalink)/{_SHORT_ID}', path):
             kind = 'gallery'
-    elif platform == 'twitter':
+    else:  # The remaining supported hosts are X and Twitter.
         match = re.fullmatch(r'/(\w{1,20}|i/web)/status/(\d{1,20})(?:/(?:photo|video)/[1-4])?', path)
         if match:
             path, kind = f'/{match[1]}/status/{match[2]}', 'gallery'
-    elif host == 'youtu.be':
-        if re.fullmatch(rf'/{_VIDEO_ID}', path):
-            kind = 'video'
-    elif re.fullmatch(rf'/shorts/{_VIDEO_ID}', path):
-        kind = 'video'
-    elif path == '/watch' and re.fullmatch(_VIDEO_ID, query.get('v', [''])[0]):
-        kind, keys = 'video', ('v',)
 
     if kind is None:
         return None
-    if kind != 'redirect' and host != 'youtu.be':
+    if kind != 'redirect':
         host = _CANONICAL_HOST[platform]
     resource_query = urlencode({key: query[key][0] for key in keys})
     return SocialLink(platform, kind, urlunsplit(('https', host, path, resource_query, '')))

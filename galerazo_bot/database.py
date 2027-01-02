@@ -1318,7 +1318,7 @@ class Database:
             language=row["language"],
             announcements_enabled=bool(row["announcements_enabled"]),
             social_downloads_enabled=bool(row["social_downloads_enabled"]),
-            social_download_networks=None if networks is None else frozenset(networks.split()),
+            social_download_networks=None if networks is None else ALL_SOCIAL_NETWORKS.intersection(networks.split()),
         )
 
     def set_social_downloads_enabled(self, chat_id: str, enabled: bool) -> None:
@@ -1338,22 +1338,17 @@ class Database:
                 "INSERT INTO chat_settings (chat_id, social_download_networks) VALUES (?, ?) "
                 "ON CONFLICT(chat_id) DO UPDATE SET "
                 "social_download_networks = excluded.social_download_networks, updated_at = CURRENT_TIMESTAMP",
-                (chat_id, None if networks is None else " ".join(sorted(networks))),
+                (chat_id, None if networks is None else " ".join(sorted(networks & ALL_SOCIAL_NETWORKS))),
             )
 
-    def get_cached_social_post(
-        self, bot_id: int, url: str, *, aliases: tuple[str, ...] = (),
-    ) -> CachedSocialPost | None:
-        urls = (url, *aliases)
-        placeholders = ", ".join("?" for _ in urls)
+    def get_cached_social_post(self, bot_id: int, url: str) -> CachedSocialPost | None:
         with self._connect() as conn:
             row = conn.execute(
-                f"""
+                """
                 SELECT text, media FROM social_post_cache
-                WHERE bot_id = ? AND url IN ({placeholders}) AND expires_at > ?
-                ORDER BY expires_at DESC, url = ? DESC LIMIT 1
+                WHERE bot_id = ? AND url = ? AND expires_at > ?
                 """,
-                (bot_id, *urls, time(), url),
+                (bot_id, url, time()),
             ).fetchone()
         if row is None:
             return None

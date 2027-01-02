@@ -2,9 +2,9 @@
 
 Activa **Descargas de redes sociales** en `/config` en un chat privado o como administrador de un grupo o supergrupo. La opción empieza en **No** en cada chat, incluidos los chats existentes. En grupos, Telegram tiene que entregarle al bot los mensajes normales. Esto ocurre si el bot es administrador o si tiene desactivado el modo de privacidad para grupos.
 
-Al activar las descargas, puedes elegir Instagram, YouTube, TikTok, Facebook y X (Twitter). **Todas** activa las cinco. Al desmarcar **Todas**, las selecciones individuales se conservan. Desmarcar una red también desmarca **Todas**. Apagar las descargas conserva la selección para cuando las vuelvas a activar.
+Al activar las descargas, puedes elegir Instagram, TikTok, Facebook y X (Twitter). **Todas** activa las cuatro. Al desmarcar **Todas**, las selecciones individuales se conservan. Desmarcar una red también desmarca **Todas**. Apagar las descargas conserva la selección para cuando las vuelvas a activar.
 
-Cuando el bot recibe un mensaje nuevo con enlaces, toma la primera publicación compatible de una red habilitada y responde al mensaje en su mismo tema. Admite Reels y publicaciones de Instagram, videos y fotos de TikTok, Shorts y videos individuales de YouTube, Reels, videos y publicaciones de Facebook, y posts de `x.com` o `twitter.com`. Las cuentas privadas, el contenido con DRM y las publicaciones que requieren una sesión quedan fuera de las nuevas descargas. Las redes pueden aplicar restricciones regionales o de acceso automatizado.
+Cuando el bot recibe un mensaje nuevo con enlaces, toma la primera publicación compatible de una red habilitada y responde al mensaje en su mismo tema. Admite Reels y publicaciones de Instagram, videos y fotos de TikTok, Reels, videos y publicaciones de Facebook, y posts de `x.com` o `twitter.com`. Las cuentas privadas, el contenido con DRM y las publicaciones que requieren una sesión quedan fuera de las nuevas descargas. Las redes pueden aplicar restricciones regionales o de acceso automatizado.
 
 Incluye el texto que provee la publicación. Cuando hay archivos, el primer elemento lleva el pie. Un post que solo tiene texto, como un tuit sin archivos, recibe una respuesta de texto. Si el texto supera el límite, el bot conserva el inicio y agrega un aviso al final.
 
@@ -26,8 +26,6 @@ Los errores aparecen como respuesta en el idioma del chat. Si Telegram interrump
 
 Para enlaces repetidos, el bot guarda en SQLite el texto y los identificadores de archivos que devuelve Telegram, con vencimiento de siete días desde el último envío confirmado. Ignora las entradas vencidas y las borra después del siguiente envío completo. La configuración del chat también se aplica a las publicaciones que están en caché. Si Telegram rechaza un identificador antes de que llegue cualquier parte, el bot intenta obtener la publicación de nuevo.
 
-En YouTube, los enlaces de `youtu.be`, `watch?v=` y `/shorts/` comparten caché cuando tienen el mismo ID de video. Las entradas vigentes guardadas con enlaces anteriores siguen disponibles. Si hay varias para el mismo video, se usa la confirmada más recientemente.
-
 Los pedidos de todos los chats se procesan por orden de llegada. La espera en la cola no cuenta para el tiempo de descarga ni de envío y el bot puede atender otros comandos mientras trabaja. Si la cola está completa, el bot avisa. Al reiniciar se descartan los pedidos que seguían esperando.
 
 ## Archivos pesados
@@ -44,8 +42,7 @@ Los pedidos de todos los chats se procesan por orden de llegada. La espera en la
 
 Los trabajos pesados usan `.social-media-spool` en el directorio de la base de datos. En el VPS, ese directorio está en el volumen de disco de Galerazo. La transferencia lee el video por bloques. El bot exige al menos 4.080 MB libres como margen y elimina los archivos cuando termina el intento. Al iniciar, elimina los directorios de trabajos propios que quedaron después de un cierre inesperado. El límite de RAM de 1 GiB del conjunto sigue vigente.
 
-En Windows, YouTube requiere Node.js 22 o posterior accesible en `PATH`; Docker incluye Node.js y el lock instala EJS. El intercambio híbrido TLS `X25519MLKEM768` depende del OpenSSL del runtime y de que el servidor remoto lo negocie. Los chats y servidores de Telegram conservan sus propios protocolos de cifrado.
+El intercambio híbrido TLS `X25519MLKEM768` depende del OpenSSL del runtime y de que el servidor remoto lo negocie. Los chats y servidores de Telegram conservan sus propios protocolos de cifrado.
 
 - [Telegram Bot API y álbumes](https://core.telegram.org/bots/api#sendmediagroup)
 - [Modo de privacidad de Telegram](https://core.telegram.org/bots/features#privacy-mode)
-- [Runtime de JavaScript para YouTube](https://github.com/yt-dlp/yt-dlp/wiki/EJS)
