@@ -16,7 +16,7 @@ from galerazo_bot.social_links import POST_TEXT_FILE, SIZE_LIMIT_EXIT, TEXT_LIMI
 
 
 PHOTO = parse_social_link('https://instagram.com/p/abc123')
-VIDEO = parse_social_link('https://youtu.be/EflMbGYHrsA')
+VIDEO = parse_social_link('https://www.instagram.com/reel/abc123')
 SHORT = parse_social_link('https://vm.tiktok.com/abc123')
 TWEET = parse_social_link('https://twitter.com/NASA/status/12345')
 MEDIA = 'https://media.cdninstagram.com/picture.jpg'
@@ -47,6 +47,18 @@ def response(session, *, url=MEDIA, chunks=(b'data',), headers=None):
     result.headers = {} if headers is None else headers
     result.iter_content.return_value = iter(chunks)
     return result
+
+
+def test_worker_rejects_youtube_before_any_network_access(tmp_path, monkeypatch):
+    session = Mock()
+    monkeypatch.setattr(worker.requests, 'Session', session)
+    assert worker.main('https://www.youtube.com/watch?v=EflMbGYHrsA', tmp_path) == 2
+    session.assert_not_called()
+    assert set(worker._DESTINATIONS) == {'instagram', 'tiktok', 'facebook', 'twitter'}
+    assert set(worker._VIDEO_EXTRACTORS) == {'instagram', 'tiktok', 'facebook'}
+    for network in worker._DESTINATIONS:
+        with pytest.raises(socket.gaierror, match='Blocked'):
+            worker._public_dns(Mock(), network, 'media.googlevideo.com', 443)
 
 
 def test_short_link_must_resolve_to_a_concrete_post_on_same_network():
@@ -91,10 +103,10 @@ def test_gallery_rejects_large_albums_and_reads_text_only_posts(monkeypatch):
 
 
 @pytest.mark.parametrize('metadata', [
-    {'url': 'https://a.googlevideo.com/video', 'description': 'Video description',
-     'http_headers': {'Referer': 'https://youtube.com'}},
-    {'url': 'https://a.googlevideo.com/video'},
-    {'is_live': True}, {}, {'url': 'https://a.googlevideo.com/video', 'has_drm': True},
+    {'url': 'https://media.cdninstagram.com/video', 'description': 'Video description',
+     'http_headers': {'Referer': 'https://www.instagram.com'}},
+    {'url': 'https://media.cdninstagram.com/video'},
+    {'is_live': True}, {}, {'url': 'https://media.cdninstagram.com/video', 'has_drm': True},
 ])
 def test_video_extractor_only_accepts_single_playable_media(monkeypatch, metadata):
     mocked = MagicMock()
@@ -108,7 +120,7 @@ def test_video_extractor_only_accepts_single_playable_media(monkeypatch, metadat
             (metadata['url'], True, metadata.get('http_headers', {})),
         ))
     options = mocked.call_args.args[0]
-    assert options['allowed_extractors'] == ['youtube']
+    assert options['allowed_extractors'] == ['Instagram']
     assert not options['remote_components'] and options['noplaylist']
 
 
@@ -192,7 +204,7 @@ def test_direct_mp4_download_keeps_the_video_bytes(tmp_path, monkeypatch):
     session = MagicMock()
     response(session, chunks=(original,))
     monkeypatch.setattr(worker, '_extract_video', Mock(return_value=worker.ExtractedPost('Example', (
-        ('https://a.googlevideo.com/test', True, {}),
+        ('https://media.cdninstagram.com/test', True, {}),
     ))))
     worker.download(VIDEO, tmp_path, session)
     assert (tmp_path / '01.mp4').read_bytes() == original

@@ -60,10 +60,30 @@ def cache_rows(db):
         return conn.execute('SELECT url, expires_at FROM social_post_cache ORDER BY url').fetchall()
 
 
-async def test_youtube_aliases_share_the_successful_upload(db, monkeypatch):
+@pytest.mark.parametrize('url', [YOUTUBE_URL, YOUTUBE_WATCH, YOUTUBE_SHORTS])
+async def test_retired_links_never_queue_work_even_with_a_valid_cache_entry(db, monkeypatch, url):
     db.set_social_downloads_enabled('-41', True)
+    db.save_cached_social_post(123, url, CachedSocialPost('Old', ((True, 'old-id'),)))
     service = delivery.SocialDownloads()
-    confirmed = SimpleNamespace(video=SimpleNamespace(file_id='video-from-youtube'))
+    message, bot = cache_message(url)
+    monkeypatch.setattr(db, 'get_cached_social_post', Mock())
+    assert not await deliver(service, db, message)
+    assert service._scheduled == 0
+    db.get_cached_social_post.assert_not_called()
+    bot.send_message.assert_not_awaited()
+
+
+@pytest.mark.parametrize('network, url', [
+    ('instagram', 'https://www.instagram.com/reel/abc123'),
+    ('tiktok', 'https://www.tiktok.com/@author/video/12345'),
+    ('facebook', 'https://www.facebook.com/reel/12345'),
+    ('twitter', 'https://x.com/NASA/status/12345'),
+])
+async def test_mixed_messages_skip_removed_platform_and_reuse_other_videos(db, monkeypatch, network, url):
+    db.set_social_downloads_enabled('-41', True)
+    db.set_social_download_networks('-41', frozenset({network}))
+    db.save_cached_social_post(123, YOUTUBE_WATCH, CachedSocialPost('Old', ((True, 'old-id'),)))
+    service = delivery.SocialDownloads()
     attempted = []
 
     async def download(link, directory):
@@ -72,60 +92,35 @@ async def test_youtube_aliases_share_the_successful_upload(db, monkeypatch):
         (directory/POST_TEXT_FILE).write_text('Video caption', encoding='utf-8')
 
     monkeypatch.setattr(delivery, '_download', download)
-    for link in (YOUTUBE_URL + '?si=tracking', YOUTUBE_WATCH + '&t=5', YOUTUBE_SHORTS):
-        message, bot = cache_message(link)
-        bot.send_video = AsyncMock(return_value=confirmed)
+    for index, first in enumerate((YOUTUBE_WATCH, YOUTUBE_SHORTS, YOUTUBE_URL)):
+        message, bot = cache_message(first, url, YOUTUBE_WATCH)
+        bot.send_video = AsyncMock(return_value=SimpleNamespace(video=SimpleNamespace(file_id='new-id')))
         assert await deliver(service, db, message)
+        bot.send_video.assert_awaited_once()
         assert bot.send_video.await_args.kwargs['caption'] == 'Video caption'
-        if link != YOUTUBE_URL + '?si=tracking':
-            assert bot.send_video.await_args.kwargs['video'] == 'video-from-youtube'
+        if index:
+            assert bot.send_video.await_args.kwargs['video'] == 'new-id'
 
-    assert attempted == [YOUTUBE_URL]
-    assert [row[0] for row in cache_rows(db)] == [YOUTUBE_WATCH]
-    assert db.get_cached_social_post(123, YOUTUBE_WATCH) == CachedSocialPost('Video caption', ((True, 'video-from-youtube'),))
-    assert db.get_cached_social_post(123, 'https://www.youtube.com/watch?v=eflMbGYHrsA') is None
+    assert attempted == [url]
+    assert db.get_cached_social_post(123, url) == CachedSocialPost('Video caption', ((True, 'new-id'),))
+    assert db.get_cached_social_post(124, url) is None
 
 
-@pytest.mark.parametrize('legacy_url', [YOUTUBE_URL, YOUTUBE_SHORTS])
-async def test_newest_youtube_legacy_entry_renews_under_the_shared_key(db, monkeypatch, clock, legacy_url):
+@pytest.mark.parametrize('allow_tiktok', [True, False])
+async def test_disallowed_links_never_use_cache_and_do_not_hide_later_allowed_links(db, monkeypatch, allow_tiktok):
     db.set_social_downloads_enabled('-41', True)
-    db.save_cached_social_post(123, YOUTUBE_WATCH, CachedSocialPost('Old', ((True, 'old-id'),)))
-    clock.return_value += 1
-    latest = CachedSocialPost('New', ((True, 'new-id'),))
-    db.save_cached_social_post(123, legacy_url, latest)
-    db.save_cached_social_post(124, legacy_url, CachedSocialPost('Other bot', ((True, 'other-id'),)))
-    clock.return_value += 1
-    download = AsyncMock()
-    monkeypatch.setattr(delivery, '_download', download)
-    message, bot = cache_message(YOUTUBE_WATCH)
-    bot.send_video = AsyncMock(return_value=SimpleNamespace(video=SimpleNamespace(file_id='new-id')))
-
-    assert await deliver(delivery.SocialDownloads(), db, message)
-    download.assert_not_awaited()
-    assert bot.send_video.await_args.kwargs['video'] == 'new-id'
-    assert db.get_cached_social_post(123, YOUTUBE_WATCH) == latest
-    with sqlite3.connect(db.path) as conn:
-        renewed = conn.execute(
-            'SELECT expires_at FROM social_post_cache WHERE bot_id = 123 AND url = ?', (YOUTUBE_WATCH,),
-        ).fetchone()[0]
-    assert renewed == clock.return_value + SOCIAL_CACHE_TTL_SECONDS
-
-
-@pytest.mark.parametrize('allow_youtube', [True, False])
-async def test_disallowed_links_never_use_cache_and_do_not_hide_later_allowed_links(db, monkeypatch, allow_youtube):
-    db.set_social_downloads_enabled('-41', True)
-    db.set_social_download_networks('-41', frozenset({'youtube'}) if allow_youtube else frozenset())
+    db.set_social_download_networks('-41', frozenset({'tiktok'}) if allow_tiktok else frozenset())
     db.save_cached_social_post(123, CACHE_URL, CachedSocialPost('Never send', ((False, 'old-instagram'),)))
     service = delivery.SocialDownloads()
-    message, bot = cache_message(URL, YOUTUBE_URL)
+    message, bot = cache_message(URL, YOUTUBE_URL, 'https://www.tiktok.com/@author/video/12345')
     report = AsyncMock()
     monkeypatch.setattr(service, '_report', report)
     download = AsyncMock(side_effect=delivery.WorkerError('restricted'))
     monkeypatch.setattr(delivery, '_download', download)
 
-    assert await deliver(service, db, message) is allow_youtube
-    if allow_youtube:
-        assert download.await_args.args[0].platform == 'youtube'
+    assert await deliver(service, db, message) is allow_tiktok
+    if allow_tiktok:
+        assert download.await_args.args[0].platform == 'tiktok'
     else:
         download.assert_not_awaited()
         report.assert_not_awaited()
@@ -142,7 +137,7 @@ async def test_disabling_a_network_during_extraction_stops_delivery_and_retry(db
 
     async def download(_link, directory):
         (directory/'01.jpg').touch()
-        db.set_social_download_networks('-41', frozenset({'youtube'}))
+        db.set_social_download_networks('-41', frozenset({'tiktok'}))
         if failure:
             raise failure
 

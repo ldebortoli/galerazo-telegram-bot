@@ -36,9 +36,6 @@ URL = 'https://www.instagram.com/p/abc123'
     ('https://facebook.com/photo.php?fbid=12345', 'facebook', 'gallery'),
     ('https://facebook.com/media/set?set=a.12345', 'facebook', 'gallery'),
     ('https://facebook.com/groups/gallery/posts/12345', 'facebook', 'gallery'),
-    ('https://youtu.be/EflMbGYHrsA', 'youtube', 'video'),
-    ('https://m.youtube.com/shorts/EflMbGYHrsA', 'youtube', 'video'),
-    ('https://youtube.com/watch?v=EflMbGYHrsA&list=ignore', 'youtube', 'video'),
     ('https://twitter.com/NASA/status/12345/photo/1?s=20', 'twitter', 'gallery'),
     ('https://x.com/jack/status/20', 'twitter', 'gallery'),
 ])
@@ -54,6 +51,8 @@ def test_post_links_are_classified_and_normalized(url, platform, kind):
     'https://instagram.com@evil.example/p/abc', 'https://www.instagram.com:443/p/abc',
     'https://www.instagram.com/p/ábc', 'file://instagram.com/p/abc', 'https://[malformed',
     'https://instagram.com/../p/abc', 'https://instagram.com\\@example.com/p/abc',
+    'https://youtu.be/EflMbGYHrsA', 'https://m.youtube.com/shorts/EflMbGYHrsA',
+    'https://youtube.com/watch?v=EflMbGYHrsA&list=ignore', 'https://www.youtube.com/watch?v=EflMbGYHrsA',
     'https://youtube.com/playlist?list=ABC', 'https://youtube.com/watch?v=bad',
     'https://youtu.be/short', 'https://tiktok.com/@user', 'https://facebook.com/groups/12',
     'https://facebook.com/watch?v=bad', 'https://facebook.com/photo', 'https://facebook.com/media/set',
@@ -157,7 +156,33 @@ async def test_network_buttons_preserve_manual_choices_and_enable_all(db):
     assert db.get_chat_settings('-42').social_download_networks is None
 
 
+@pytest.mark.parametrize(('legacy', 'remaining'), [
+    ('youtube', frozenset()),
+    ('youtube tiktok facebook', frozenset({'tiktok', 'facebook'})),
+    ('facebook instagram tiktok twitter youtube', ALL_SOCIAL_NETWORKS),
+])
+async def test_old_network_selections_never_enable_other_networks(db, legacy, remaining):
+    db.set_social_downloads_enabled('-41', True)
+    with sqlite3.connect(db.path) as conn:
+        conn.execute('UPDATE chat_settings SET social_download_networks = ? WHERE chat_id = ?', (legacy, '-41'))
+    message = SimpleNamespace(chat=Chat(-41, 'supergroup'), edit_text=AsyncMock())
+    for enabled in ('0', '1'):
+        assert await telegram_bot._handle_config_callback(db, message, ('social', 'youtube', enabled)) is None
+    message.edit_text.assert_not_awaited()
+    settings = db.get_chat_settings('-41')
+    assert settings.social_download_networks == remaining
+    assert settings.selected_social_networks == remaining
+    assert not settings.allows_social_download('youtube')
+    db.set_social_download_networks('-41', remaining | {'youtube'})
+    with sqlite3.connect(db.path) as conn:
+        stored, = conn.execute('SELECT social_download_networks FROM chat_settings WHERE chat_id = ?', ('-41',)).fetchone()
+    assert stored == ' '.join(sorted(remaining))
+
+
 def test_all_locales_have_translated_menu_and_error_messages():
+    assert list(SOCIAL_NETWORKS.items()) == [
+        ('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('facebook', 'Facebook'), ('twitter', 'X (Twitter)'),
+    ]
     assert list(SOCIAL_LOCALES) == [option['code'] for option in LANGUAGE_OPTIONS]
     for code, messages in SOCIAL_LOCALES.items():
         assert messages.keys() == {'title', 'prompt', 'all', 'busy', 'limit', 'restricted', 'timeout',
@@ -272,7 +297,7 @@ async def test_social_jobs_wait_for_the_previous_upload_in_arrival_order_while_c
 
     monkeypatch.setattr(delivery, '_download', download)
     monkeypatch.setattr(delivery, '_send_media', send)
-    urls = [URL, 'https://youtu.be/EflMbGYHrsA', 'https://x.com/jack/status/20']
+    urls = [URL, 'https://www.tiktok.com/@author/video/12345', 'https://x.com/jack/status/20']
     for chat_id, url in zip((-41, -41, -42), urls, strict=True):
         message = make_message(chat_id=chat_id, text=url, entities=(MessageEntity('url', 0, len(url)),))
         await service.consider(app, db, message)

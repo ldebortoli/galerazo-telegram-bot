@@ -132,8 +132,8 @@ async def test_only_large_results_use_mtproto_and_spool_is_always_removed(db, tm
 
 
 def test_heavy_worker_bounds_both_video_and_total_bytes(tmp_path, monkeypatch):
-    link = parse_social_link('https://youtu.be/EflMbGYHrsA')
-    video = ('https://a.googlevideo.com/video', True, {})
+    link = parse_social_link('https://www.instagram.com/reel/abc123')
+    video = ('https://media.cdninstagram.com/video', True, {})
     monkeypatch.setattr(worker, '_extract_video', Mock(return_value=worker.ExtractedPost('', (video, video))))
     limits = []
 
@@ -170,11 +170,11 @@ def test_worker_streams_the_two_gigabyte_boundary_without_buffering_it(extra_byt
     file = SimpleNamespace(open=lambda _mode: nullcontext(SimpleNamespace(write=write)))
     if extra_bytes:
         with pytest.raises(worker.DownloadFailure) as error:
-            worker._copy_media(session, 'https://a.googlevideo.com/test', {}, file, HEAVY_VIDEO_BYTES)
+            worker._copy_media(session, 'https://media.cdninstagram.com/test', {}, file, HEAVY_VIDEO_BYTES)
         assert error.value.code == SIZE_LIMIT_EXIT
         assert count < HEAVY_VIDEO_BYTES
     else:
-        assert worker._copy_media(session, 'https://a.googlevideo.com/test', {}, file, HEAVY_VIDEO_BYTES) == size
+        assert worker._copy_media(session, 'https://media.cdninstagram.com/test', {}, file, HEAVY_VIDEO_BYTES) == size
         assert count == size
 
 
